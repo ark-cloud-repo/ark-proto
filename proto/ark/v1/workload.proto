@@ -1,0 +1,188 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+enum WorkloadKind {
+  WORKLOAD_KIND_UNSPECIFIED = 0;
+  WORKLOAD_KIND_VM = 1;
+  WORKLOAD_KIND_POD = 2;
+}
+
+enum PowerAction {
+  POWER_ACTION_UNSPECIFIED = 0;
+  POWER_ACTION_START = 1;
+  POWER_ACTION_STOP = 2;
+  POWER_ACTION_FORCE_STOP = 3;
+  POWER_ACTION_RESTART = 4;
+  POWER_ACTION_PAUSE = 5;
+  POWER_ACTION_RESUME = 6;
+}
+
+enum ConsoleKind {
+  CONSOLE_KIND_UNSPECIFIED = 0;
+  CONSOLE_KIND_VNC = 1;
+  CONSOLE_KIND_SERIAL = 2;
+  CONSOLE_KIND_POD_EXEC = 3;
+}
+
+message NetworkAttachment {
+  string nic_name = 1;
+  string subnet_id = 2;
+  string ip_address = 3;
+  string mac_address = 4;
+  string floating_ip = 5;
+  uint32 vlan_id = 6;
+}
+
+message VolumeAttachment {
+  string volume_id = 1;
+  string storage_pool = 2;
+  uint64 size_gib = 3;
+  string mount_path = 4;
+  bool bootable = 5;
+}
+
+message WorkloadSpec {
+  uint32 vcpu = 1;
+  uint64 memory_mib = 2;
+  string image_ref = 3;
+  string gpu_profile = 4;
+  repeated NetworkAttachment nics = 5;
+  repeated VolumeAttachment volumes = 6;
+  map<string, string> labels = 7;
+}
+
+message WorkloadTelemetry {
+  double cpu_percent = 1;
+  uint64 memory_used_mib = 2;
+  uint64 disk_iops = 3;
+  uint64 net_rx_bps = 4;
+  uint64 net_tx_bps = 5;
+}
+
+message Workload {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  WorkloadKind kind = 4;
+  WorkloadStatus status = 5;
+  string status_detail = 6;
+  string node_name = 7;
+  WorkloadSpec spec = 8;
+  WorkloadTelemetry telemetry = 9;
+  RevisionRef revision = 10;
+  google.protobuf.Timestamp created_at = 11;
+}
+
+message ListWorkloadsRequest {
+  string tenant_id = 1;
+  WorkloadKind kind_filter = 2;
+  string query = 3;
+}
+
+message ListWorkloadsResponse {
+  repeated Workload workloads = 1;
+}
+
+message GetWorkloadRequest {
+  string tenant_id = 1;
+  string id = 2;
+}
+
+message GetWorkloadResponse {
+  Workload workload = 1;
+}
+
+message CreateWorkloadRequest {
+  string tenant_id = 1;
+  string name = 2;
+  WorkloadKind kind = 3;
+  WorkloadSpec spec = 4;
+  string target_node = 5;
+}
+
+message CreateWorkloadResponse {
+  Workload workload = 1;
+  MutationReceipt receipt = 2;
+}
+
+message UpdateWorkloadRequest {
+  string tenant_id = 1;
+  string id = 2;
+  WorkloadSpec spec = 3;
+}
+
+message UpdateWorkloadResponse {
+  Workload workload = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DeleteWorkloadRequest {
+  string tenant_id = 1;
+  string id = 2;
+  bool delete_volumes = 3;
+}
+
+message DeleteWorkloadResponse {
+  MutationReceipt receipt = 1;
+}
+
+message PowerActionWorkloadRequest {
+  string tenant_id = 1;
+  string id = 2;
+  PowerAction action = 3;
+}
+
+message PowerActionWorkloadResponse {
+  Workload workload = 1;
+  MutationReceipt receipt = 2;
+}
+
+message LiveMigrateWorkloadRequest {
+  string tenant_id = 1;
+  string id = 2;
+  string target_node = 3;
+}
+
+message LiveMigrateWorkloadResponse {
+  Workload workload = 1;
+  MutationReceipt receipt = 2;
+}
+
+message OpenConsoleTicketRequest {
+  string tenant_id = 1;
+  string workload_id = 2;
+  ConsoleKind kind = 3;
+  string container_name = 4;
+}
+
+message OpenConsoleTicketResponse {
+  string ticket = 1;
+  string ws_path = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message WatchWorkloadsRequest {
+  string tenant_id = 1;
+}
+
+message WatchWorkloadsResponse {
+  WatchEventType event_type = 1;
+  Workload workload = 2;
+  string deleted_id = 3;
+}
+
+service WorkloadService {
+  rpc ListWorkloads(ListWorkloadsRequest) returns (ListWorkloadsResponse);
+  rpc GetWorkload(GetWorkloadRequest) returns (GetWorkloadResponse);
+  rpc CreateWorkload(CreateWorkloadRequest) returns (CreateWorkloadResponse);
+  rpc UpdateWorkload(UpdateWorkloadRequest) returns (UpdateWorkloadResponse);
+  rpc DeleteWorkload(DeleteWorkloadRequest) returns (DeleteWorkloadResponse);
+  rpc PowerActionWorkload(PowerActionWorkloadRequest) returns (PowerActionWorkloadResponse);
+  rpc LiveMigrateWorkload(LiveMigrateWorkloadRequest) returns (LiveMigrateWorkloadResponse);
+  rpc OpenConsoleTicket(OpenConsoleTicketRequest) returns (OpenConsoleTicketResponse);
+  rpc WatchWorkloads(WatchWorkloadsRequest) returns (stream WatchWorkloadsResponse);
+}

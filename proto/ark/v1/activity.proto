@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+enum ActivityStatus {
+  ACTIVITY_STATUS_UNSPECIFIED = 0;
+  ACTIVITY_STATUS_APPLIED = 1;
+  ACTIVITY_STATUS_RECONCILING = 2;
+  ACTIVITY_STATUS_AUTO_REVERTED = 3;
+  ACTIVITY_STATUS_ROLLED_BACK = 4;
+  ACTIVITY_STATUS_DEGRADED = 5;
+}
+
+message FieldDelta {
+  string field = 1;
+  string before_value = 2;
+  string after_value = 3;
+}
+
+message ActionItem {
+  ActionType action_type = 1;
+  string badge_label = 2;
+  string target_kind = 3;
+  string target_name = 4;
+  string summary = 5;
+  repeated FieldDelta deltas = 6;
+  string state_label = 7;
+}
+
+message ActivityEvent {
+  string id = 1;
+  string tenant_id = 2;
+  string revision_id = 3;
+  string title = 4;
+  string actor = 5;
+  string source_ip = 6;
+  ActivityStatus status = 7;
+  string failure_reason = 8;
+  ValidationTiming timing = 9;
+  repeated ActionItem actions = 10;
+  google.protobuf.Timestamp occurred_at = 11;
+}
+
+message RollbackImpact {
+  string target_revision_id = 1;
+  repeated string teardown_effects = 2;
+  repeated string restore_effects = 3;
+  bool safe_dry_run_passed = 4;
+  string blocker_reason = 5;
+}
+
+message ListActivitiesRequest {
+  string tenant_id = 1;
+  string query = 2;
+  ActionType action_filter = 3;
+  uint32 limit = 4;
+}
+
+message ListActivitiesResponse {
+  repeated ActivityEvent events = 1;
+}
+
+message GetActivityRequest {
+  string tenant_id = 1;
+  string id = 2;
+}
+
+message GetActivityResponse {
+  ActivityEvent event = 1;
+}
+
+message SimulateRollbackRequest {
+  string tenant_id = 1;
+  string activity_id = 2;
+}
+
+message SimulateRollbackResponse {
+  RollbackImpact impact = 1;
+}
+
+message ExecuteRollbackRequest {
+  string tenant_id = 1;
+  string activity_id = 2;
+}
+
+message ExecuteRollbackResponse {
+  ActivityEvent rollback_event = 1;
+  RevisionRef revision = 2;
+}
+
+message WatchActivitiesRequest {
+  string tenant_id = 1;
+}
+
+message WatchActivitiesResponse {
+  ActivityEvent event = 1;
+}
+
+service ActivityService {
+  rpc ListActivities(ListActivitiesRequest) returns (ListActivitiesResponse);
+  rpc GetActivity(GetActivityRequest) returns (GetActivityResponse);
+  rpc SimulateRollback(SimulateRollbackRequest) returns (SimulateRollbackResponse);
+  rpc ExecuteRollback(ExecuteRollbackRequest) returns (ExecuteRollbackResponse);
+  rpc WatchActivities(WatchActivitiesRequest) returns (stream WatchActivitiesResponse);
+}

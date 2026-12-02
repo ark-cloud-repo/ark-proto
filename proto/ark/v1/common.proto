@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message TenantRef {
+  string id = 1;
+  string name = 2;
+}
+
+message RevisionRef {
+  string id = 1;
+  google.protobuf.Timestamp committed_at = 2;
+}
+
+message ValidationTiming {
+  uint32 preflight_us = 1;
+  uint32 dry_run_ms = 2;
+  uint32 reconcile_ms = 3;
+}
+
+message MutationReceipt {
+  RevisionRef revision = 1;
+  ValidationTiming timing = 2;
+  string activity_id = 3;
+}
+
+enum WorkloadStatus {
+  WORKLOAD_STATUS_UNSPECIFIED = 0;
+  WORKLOAD_STATUS_PROVISIONING = 1;
+  WORKLOAD_STATUS_RUNNING = 2;
+  WORKLOAD_STATUS_PAUSED = 3;
+  WORKLOAD_STATUS_STOPPED = 4;
+  WORKLOAD_STATUS_LIVE_MIGRATING = 5;
+  WORKLOAD_STATUS_RECONCILING = 6;
+  WORKLOAD_STATUS_DEGRADED = 7;
+  WORKLOAD_STATUS_REVERTING = 8;
+}
+
+enum WatchEventType {
+  WATCH_EVENT_TYPE_UNSPECIFIED = 0;
+  WATCH_EVENT_TYPE_SNAPSHOT = 1;
+  WATCH_EVENT_TYPE_UPSERT = 2;
+  WATCH_EVENT_TYPE_DELETE = 3;
+}
+
+enum ActionType {
+  ACTION_TYPE_UNSPECIFIED = 0;
+  ACTION_TYPE_CREATE_VM = 1;
+  ACTION_TYPE_UPDATE_VM = 2;
+  ACTION_TYPE_DELETE_VM = 3;
+  ACTION_TYPE_ADD_NIC = 4;
+  ACTION_TYPE_REMOVE_NIC = 5;
+  ACTION_TYPE_CREATE_NETWORK = 6;
+  ACTION_TYPE_UPDATE_NETWORK = 7;
+  ACTION_TYPE_DELETE_NETWORK = 8;
+  ACTION_TYPE_ATTACH_FLOATING_IP = 9;
+  ACTION_TYPE_RELEASE_FLOATING_IP = 10;
+  ACTION_TYPE_CREATE_VOLUME = 11;
+  ACTION_TYPE_ATTACH_VOLUME = 12;
+  ACTION_TYPE_DETACH_VOLUME = 13;
+  ACTION_TYPE_UPDATE_SECURITY_GROUP = 14;
+  ACTION_TYPE_UPGRADE_NODE = 15;
+  ACTION_TYPE_AUTO_REVERT = 16;
+  ACTION_TYPE_MANUAL_ROLLBACK = 17;
+}

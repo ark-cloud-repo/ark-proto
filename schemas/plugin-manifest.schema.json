@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ark-cloud-os.io/schemas/plugin-manifest.schema.json",
+  "title": "Ark Plugin Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": {
+      "const": "ark.cloudos.io/v1"
+    },
+    "kind": {
+      "const": "PluginManifest"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "version"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.-]+)?$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["helmChart", "uiHooks"],
+      "properties": {
+        "helmChart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repository", "name", "version"],
+          "properties": {
+            "repository": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "namespace": { "type": "string", "default": "ark-plugins" }
+          }
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "kubeovn-read",
+              "kubeovn-write",
+              "kubevirt-read",
+              "kubevirt-write",
+              "csi-read",
+              "node-network-gw",
+              "dns-dhcp-sync"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "uiHooks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sidebarMenu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "label", "routePath"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "label": { "type": "string", "minLength": 1 },
+                  "icon": { "type": "string" },
+                  "routePath": { "type": "string", "pattern": "^/extensions/" },
+                  "order": { "type": "integer", "minimum": 0 }
+                }
+              }
+            },
+            "inspectorTabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "targetDomain", "label", "schemaRef"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "targetDomain": {
+                    "type": "string",
+                    "enum": ["workload", "subnet", "vpc", "volume", "node"]
+                  },
+                  "label": { "type": "string", "minLength": 1 },
+                  "schemaRef": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "settingsSchema": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+
+enum PluginStatus {
+  PLUGIN_STATUS_UNSPECIFIED = 0;
+  PLUGIN_STATUS_AVAILABLE = 1;
+  PLUGIN_STATUS_RECONCILING = 2;
+  PLUGIN_STATUS_ACTIVE = 3;
+  PLUGIN_STATUS_DEGRADED = 4;
+  PLUGIN_STATUS_DISABLED = 5;
+}
+
+message SidebarMenuHook {
+  string id = 1;
+  string label = 2;
+  string icon = 3;
+  string route_path = 4;
+  uint32 order = 5;
+}
+
+message InspectorTabHook {
+  string id = 1;
+  string target_domain = 2;
+  string label = 3;
+  string schema_ref = 4;
+}
+
+message PluginUiHooks {
+  repeated SidebarMenuHook sidebar_menu = 1;
+  repeated InspectorTabHook inspector_tabs = 2;
+  string settings_schema_json = 3;
+}
+
+message PluginManifest {
+  string id = 1;
+  string display_name = 2;
+  string version = 3;
+  string description = 4;
+  string chart_ref = 5;
+  PluginStatus status = 6;
+  repeated string required_capabilities = 7;
+  PluginUiHooks ui_hooks = 8;
+  string config_json = 9;
+}
+
+message ListPluginsRequest {}
+
+message ListPluginsResponse {
+  repeated PluginManifest plugins = 1;
+}
+
+message GetPluginRequest {
+  string id = 1;
+}
+
+message GetPluginResponse {
+  PluginManifest plugin = 1;
+}
+
+message EnablePluginRequest {
+  string id = 1;
+  string config_json = 2;
+}
+
+message EnablePluginResponse {
+  PluginManifest plugin = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DisablePluginRequest {
+  string id = 1;
+}
+
+message DisablePluginResponse {
+  PluginManifest plugin = 1;
+  MutationReceipt receipt = 2;
+}
+
+message WatchPluginsRequest {}
+
+message WatchPluginsResponse {
+  WatchEventType event_type = 1;
+  PluginManifest plugin = 2;
+}
+
+service PluginService {
+  rpc ListPlugins(ListPluginsRequest) returns (ListPluginsResponse);
+  rpc GetPlugin(GetPluginRequest) returns (GetPluginResponse);
+  rpc EnablePlugin(EnablePluginRequest) returns (EnablePluginResponse);
+  rpc DisablePlugin(DisablePluginRequest) returns (DisablePluginResponse);
+  rpc WatchPlugins(WatchPluginsRequest) returns (stream WatchPluginsResponse);
+}

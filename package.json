@@ -1,0 +1,11 @@
+{
+  "name": "ark-proto",
+  "version": "0.1.0",
+  "private": true,
+  "devDependencies": {
+    "@bufbuild/protobuf": "^2.2.3",
+    "@bufbuild/protoc-gen-es": "^2.2.3",
+    "@connectrpc/connect": "^2.0.2",
+    "typescript": "^5.7.2"
+  }
+}

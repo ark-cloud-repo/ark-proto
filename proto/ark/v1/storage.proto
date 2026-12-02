@@ -1,0 +1,131 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+enum VolumeAccessMode {
+  VOLUME_ACCESS_MODE_UNSPECIFIED = 0;
+  VOLUME_ACCESS_MODE_RWO = 1;
+  VOLUME_ACCESS_MODE_RWX = 2;
+}
+
+enum VolumeStatus {
+  VOLUME_STATUS_UNSPECIFIED = 0;
+  VOLUME_STATUS_PROVISIONING = 1;
+  VOLUME_STATUS_BOUND = 2;
+  VOLUME_STATUS_IN_USE = 3;
+  VOLUME_STATUS_DEGRADED = 4;
+}
+
+message StoragePool {
+  string name = 1;
+  string csi_driver = 2;
+  uint64 total_bytes = 3;
+  uint64 used_bytes = 4;
+  bool supports_rwx = 5;
+  bool default_pool = 6;
+}
+
+message Volume {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string pool_name = 4;
+  uint64 size_gib = 5;
+  VolumeAccessMode access_mode = 6;
+  VolumeStatus status = 7;
+  string attached_workload_id = 8;
+  uint32 import_progress_pct = 9;
+  google.protobuf.Timestamp created_at = 10;
+}
+
+message VolumeSnapshot {
+  string id = 1;
+  string tenant_id = 2;
+  string volume_id = 3;
+  string name = 4;
+  uint64 restore_size_gib = 5;
+  bool ready = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message ListStoragePoolsRequest {}
+
+message ListStoragePoolsResponse {
+  repeated StoragePool pools = 1;
+}
+
+message ListVolumesRequest {
+  string tenant_id = 1;
+}
+
+message ListVolumesResponse {
+  repeated Volume volumes = 1;
+}
+
+message CreateVolumeRequest {
+  string tenant_id = 1;
+  string name = 2;
+  string pool_name = 3;
+  uint64 size_gib = 4;
+  VolumeAccessMode access_mode = 5;
+  string source_image_url = 6;
+}
+
+message CreateVolumeResponse {
+  Volume volume = 1;
+  MutationReceipt receipt = 2;
+}
+
+message ResizeVolumeRequest {
+  string tenant_id = 1;
+  string id = 2;
+  uint64 new_size_gib = 3;
+}
+
+message ResizeVolumeResponse {
+  Volume volume = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DeleteVolumeRequest {
+  string tenant_id = 1;
+  string id = 2;
+}
+
+message DeleteVolumeResponse {
+  MutationReceipt receipt = 1;
+}
+
+message CreateSnapshotRequest {
+  string tenant_id = 1;
+  string volume_id = 2;
+  string name = 3;
+}
+
+message CreateSnapshotResponse {
+  VolumeSnapshot snapshot = 1;
+  MutationReceipt receipt = 2;
+}
+
+message WatchStorageRequest {
+  string tenant_id = 1;
+}
+
+message WatchStorageResponse {
+  WatchEventType event_type = 1;
+  Volume volume = 2;
+  string deleted_id = 3;
+}
+
+service StorageService {
+  rpc ListStoragePools(ListStoragePoolsRequest) returns (ListStoragePoolsResponse);
+  rpc ListVolumes(ListVolumesRequest) returns (ListVolumesResponse);
+  rpc CreateVolume(CreateVolumeRequest) returns (CreateVolumeResponse);
+  rpc ResizeVolume(ResizeVolumeRequest) returns (ResizeVolumeResponse);
+  rpc DeleteVolume(DeleteVolumeRequest) returns (DeleteVolumeResponse);
+  rpc CreateSnapshot(CreateSnapshotRequest) returns (CreateSnapshotResponse);
+  rpc WatchStorage(WatchStorageRequest) returns (stream WatchStorageResponse);
+}

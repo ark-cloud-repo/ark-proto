@@ -1,0 +1,142 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+
+enum NodeRole {
+  NODE_ROLE_UNSPECIFIED = 0;
+  NODE_ROLE_CONTROLLER = 1;
+  NODE_ROLE_NETWORK_GW = 2;
+  NODE_ROLE_COMPUTE = 3;
+  NODE_ROLE_STORAGE = 4;
+}
+
+enum UpgradeMode {
+  UPGRADE_MODE_UNSPECIFIED = 0;
+  UPGRADE_MODE_MULTI_NODE_LIVE_MIGRATE = 1;
+  UPGRADE_MODE_SINGLE_NODE_SAFE_SHUTDOWN = 2;
+}
+
+enum UpgradePhase {
+  UPGRADE_PHASE_UNSPECIFIED = 0;
+  UPGRADE_PHASE_IDLE = 1;
+  UPGRADE_PHASE_AWAITING_CONFIRM = 2;
+  UPGRADE_PHASE_MIGRATING_VMS = 3;
+  UPGRADE_PHASE_DRAINING_VMS = 4;
+  UPGRADE_PHASE_QUIESCING_PODS = 5;
+  UPGRADE_PHASE_REBOOTING_AB = 6;
+  UPGRADE_PHASE_HEALTH_CHECKING = 7;
+  UPGRADE_PHASE_RESTORING = 8;
+  UPGRADE_PHASE_ROLLED_BACK = 9;
+  UPGRADE_PHASE_DONE = 10;
+}
+
+message Node {
+  string name = 1;
+  string internal_ip = 2;
+  string talos_version = 3;
+  string k8s_version = 4;
+  string active_slot = 5;
+  repeated NodeRole roles = 6;
+  bool ready = 7;
+  bool cordoned = 8;
+  uint32 cpu_cores = 9;
+  double cpu_used_percent = 10;
+  uint64 memory_total_mib = 11;
+  uint64 memory_used_mib = 12;
+  uint32 running_vms = 13;
+  uint32 running_pods = 14;
+}
+
+message UpgradeStep {
+  uint32 order = 1;
+  string title = 2;
+  string detail = 3;
+  string status = 4;
+}
+
+message UpgradePlan {
+  string node_name = 1;
+  string current_talos_version = 2;
+  string target_talos_version = 3;
+  string current_slot = 4;
+  string target_slot = 5;
+  UpgradeMode mode = 6;
+  bool requires_shutdown_confirmation = 7;
+  repeated string impacted_vm_names = 8;
+  uint32 impacted_pod_count = 9;
+  repeated UpgradeStep steps = 10;
+  string plan_digest = 11;
+}
+
+message UpgradeStatusEvent {
+  string node_name = 1;
+  UpgradePhase phase = 2;
+  uint32 active_step = 3;
+  string message = 4;
+  bool bootloader_rolled_back = 5;
+}
+
+message ListNodesRequest {}
+
+message ListNodesResponse {
+  repeated Node nodes = 1;
+  bool single_node_cluster = 2;
+}
+
+message GetNodeRequest {
+  string name = 1;
+}
+
+message GetNodeResponse {
+  Node node = 1;
+}
+
+message UpdateNodeRolesRequest {
+  string name = 1;
+  repeated NodeRole roles = 2;
+}
+
+message UpdateNodeRolesResponse {
+  Node node = 1;
+  MutationReceipt receipt = 2;
+}
+
+message PlanNodeUpgradeRequest {
+  string name = 1;
+  string target_talos_version = 2;
+}
+
+message PlanNodeUpgradeResponse {
+  UpgradePlan plan = 1;
+}
+
+message StartNodeUpgradeRequest {
+  string name = 1;
+  string target_talos_version = 2;
+  string plan_digest = 3;
+  bool confirm_vm_shutdown = 4;
+}
+
+message StartNodeUpgradeResponse {
+  UpgradePhase phase = 1;
+  string upgrade_id = 2;
+}
+
+message WatchNodeUpgradeRequest {
+  string upgrade_id = 1;
+}
+
+message WatchNodeUpgradeResponse {
+  UpgradeStatusEvent event = 1;
+}
+
+service NodeService {
+  rpc ListNodes(ListNodesRequest) returns (ListNodesResponse);
+  rpc GetNode(GetNodeRequest) returns (GetNodeResponse);
+  rpc UpdateNodeRoles(UpdateNodeRolesRequest) returns (UpdateNodeRolesResponse);
+  rpc PlanNodeUpgrade(PlanNodeUpgradeRequest) returns (PlanNodeUpgradeResponse);
+  rpc StartNodeUpgrade(StartNodeUpgradeRequest) returns (StartNodeUpgradeResponse);
+  rpc WatchNodeUpgrade(WatchNodeUpgradeRequest) returns (stream WatchNodeUpgradeResponse);
+}

@@ -1,0 +1,207 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+
+enum RuleDirection {
+  RULE_DIRECTION_UNSPECIFIED = 0;
+  RULE_DIRECTION_INGRESS = 1;
+  RULE_DIRECTION_EGRESS = 2;
+}
+
+enum RuleVerdict {
+  RULE_VERDICT_UNSPECIFIED = 0;
+  RULE_VERDICT_ALLOW = 1;
+  RULE_VERDICT_DENY = 2;
+}
+
+message SecurityRule {
+  string id = 1;
+  RuleDirection direction = 2;
+  RuleVerdict verdict = 3;
+  string protocol = 4;
+  string port_range = 5;
+  string cidr = 6;
+  string description = 7;
+}
+
+message Vpc {
+  string id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string cidr_block = 4;
+  string router_name = 5;
+  uint32 vni = 6;
+  uint32 mtu = 7;
+  bool synced = 8;
+}
+
+message Subnet {
+  string id = 1;
+  string tenant_id = 2;
+  string vpc_id = 3;
+  string name = 4;
+  string cidr_block = 5;
+  string gateway_ip = 6;
+  uint32 vlan_id = 7;
+  uint32 mtu = 8;
+  bool nat_outgoing = 9;
+  uint32 allocated_ips = 10;
+  uint32 total_ips = 11;
+  repeated SecurityRule security_rules = 12;
+  bool synced = 13;
+}
+
+message TopologyNode {
+  string id = 1;
+  string kind = 2;
+  string label = 3;
+  string primary_addr = 4;
+  string secondary_addr = 5;
+  string status = 6;
+  map<string, string> metadata = 7;
+}
+
+message TopologyEdge {
+  string id = 1;
+  string source_id = 2;
+  string target_id = 3;
+  string label = 4;
+}
+
+message NetworkTopology {
+  repeated TopologyNode nodes = 1;
+  repeated TopologyEdge edges = 2;
+}
+
+message ListVpcsRequest {
+  string tenant_id = 1;
+}
+
+message ListVpcsResponse {
+  repeated Vpc vpcs = 1;
+}
+
+message CreateVpcRequest {
+  string tenant_id = 1;
+  string name = 2;
+  string cidr_block = 3;
+  uint32 mtu = 4;
+}
+
+message CreateVpcResponse {
+  Vpc vpc = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DeleteVpcRequest {
+  string tenant_id = 1;
+  string id = 2;
+}
+
+message DeleteVpcResponse {
+  MutationReceipt receipt = 1;
+}
+
+message ListSubnetsRequest {
+  string tenant_id = 1;
+  string vpc_id = 2;
+}
+
+message ListSubnetsResponse {
+  repeated Subnet subnets = 1;
+}
+
+message CreateSubnetRequest {
+  string tenant_id = 1;
+  string vpc_id = 2;
+  string name = 3;
+  string cidr_block = 4;
+  string gateway_ip = 5;
+  uint32 vlan_id = 6;
+  uint32 mtu = 7;
+  bool nat_outgoing = 8;
+  repeated SecurityRule security_rules = 9;
+}
+
+message CreateSubnetResponse {
+  Subnet subnet = 1;
+  MutationReceipt receipt = 2;
+}
+
+message UpdateSubnetRequest {
+  string tenant_id = 1;
+  string id = 2;
+  bool nat_outgoing = 3;
+  repeated SecurityRule security_rules = 4;
+}
+
+message UpdateSubnetResponse {
+  Subnet subnet = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DeleteSubnetRequest {
+  string tenant_id = 1;
+  string id = 2;
+}
+
+message DeleteSubnetResponse {
+  MutationReceipt receipt = 1;
+}
+
+message AttachFloatingIpRequest {
+  string tenant_id = 1;
+  string workload_id = 2;
+  string nic_name = 3;
+  string floating_ip = 4;
+}
+
+message AttachFloatingIpResponse {
+  string floating_ip = 1;
+  MutationReceipt receipt = 2;
+}
+
+message ReleaseFloatingIpRequest {
+  string tenant_id = 1;
+  string workload_id = 2;
+  string nic_name = 3;
+  string floating_ip = 4;
+}
+
+message ReleaseFloatingIpResponse {
+  MutationReceipt receipt = 1;
+}
+
+message GetTopologyRequest {
+  string tenant_id = 1;
+  string vpc_id = 2;
+}
+
+message GetTopologyResponse {
+  NetworkTopology topology = 1;
+}
+
+message WatchTopologyRequest {
+  string tenant_id = 1;
+  string vpc_id = 2;
+}
+
+message WatchTopologyResponse {
+  NetworkTopology topology = 1;
+}
+
+service NetworkService {
+  rpc ListVpcs(ListVpcsRequest) returns (ListVpcsResponse);
+  rpc CreateVpc(CreateVpcRequest) returns (CreateVpcResponse);
+  rpc DeleteVpc(DeleteVpcRequest) returns (DeleteVpcResponse);
+  rpc ListSubnets(ListSubnetsRequest) returns (ListSubnetsResponse);
+  rpc CreateSubnet(CreateSubnetRequest) returns (CreateSubnetResponse);
+  rpc UpdateSubnet(UpdateSubnetRequest) returns (UpdateSubnetResponse);
+  rpc DeleteSubnet(DeleteSubnetRequest) returns (DeleteSubnetResponse);
+  rpc AttachFloatingIp(AttachFloatingIpRequest) returns (AttachFloatingIpResponse);
+  rpc ReleaseFloatingIp(ReleaseFloatingIpRequest) returns (ReleaseFloatingIpResponse);
+  rpc GetTopology(GetTopologyRequest) returns (GetTopologyResponse);
+  rpc WatchTopology(WatchTopologyRequest) returns (stream WatchTopologyResponse);
+}

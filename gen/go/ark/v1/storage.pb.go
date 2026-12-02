@@ -222,6 +222,7 @@ type Volume struct {
 	AttachedWorkloadId string                 `protobuf:"bytes,8,opt,name=attached_workload_id,json=attachedWorkloadId,proto3" json:"attached_workload_id,omitempty"`
 	ImportProgressPct  uint32                 `protobuf:"varint,9,opt,name=import_progress_pct,json=importProgressPct,proto3" json:"import_progress_pct,omitempty"`
 	CreatedAt          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Relations          *ResourceRelations     `protobuf:"bytes,11,opt,name=relations,proto3" json:"relations,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -322,6 +323,13 @@ func (x *Volume) GetImportProgressPct() uint32 {
 func (x *Volume) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Volume) GetRelations() *ResourceRelations {
+	if x != nil {
+		return x.Relations
 	}
 	return nil
 }
@@ -1160,7 +1168,7 @@ const file_ark_v1_storage_proto_rawDesc = "" +
 	"\n" +
 	"used_bytes\x18\x04 \x01(\x04R\tusedBytes\x12!\n" +
 	"\fsupports_rwx\x18\x05 \x01(\bR\vsupportsRwx\x12!\n" +
-	"\fdefault_pool\x18\x06 \x01(\bR\vdefaultPool\"\x87\x03\n" +
+	"\fdefault_pool\x18\x06 \x01(\bR\vdefaultPool\"\xc0\x03\n" +
 	"\x06Volume\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x12\n" +
@@ -1174,7 +1182,8 @@ const file_ark_v1_storage_proto_rawDesc = "" +
 	"\x13import_progress_pct\x18\t \x01(\rR\x11importProgressPct\x129\n" +
 	"\n" +
 	"created_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xe9\x01\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x127\n" +
+	"\trelations\x18\v \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\"\xe9\x01\n" +
 	"\x0eVolumeSnapshot\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x1b\n" +
@@ -1286,45 +1295,47 @@ var file_ark_v1_storage_proto_goTypes = []any{
 	(*WatchStorageRequest)(nil),      // 17: ark.v1.WatchStorageRequest
 	(*WatchStorageResponse)(nil),     // 18: ark.v1.WatchStorageResponse
 	(*timestamppb.Timestamp)(nil),    // 19: google.protobuf.Timestamp
-	(*MutationReceipt)(nil),          // 20: ark.v1.MutationReceipt
-	(WatchEventType)(0),              // 21: ark.v1.WatchEventType
+	(*ResourceRelations)(nil),        // 20: ark.v1.ResourceRelations
+	(*MutationReceipt)(nil),          // 21: ark.v1.MutationReceipt
+	(WatchEventType)(0),              // 22: ark.v1.WatchEventType
 }
 var file_ark_v1_storage_proto_depIdxs = []int32{
 	0,  // 0: ark.v1.Volume.access_mode:type_name -> ark.v1.VolumeAccessMode
 	1,  // 1: ark.v1.Volume.status:type_name -> ark.v1.VolumeStatus
 	19, // 2: ark.v1.Volume.created_at:type_name -> google.protobuf.Timestamp
-	19, // 3: ark.v1.VolumeSnapshot.created_at:type_name -> google.protobuf.Timestamp
-	2,  // 4: ark.v1.ListStoragePoolsResponse.pools:type_name -> ark.v1.StoragePool
-	3,  // 5: ark.v1.ListVolumesResponse.volumes:type_name -> ark.v1.Volume
-	0,  // 6: ark.v1.CreateVolumeRequest.access_mode:type_name -> ark.v1.VolumeAccessMode
-	3,  // 7: ark.v1.CreateVolumeResponse.volume:type_name -> ark.v1.Volume
-	20, // 8: ark.v1.CreateVolumeResponse.receipt:type_name -> ark.v1.MutationReceipt
-	3,  // 9: ark.v1.ResizeVolumeResponse.volume:type_name -> ark.v1.Volume
-	20, // 10: ark.v1.ResizeVolumeResponse.receipt:type_name -> ark.v1.MutationReceipt
-	20, // 11: ark.v1.DeleteVolumeResponse.receipt:type_name -> ark.v1.MutationReceipt
-	4,  // 12: ark.v1.CreateSnapshotResponse.snapshot:type_name -> ark.v1.VolumeSnapshot
-	20, // 13: ark.v1.CreateSnapshotResponse.receipt:type_name -> ark.v1.MutationReceipt
-	21, // 14: ark.v1.WatchStorageResponse.event_type:type_name -> ark.v1.WatchEventType
-	3,  // 15: ark.v1.WatchStorageResponse.volume:type_name -> ark.v1.Volume
-	5,  // 16: ark.v1.StorageService.ListStoragePools:input_type -> ark.v1.ListStoragePoolsRequest
-	7,  // 17: ark.v1.StorageService.ListVolumes:input_type -> ark.v1.ListVolumesRequest
-	9,  // 18: ark.v1.StorageService.CreateVolume:input_type -> ark.v1.CreateVolumeRequest
-	11, // 19: ark.v1.StorageService.ResizeVolume:input_type -> ark.v1.ResizeVolumeRequest
-	13, // 20: ark.v1.StorageService.DeleteVolume:input_type -> ark.v1.DeleteVolumeRequest
-	15, // 21: ark.v1.StorageService.CreateSnapshot:input_type -> ark.v1.CreateSnapshotRequest
-	17, // 22: ark.v1.StorageService.WatchStorage:input_type -> ark.v1.WatchStorageRequest
-	6,  // 23: ark.v1.StorageService.ListStoragePools:output_type -> ark.v1.ListStoragePoolsResponse
-	8,  // 24: ark.v1.StorageService.ListVolumes:output_type -> ark.v1.ListVolumesResponse
-	10, // 25: ark.v1.StorageService.CreateVolume:output_type -> ark.v1.CreateVolumeResponse
-	12, // 26: ark.v1.StorageService.ResizeVolume:output_type -> ark.v1.ResizeVolumeResponse
-	14, // 27: ark.v1.StorageService.DeleteVolume:output_type -> ark.v1.DeleteVolumeResponse
-	16, // 28: ark.v1.StorageService.CreateSnapshot:output_type -> ark.v1.CreateSnapshotResponse
-	18, // 29: ark.v1.StorageService.WatchStorage:output_type -> ark.v1.WatchStorageResponse
-	23, // [23:30] is the sub-list for method output_type
-	16, // [16:23] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	20, // 3: ark.v1.Volume.relations:type_name -> ark.v1.ResourceRelations
+	19, // 4: ark.v1.VolumeSnapshot.created_at:type_name -> google.protobuf.Timestamp
+	2,  // 5: ark.v1.ListStoragePoolsResponse.pools:type_name -> ark.v1.StoragePool
+	3,  // 6: ark.v1.ListVolumesResponse.volumes:type_name -> ark.v1.Volume
+	0,  // 7: ark.v1.CreateVolumeRequest.access_mode:type_name -> ark.v1.VolumeAccessMode
+	3,  // 8: ark.v1.CreateVolumeResponse.volume:type_name -> ark.v1.Volume
+	21, // 9: ark.v1.CreateVolumeResponse.receipt:type_name -> ark.v1.MutationReceipt
+	3,  // 10: ark.v1.ResizeVolumeResponse.volume:type_name -> ark.v1.Volume
+	21, // 11: ark.v1.ResizeVolumeResponse.receipt:type_name -> ark.v1.MutationReceipt
+	21, // 12: ark.v1.DeleteVolumeResponse.receipt:type_name -> ark.v1.MutationReceipt
+	4,  // 13: ark.v1.CreateSnapshotResponse.snapshot:type_name -> ark.v1.VolumeSnapshot
+	21, // 14: ark.v1.CreateSnapshotResponse.receipt:type_name -> ark.v1.MutationReceipt
+	22, // 15: ark.v1.WatchStorageResponse.event_type:type_name -> ark.v1.WatchEventType
+	3,  // 16: ark.v1.WatchStorageResponse.volume:type_name -> ark.v1.Volume
+	5,  // 17: ark.v1.StorageService.ListStoragePools:input_type -> ark.v1.ListStoragePoolsRequest
+	7,  // 18: ark.v1.StorageService.ListVolumes:input_type -> ark.v1.ListVolumesRequest
+	9,  // 19: ark.v1.StorageService.CreateVolume:input_type -> ark.v1.CreateVolumeRequest
+	11, // 20: ark.v1.StorageService.ResizeVolume:input_type -> ark.v1.ResizeVolumeRequest
+	13, // 21: ark.v1.StorageService.DeleteVolume:input_type -> ark.v1.DeleteVolumeRequest
+	15, // 22: ark.v1.StorageService.CreateSnapshot:input_type -> ark.v1.CreateSnapshotRequest
+	17, // 23: ark.v1.StorageService.WatchStorage:input_type -> ark.v1.WatchStorageRequest
+	6,  // 24: ark.v1.StorageService.ListStoragePools:output_type -> ark.v1.ListStoragePoolsResponse
+	8,  // 25: ark.v1.StorageService.ListVolumes:output_type -> ark.v1.ListVolumesResponse
+	10, // 26: ark.v1.StorageService.CreateVolume:output_type -> ark.v1.CreateVolumeResponse
+	12, // 27: ark.v1.StorageService.ResizeVolume:output_type -> ark.v1.ResizeVolumeResponse
+	14, // 28: ark.v1.StorageService.DeleteVolume:output_type -> ark.v1.DeleteVolumeResponse
+	16, // 29: ark.v1.StorageService.CreateSnapshot:output_type -> ark.v1.CreateSnapshotResponse
+	18, // 30: ark.v1.StorageService.WatchStorage:output_type -> ark.v1.WatchStorageResponse
+	24, // [24:31] is the sub-list for method output_type
+	17, // [17:24] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_storage_proto_init() }

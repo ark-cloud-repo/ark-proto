@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/activity.proto";
+import "ark/v1/common.proto";
+import "google/protobuf/struct.proto";
+
+enum TransactionMode {
+  TRANSACTION_MODE_UNSPECIFIED = 0;
+  TRANSACTION_MODE_IMMEDIATE = 1;
+  TRANSACTION_MODE_STAGED = 2;
+}
+
+enum OperationAction {
+  OPERATION_ACTION_UNSPECIFIED = 0;
+  OPERATION_ACTION_CREATE = 1;
+  OPERATION_ACTION_UPDATE = 2;
+  OPERATION_ACTION_DELETE = 3;
+}
+
+enum ResourceKind {
+  RESOURCE_KIND_UNSPECIFIED = 0;
+  RESOURCE_KIND_VIRTUAL_MACHINE = 1;
+  RESOURCE_KIND_POD = 2;
+  RESOURCE_KIND_VPC = 3;
+  RESOURCE_KIND_SUBNET = 4;
+  RESOURCE_KIND_FLOATING_IP = 5;
+  RESOURCE_KIND_VOLUME = 6;
+  RESOURCE_KIND_NODE_ROLES = 7;
+  RESOURCE_KIND_PLUGIN = 8;
+}
+
+message TransactionOperation {
+  string operation_id = 1;
+  OperationAction action = 2;
+  ResourceKind kind = 3;
+  string tenant_id = 4;
+  string target_name = 5;
+  google.protobuf.Struct spec = 6;
+}
+
+message OperationValidationResult {
+  string operation_id = 1;
+  bool passed = 2;
+  string stage = 3;
+  string field = 4;
+  string error_code = 5;
+  string error_message = 6;
+}
+
+message ValidateTransactionRequest {
+  TransactionMode mode = 1;
+  string comment = 2;
+  repeated TransactionOperation operations = 3;
+}
+
+message ValidateTransactionResponse {
+  bool valid = 1;
+  ValidationTiming timing = 2;
+  repeated OperationValidationResult results = 3;
+}
+
+message CommitTransactionRequest {
+  TransactionMode mode = 1;
+  string comment = 2;
+  repeated TransactionOperation operations = 3;
+}
+
+message CommitTransactionResponse {
+  MutationReceipt receipt = 1;
+  ActivityEvent activity = 2;
+}
+
+service TransactionService {
+  rpc ValidateTransaction(ValidateTransactionRequest) returns (ValidateTransactionResponse);
+  rpc CommitTransaction(CommitTransactionRequest) returns (CommitTransactionResponse);
+}

@@ -99,10 +99,29 @@ message WatchActivitiesResponse {
   ActivityEvent event = 1;
 }
 
+message GetRevisionSnapshotRequest {
+  string tenant_id = 1;
+  string revision_id = 2;
+}
+
+message ResourceStateEntry {
+  string kind = 1;
+  string id = 2;
+  string name = 3;
+  ResourceRelations relations = 4;
+  string summary = 5;
+}
+
+message GetRevisionSnapshotResponse {
+  string revision_id = 1;
+  repeated ResourceStateEntry resources = 2;
+}
+
 service ActivityService {
   rpc ListActivities(ListActivitiesRequest) returns (ListActivitiesResponse);
   rpc GetActivity(GetActivityRequest) returns (GetActivityResponse);
   rpc SimulateRollback(SimulateRollbackRequest) returns (SimulateRollbackResponse);
   rpc ExecuteRollback(ExecuteRollbackRequest) returns (ExecuteRollbackResponse);
+  rpc GetRevisionSnapshot(GetRevisionSnapshotRequest) returns (GetRevisionSnapshotResponse);
   rpc WatchActivities(WatchActivitiesRequest) returns (stream WatchActivitiesResponse);
 }

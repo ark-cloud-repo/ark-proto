@@ -45,6 +45,9 @@ const (
 	// ActivityServiceExecuteRollbackProcedure is the fully-qualified name of the ActivityService's
 	// ExecuteRollback RPC.
 	ActivityServiceExecuteRollbackProcedure = "/ark.v1.ActivityService/ExecuteRollback"
+	// ActivityServiceGetRevisionSnapshotProcedure is the fully-qualified name of the ActivityService's
+	// GetRevisionSnapshot RPC.
+	ActivityServiceGetRevisionSnapshotProcedure = "/ark.v1.ActivityService/GetRevisionSnapshot"
 	// ActivityServiceWatchActivitiesProcedure is the fully-qualified name of the ActivityService's
 	// WatchActivities RPC.
 	ActivityServiceWatchActivitiesProcedure = "/ark.v1.ActivityService/WatchActivities"
@@ -56,6 +59,7 @@ type ActivityServiceClient interface {
 	GetActivity(context.Context, *connect.Request[v1.GetActivityRequest]) (*connect.Response[v1.GetActivityResponse], error)
 	SimulateRollback(context.Context, *connect.Request[v1.SimulateRollbackRequest]) (*connect.Response[v1.SimulateRollbackResponse], error)
 	ExecuteRollback(context.Context, *connect.Request[v1.ExecuteRollbackRequest]) (*connect.Response[v1.ExecuteRollbackResponse], error)
+	GetRevisionSnapshot(context.Context, *connect.Request[v1.GetRevisionSnapshotRequest]) (*connect.Response[v1.GetRevisionSnapshotResponse], error)
 	WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest]) (*connect.ServerStreamForClient[v1.WatchActivitiesResponse], error)
 }
 
@@ -94,6 +98,12 @@ func NewActivityServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(activityServiceMethods.ByName("ExecuteRollback")),
 			connect.WithClientOptions(opts...),
 		),
+		getRevisionSnapshot: connect.NewClient[v1.GetRevisionSnapshotRequest, v1.GetRevisionSnapshotResponse](
+			httpClient,
+			baseURL+ActivityServiceGetRevisionSnapshotProcedure,
+			connect.WithSchema(activityServiceMethods.ByName("GetRevisionSnapshot")),
+			connect.WithClientOptions(opts...),
+		),
 		watchActivities: connect.NewClient[v1.WatchActivitiesRequest, v1.WatchActivitiesResponse](
 			httpClient,
 			baseURL+ActivityServiceWatchActivitiesProcedure,
@@ -105,11 +115,12 @@ func NewActivityServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 
 // activityServiceClient implements ActivityServiceClient.
 type activityServiceClient struct {
-	listActivities   *connect.Client[v1.ListActivitiesRequest, v1.ListActivitiesResponse]
-	getActivity      *connect.Client[v1.GetActivityRequest, v1.GetActivityResponse]
-	simulateRollback *connect.Client[v1.SimulateRollbackRequest, v1.SimulateRollbackResponse]
-	executeRollback  *connect.Client[v1.ExecuteRollbackRequest, v1.ExecuteRollbackResponse]
-	watchActivities  *connect.Client[v1.WatchActivitiesRequest, v1.WatchActivitiesResponse]
+	listActivities      *connect.Client[v1.ListActivitiesRequest, v1.ListActivitiesResponse]
+	getActivity         *connect.Client[v1.GetActivityRequest, v1.GetActivityResponse]
+	simulateRollback    *connect.Client[v1.SimulateRollbackRequest, v1.SimulateRollbackResponse]
+	executeRollback     *connect.Client[v1.ExecuteRollbackRequest, v1.ExecuteRollbackResponse]
+	getRevisionSnapshot *connect.Client[v1.GetRevisionSnapshotRequest, v1.GetRevisionSnapshotResponse]
+	watchActivities     *connect.Client[v1.WatchActivitiesRequest, v1.WatchActivitiesResponse]
 }
 
 // ListActivities calls ark.v1.ActivityService.ListActivities.
@@ -132,6 +143,11 @@ func (c *activityServiceClient) ExecuteRollback(ctx context.Context, req *connec
 	return c.executeRollback.CallUnary(ctx, req)
 }
 
+// GetRevisionSnapshot calls ark.v1.ActivityService.GetRevisionSnapshot.
+func (c *activityServiceClient) GetRevisionSnapshot(ctx context.Context, req *connect.Request[v1.GetRevisionSnapshotRequest]) (*connect.Response[v1.GetRevisionSnapshotResponse], error) {
+	return c.getRevisionSnapshot.CallUnary(ctx, req)
+}
+
 // WatchActivities calls ark.v1.ActivityService.WatchActivities.
 func (c *activityServiceClient) WatchActivities(ctx context.Context, req *connect.Request[v1.WatchActivitiesRequest]) (*connect.ServerStreamForClient[v1.WatchActivitiesResponse], error) {
 	return c.watchActivities.CallServerStream(ctx, req)
@@ -143,6 +159,7 @@ type ActivityServiceHandler interface {
 	GetActivity(context.Context, *connect.Request[v1.GetActivityRequest]) (*connect.Response[v1.GetActivityResponse], error)
 	SimulateRollback(context.Context, *connect.Request[v1.SimulateRollbackRequest]) (*connect.Response[v1.SimulateRollbackResponse], error)
 	ExecuteRollback(context.Context, *connect.Request[v1.ExecuteRollbackRequest]) (*connect.Response[v1.ExecuteRollbackResponse], error)
+	GetRevisionSnapshot(context.Context, *connect.Request[v1.GetRevisionSnapshotRequest]) (*connect.Response[v1.GetRevisionSnapshotResponse], error)
 	WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest], *connect.ServerStream[v1.WatchActivitiesResponse]) error
 }
 
@@ -177,6 +194,12 @@ func NewActivityServiceHandler(svc ActivityServiceHandler, opts ...connect.Handl
 		connect.WithSchema(activityServiceMethods.ByName("ExecuteRollback")),
 		connect.WithHandlerOptions(opts...),
 	)
+	activityServiceGetRevisionSnapshotHandler := connect.NewUnaryHandler(
+		ActivityServiceGetRevisionSnapshotProcedure,
+		svc.GetRevisionSnapshot,
+		connect.WithSchema(activityServiceMethods.ByName("GetRevisionSnapshot")),
+		connect.WithHandlerOptions(opts...),
+	)
 	activityServiceWatchActivitiesHandler := connect.NewServerStreamHandler(
 		ActivityServiceWatchActivitiesProcedure,
 		svc.WatchActivities,
@@ -193,6 +216,8 @@ func NewActivityServiceHandler(svc ActivityServiceHandler, opts ...connect.Handl
 			activityServiceSimulateRollbackHandler.ServeHTTP(w, r)
 		case ActivityServiceExecuteRollbackProcedure:
 			activityServiceExecuteRollbackHandler.ServeHTTP(w, r)
+		case ActivityServiceGetRevisionSnapshotProcedure:
+			activityServiceGetRevisionSnapshotHandler.ServeHTTP(w, r)
 		case ActivityServiceWatchActivitiesProcedure:
 			activityServiceWatchActivitiesHandler.ServeHTTP(w, r)
 		default:
@@ -218,6 +243,10 @@ func (UnimplementedActivityServiceHandler) SimulateRollback(context.Context, *co
 
 func (UnimplementedActivityServiceHandler) ExecuteRollback(context.Context, *connect.Request[v1.ExecuteRollbackRequest]) (*connect.Response[v1.ExecuteRollbackResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.ExecuteRollback is not implemented"))
+}
+
+func (UnimplementedActivityServiceHandler) GetRevisionSnapshot(context.Context, *connect.Request[v1.GetRevisionSnapshotRequest]) (*connect.Response[v1.GetRevisionSnapshotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.GetRevisionSnapshot is not implemented"))
 }
 
 func (UnimplementedActivityServiceHandler) WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest], *connect.ServerStream[v1.WatchActivitiesResponse]) error {

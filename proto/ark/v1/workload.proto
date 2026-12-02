@@ -75,6 +75,7 @@ message Workload {
   WorkloadTelemetry telemetry = 9;
   RevisionRef revision = 10;
   google.protobuf.Timestamp created_at = 11;
+  ResourceRelations relations = 12;
 }
 
 message ListWorkloadsRequest {

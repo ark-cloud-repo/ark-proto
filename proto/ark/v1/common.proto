@@ -26,6 +26,13 @@ message MutationReceipt {
   string activity_id = 3;
 }
 
+message ResourceRelations {
+  string vpc_id = 1;
+  string subnet_id = 2;
+  string node_id = 3;
+  repeated string volume_ids = 4;
+}
+
 enum WorkloadStatus {
   WORKLOAD_STATUS_UNSPECIFIED = 0;
   WORKLOAD_STATUS_PROVISIONING = 1;

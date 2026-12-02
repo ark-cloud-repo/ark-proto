@@ -39,6 +39,7 @@ message Volume {
   string attached_workload_id = 8;
   uint32 import_progress_pct = 9;
   google.protobuf.Timestamp created_at = 10;
+  ResourceRelations relations = 11;
 }
 
 message VolumeSnapshot {

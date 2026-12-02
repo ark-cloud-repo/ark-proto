@@ -525,6 +525,7 @@ type Workload struct {
 	Telemetry     *WorkloadTelemetry     `protobuf:"bytes,9,opt,name=telemetry,proto3" json:"telemetry,omitempty"`
 	Revision      *RevisionRef           `protobuf:"bytes,10,opt,name=revision,proto3" json:"revision,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Relations     *ResourceRelations     `protobuf:"bytes,12,opt,name=relations,proto3" json:"relations,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -632,6 +633,13 @@ func (x *Workload) GetRevision() *RevisionRef {
 func (x *Workload) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Workload) GetRelations() *ResourceRelations {
+	if x != nil {
+		return x.Relations
 	}
 	return nil
 }
@@ -1679,7 +1687,7 @@ const file_ark_v1_workload_proto_rawDesc = "" +
 	"\n" +
 	"net_rx_bps\x18\x04 \x01(\x04R\bnetRxBps\x12\x1c\n" +
 	"\n" +
-	"net_tx_bps\x18\x05 \x01(\x04R\bnetTxBps\"\xb6\x03\n" +
+	"net_tx_bps\x18\x05 \x01(\x04R\bnetTxBps\"\xef\x03\n" +
 	"\bWorkload\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x12\n" +
@@ -1693,7 +1701,8 @@ const file_ark_v1_workload_proto_rawDesc = "" +
 	"\brevision\x18\n" +
 	" \x01(\v2\x13.ark.v1.RevisionRefR\brevision\x129\n" +
 	"\n" +
-	"created_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x80\x01\n" +
+	"created_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x127\n" +
+	"\trelations\x18\f \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\"\x80\x01\n" +
 	"\x14ListWorkloadsRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x125\n" +
 	"\vkind_filter\x18\x02 \x01(\x0e2\x14.ark.v1.WorkloadKindR\n" +
@@ -1838,8 +1847,9 @@ var file_ark_v1_workload_proto_goTypes = []any{
 	(WorkloadStatus)(0),                 // 27: ark.v1.WorkloadStatus
 	(*RevisionRef)(nil),                 // 28: ark.v1.RevisionRef
 	(*timestamppb.Timestamp)(nil),       // 29: google.protobuf.Timestamp
-	(*MutationReceipt)(nil),             // 30: ark.v1.MutationReceipt
-	(WatchEventType)(0),                 // 31: ark.v1.WatchEventType
+	(*ResourceRelations)(nil),           // 30: ark.v1.ResourceRelations
+	(*MutationReceipt)(nil),             // 31: ark.v1.MutationReceipt
+	(WatchEventType)(0),                 // 32: ark.v1.WatchEventType
 }
 var file_ark_v1_workload_proto_depIdxs = []int32{
 	3,  // 0: ark.v1.WorkloadSpec.nics:type_name -> ark.v1.NetworkAttachment
@@ -1851,49 +1861,50 @@ var file_ark_v1_workload_proto_depIdxs = []int32{
 	6,  // 6: ark.v1.Workload.telemetry:type_name -> ark.v1.WorkloadTelemetry
 	28, // 7: ark.v1.Workload.revision:type_name -> ark.v1.RevisionRef
 	29, // 8: ark.v1.Workload.created_at:type_name -> google.protobuf.Timestamp
-	0,  // 9: ark.v1.ListWorkloadsRequest.kind_filter:type_name -> ark.v1.WorkloadKind
-	7,  // 10: ark.v1.ListWorkloadsResponse.workloads:type_name -> ark.v1.Workload
-	7,  // 11: ark.v1.GetWorkloadResponse.workload:type_name -> ark.v1.Workload
-	0,  // 12: ark.v1.CreateWorkloadRequest.kind:type_name -> ark.v1.WorkloadKind
-	5,  // 13: ark.v1.CreateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
-	7,  // 14: ark.v1.CreateWorkloadResponse.workload:type_name -> ark.v1.Workload
-	30, // 15: ark.v1.CreateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	5,  // 16: ark.v1.UpdateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
-	7,  // 17: ark.v1.UpdateWorkloadResponse.workload:type_name -> ark.v1.Workload
-	30, // 18: ark.v1.UpdateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	30, // 19: ark.v1.DeleteWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	1,  // 20: ark.v1.PowerActionWorkloadRequest.action:type_name -> ark.v1.PowerAction
-	7,  // 21: ark.v1.PowerActionWorkloadResponse.workload:type_name -> ark.v1.Workload
-	30, // 22: ark.v1.PowerActionWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	7,  // 23: ark.v1.LiveMigrateWorkloadResponse.workload:type_name -> ark.v1.Workload
-	30, // 24: ark.v1.LiveMigrateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	2,  // 25: ark.v1.OpenConsoleTicketRequest.kind:type_name -> ark.v1.ConsoleKind
-	29, // 26: ark.v1.OpenConsoleTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
-	31, // 27: ark.v1.WatchWorkloadsResponse.event_type:type_name -> ark.v1.WatchEventType
-	7,  // 28: ark.v1.WatchWorkloadsResponse.workload:type_name -> ark.v1.Workload
-	8,  // 29: ark.v1.WorkloadService.ListWorkloads:input_type -> ark.v1.ListWorkloadsRequest
-	10, // 30: ark.v1.WorkloadService.GetWorkload:input_type -> ark.v1.GetWorkloadRequest
-	12, // 31: ark.v1.WorkloadService.CreateWorkload:input_type -> ark.v1.CreateWorkloadRequest
-	14, // 32: ark.v1.WorkloadService.UpdateWorkload:input_type -> ark.v1.UpdateWorkloadRequest
-	16, // 33: ark.v1.WorkloadService.DeleteWorkload:input_type -> ark.v1.DeleteWorkloadRequest
-	18, // 34: ark.v1.WorkloadService.PowerActionWorkload:input_type -> ark.v1.PowerActionWorkloadRequest
-	20, // 35: ark.v1.WorkloadService.LiveMigrateWorkload:input_type -> ark.v1.LiveMigrateWorkloadRequest
-	22, // 36: ark.v1.WorkloadService.OpenConsoleTicket:input_type -> ark.v1.OpenConsoleTicketRequest
-	24, // 37: ark.v1.WorkloadService.WatchWorkloads:input_type -> ark.v1.WatchWorkloadsRequest
-	9,  // 38: ark.v1.WorkloadService.ListWorkloads:output_type -> ark.v1.ListWorkloadsResponse
-	11, // 39: ark.v1.WorkloadService.GetWorkload:output_type -> ark.v1.GetWorkloadResponse
-	13, // 40: ark.v1.WorkloadService.CreateWorkload:output_type -> ark.v1.CreateWorkloadResponse
-	15, // 41: ark.v1.WorkloadService.UpdateWorkload:output_type -> ark.v1.UpdateWorkloadResponse
-	17, // 42: ark.v1.WorkloadService.DeleteWorkload:output_type -> ark.v1.DeleteWorkloadResponse
-	19, // 43: ark.v1.WorkloadService.PowerActionWorkload:output_type -> ark.v1.PowerActionWorkloadResponse
-	21, // 44: ark.v1.WorkloadService.LiveMigrateWorkload:output_type -> ark.v1.LiveMigrateWorkloadResponse
-	23, // 45: ark.v1.WorkloadService.OpenConsoleTicket:output_type -> ark.v1.OpenConsoleTicketResponse
-	25, // 46: ark.v1.WorkloadService.WatchWorkloads:output_type -> ark.v1.WatchWorkloadsResponse
-	38, // [38:47] is the sub-list for method output_type
-	29, // [29:38] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	30, // 9: ark.v1.Workload.relations:type_name -> ark.v1.ResourceRelations
+	0,  // 10: ark.v1.ListWorkloadsRequest.kind_filter:type_name -> ark.v1.WorkloadKind
+	7,  // 11: ark.v1.ListWorkloadsResponse.workloads:type_name -> ark.v1.Workload
+	7,  // 12: ark.v1.GetWorkloadResponse.workload:type_name -> ark.v1.Workload
+	0,  // 13: ark.v1.CreateWorkloadRequest.kind:type_name -> ark.v1.WorkloadKind
+	5,  // 14: ark.v1.CreateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
+	7,  // 15: ark.v1.CreateWorkloadResponse.workload:type_name -> ark.v1.Workload
+	31, // 16: ark.v1.CreateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	5,  // 17: ark.v1.UpdateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
+	7,  // 18: ark.v1.UpdateWorkloadResponse.workload:type_name -> ark.v1.Workload
+	31, // 19: ark.v1.UpdateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	31, // 20: ark.v1.DeleteWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	1,  // 21: ark.v1.PowerActionWorkloadRequest.action:type_name -> ark.v1.PowerAction
+	7,  // 22: ark.v1.PowerActionWorkloadResponse.workload:type_name -> ark.v1.Workload
+	31, // 23: ark.v1.PowerActionWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	7,  // 24: ark.v1.LiveMigrateWorkloadResponse.workload:type_name -> ark.v1.Workload
+	31, // 25: ark.v1.LiveMigrateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	2,  // 26: ark.v1.OpenConsoleTicketRequest.kind:type_name -> ark.v1.ConsoleKind
+	29, // 27: ark.v1.OpenConsoleTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
+	32, // 28: ark.v1.WatchWorkloadsResponse.event_type:type_name -> ark.v1.WatchEventType
+	7,  // 29: ark.v1.WatchWorkloadsResponse.workload:type_name -> ark.v1.Workload
+	8,  // 30: ark.v1.WorkloadService.ListWorkloads:input_type -> ark.v1.ListWorkloadsRequest
+	10, // 31: ark.v1.WorkloadService.GetWorkload:input_type -> ark.v1.GetWorkloadRequest
+	12, // 32: ark.v1.WorkloadService.CreateWorkload:input_type -> ark.v1.CreateWorkloadRequest
+	14, // 33: ark.v1.WorkloadService.UpdateWorkload:input_type -> ark.v1.UpdateWorkloadRequest
+	16, // 34: ark.v1.WorkloadService.DeleteWorkload:input_type -> ark.v1.DeleteWorkloadRequest
+	18, // 35: ark.v1.WorkloadService.PowerActionWorkload:input_type -> ark.v1.PowerActionWorkloadRequest
+	20, // 36: ark.v1.WorkloadService.LiveMigrateWorkload:input_type -> ark.v1.LiveMigrateWorkloadRequest
+	22, // 37: ark.v1.WorkloadService.OpenConsoleTicket:input_type -> ark.v1.OpenConsoleTicketRequest
+	24, // 38: ark.v1.WorkloadService.WatchWorkloads:input_type -> ark.v1.WatchWorkloadsRequest
+	9,  // 39: ark.v1.WorkloadService.ListWorkloads:output_type -> ark.v1.ListWorkloadsResponse
+	11, // 40: ark.v1.WorkloadService.GetWorkload:output_type -> ark.v1.GetWorkloadResponse
+	13, // 41: ark.v1.WorkloadService.CreateWorkload:output_type -> ark.v1.CreateWorkloadResponse
+	15, // 42: ark.v1.WorkloadService.UpdateWorkload:output_type -> ark.v1.UpdateWorkloadResponse
+	17, // 43: ark.v1.WorkloadService.DeleteWorkload:output_type -> ark.v1.DeleteWorkloadResponse
+	19, // 44: ark.v1.WorkloadService.PowerActionWorkload:output_type -> ark.v1.PowerActionWorkloadResponse
+	21, // 45: ark.v1.WorkloadService.LiveMigrateWorkload:output_type -> ark.v1.LiveMigrateWorkloadResponse
+	23, // 46: ark.v1.WorkloadService.OpenConsoleTicket:output_type -> ark.v1.OpenConsoleTicketResponse
+	25, // 47: ark.v1.WorkloadService.WatchWorkloads:output_type -> ark.v1.WatchWorkloadsResponse
+	39, // [39:48] is the sub-list for method output_type
+	30, // [30:39] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_workload_proto_init() }

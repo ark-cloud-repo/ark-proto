@@ -459,6 +459,74 @@ func (x *MutationReceipt) GetActivityId() string {
 	return ""
 }
 
+type ResourceRelations struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VpcId         string                 `protobuf:"bytes,1,opt,name=vpc_id,json=vpcId,proto3" json:"vpc_id,omitempty"`
+	SubnetId      string                 `protobuf:"bytes,2,opt,name=subnet_id,json=subnetId,proto3" json:"subnet_id,omitempty"`
+	NodeId        string                 `protobuf:"bytes,3,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	VolumeIds     []string               `protobuf:"bytes,4,rep,name=volume_ids,json=volumeIds,proto3" json:"volume_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourceRelations) Reset() {
+	*x = ResourceRelations{}
+	mi := &file_ark_v1_common_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourceRelations) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceRelations) ProtoMessage() {}
+
+func (x *ResourceRelations) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_common_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourceRelations.ProtoReflect.Descriptor instead.
+func (*ResourceRelations) Descriptor() ([]byte, []int) {
+	return file_ark_v1_common_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ResourceRelations) GetVpcId() string {
+	if x != nil {
+		return x.VpcId
+	}
+	return ""
+}
+
+func (x *ResourceRelations) GetSubnetId() string {
+	if x != nil {
+		return x.SubnetId
+	}
+	return ""
+}
+
+func (x *ResourceRelations) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *ResourceRelations) GetVolumeIds() []string {
+	if x != nil {
+		return x.VolumeIds
+	}
+	return nil
+}
+
 var File_ark_v1_common_proto protoreflect.FileDescriptor
 
 const file_ark_v1_common_proto_rawDesc = "" +
@@ -479,7 +547,13 @@ const file_ark_v1_common_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\v2\x13.ark.v1.RevisionRefR\brevision\x120\n" +
 	"\x06timing\x18\x02 \x01(\v2\x18.ark.v1.ValidationTimingR\x06timing\x12\x1f\n" +
 	"\vactivity_id\x18\x03 \x01(\tR\n" +
-	"activityId*\xab\x02\n" +
+	"activityId\"\x7f\n" +
+	"\x11ResourceRelations\x12\x15\n" +
+	"\x06vpc_id\x18\x01 \x01(\tR\x05vpcId\x12\x1b\n" +
+	"\tsubnet_id\x18\x02 \x01(\tR\bsubnetId\x12\x17\n" +
+	"\anode_id\x18\x03 \x01(\tR\x06nodeId\x12\x1d\n" +
+	"\n" +
+	"volume_ids\x18\x04 \x03(\tR\tvolumeIds*\xab\x02\n" +
 	"\x0eWorkloadStatus\x12\x1f\n" +
 	"\x1bWORKLOAD_STATUS_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cWORKLOAD_STATUS_PROVISIONING\x10\x01\x12\x1b\n" +
@@ -532,7 +606,7 @@ func file_ark_v1_common_proto_rawDescGZIP() []byte {
 }
 
 var file_ark_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_ark_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_ark_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_ark_v1_common_proto_goTypes = []any{
 	(WorkloadStatus)(0),           // 0: ark.v1.WorkloadStatus
 	(WatchEventType)(0),           // 1: ark.v1.WatchEventType
@@ -541,10 +615,11 @@ var file_ark_v1_common_proto_goTypes = []any{
 	(*RevisionRef)(nil),           // 4: ark.v1.RevisionRef
 	(*ValidationTiming)(nil),      // 5: ark.v1.ValidationTiming
 	(*MutationReceipt)(nil),       // 6: ark.v1.MutationReceipt
-	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
+	(*ResourceRelations)(nil),     // 7: ark.v1.ResourceRelations
+	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
 }
 var file_ark_v1_common_proto_depIdxs = []int32{
-	7, // 0: ark.v1.RevisionRef.committed_at:type_name -> google.protobuf.Timestamp
+	8, // 0: ark.v1.RevisionRef.committed_at:type_name -> google.protobuf.Timestamp
 	4, // 1: ark.v1.MutationReceipt.revision:type_name -> ark.v1.RevisionRef
 	5, // 2: ark.v1.MutationReceipt.timing:type_name -> ark.v1.ValidationTiming
 	3, // [3:3] is the sub-list for method output_type
@@ -565,7 +640,7 @@ func file_ark_v1_common_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_common_proto_rawDesc), len(file_ark_v1_common_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

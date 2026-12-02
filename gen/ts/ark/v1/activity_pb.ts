@@ -4,7 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { ActionType, RevisionRef, ValidationTiming } from "./common_pb";
+import type { ActionType, ResourceRelations, RevisionRef, ValidationTiming } from "./common_pb";
 import { file_ark_v1_common } from "./common_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file ark/v1/activity.proto.
  */
 export const file_ark_v1_activity: GenFile = /*@__PURE__*/
-  fileDesc("ChVhcmsvdjEvYWN0aXZpdHkucHJvdG8SBmFyay52MSJGCgpGaWVsZERlbHRhEg0KBWZpZWxkGAEgASgJEhQKDGJlZm9yZV92YWx1ZRgCIAEoCRITCgthZnRlcl92YWx1ZRgDIAEoCSK+AQoKQWN0aW9uSXRlbRInCgthY3Rpb25fdHlwZRgBIAEoDjISLmFyay52MS5BY3Rpb25UeXBlEhMKC2JhZGdlX2xhYmVsGAIgASgJEhMKC3RhcmdldF9raW5kGAMgASgJEhMKC3RhcmdldF9uYW1lGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSIgoGZGVsdGFzGAYgAygLMhIuYXJrLnYxLkZpZWxkRGVsdGESEwoLc3RhdGVfbGFiZWwYByABKAkitAIKDUFjdGl2aXR5RXZlbnQSCgoCaWQYASABKAkSEQoJdGVuYW50X2lkGAIgASgJEhMKC3JldmlzaW9uX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEg0KBWFjdG9yGAUgASgJEhEKCXNvdXJjZV9pcBgGIAEoCRImCgZzdGF0dXMYByABKA4yFi5hcmsudjEuQWN0aXZpdHlTdGF0dXMSFgoOZmFpbHVyZV9yZWFzb24YCCABKAkSKAoGdGltaW5nGAkgASgLMhguYXJrLnYxLlZhbGlkYXRpb25UaW1pbmcSIwoHYWN0aW9ucxgKIAMoCzISLmFyay52MS5BY3Rpb25JdGVtEi8KC29jY3VycmVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKUAQoOUm9sbGJhY2tJbXBhY3QSGgoSdGFyZ2V0X3JldmlzaW9uX2lkGAEgASgJEhgKEHRlYXJkb3duX2VmZmVjdHMYAiADKAkSFwoPcmVzdG9yZV9lZmZlY3RzGAMgAygJEhsKE3NhZmVfZHJ5X3J1bl9wYXNzZWQYBCABKAgSFgoOYmxvY2tlcl9yZWFzb24YBSABKAkicwoVTGlzdEFjdGl2aXRpZXNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIpCg1hY3Rpb25fZmlsdGVyGAMgASgOMhIuYXJrLnYxLkFjdGlvblR5cGUSDQoFbGltaXQYBCABKA0iPwoWTGlzdEFjdGl2aXRpZXNSZXNwb25zZRIlCgZldmVudHMYASADKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCIzChJHZXRBY3Rpdml0eVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJIjsKE0dldEFjdGl2aXR5UmVzcG9uc2USJAoFZXZlbnQYASABKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCJBChdTaW11bGF0ZVJvbGxiYWNrUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSEwoLYWN0aXZpdHlfaWQYAiABKAkiQgoYU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlEiYKBmltcGFjdBgBIAEoCzIWLmFyay52MS5Sb2xsYmFja0ltcGFjdCJAChZFeGVjdXRlUm9sbGJhY2tSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRITCgthY3Rpdml0eV9pZBgCIAEoCSJvChdFeGVjdXRlUm9sbGJhY2tSZXNwb25zZRItCg5yb2xsYmFja19ldmVudBgBIAEoCzIVLmFyay52MS5BY3Rpdml0eUV2ZW50EiUKCHJldmlzaW9uGAIgASgLMhMuYXJrLnYxLlJldmlzaW9uUmVmIisKFldhdGNoQWN0aXZpdGllc1JlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJIj8KF1dhdGNoQWN0aXZpdGllc1Jlc3BvbnNlEiQKBWV2ZW50GAEgASgLMhUuYXJrLnYxLkFjdGl2aXR5RXZlbnQq0QEKDkFjdGl2aXR5U3RhdHVzEh8KG0FDVElWSVRZX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF0FDVElWSVRZX1NUQVRVU19BUFBMSUVEEAESHwobQUNUSVZJVFlfU1RBVFVTX1JFQ09OQ0lMSU5HEAISIQodQUNUSVZJVFlfU1RBVFVTX0FVVE9fUkVWRVJURUQQAxIfChtBQ1RJVklUWV9TVEFUVVNfUk9MTEVEX0JBQ0sQBBIcChhBQ1RJVklUWV9TVEFUVVNfREVHUkFERUQQBTKrAwoPQWN0aXZpdHlTZXJ2aWNlEk8KDkxpc3RBY3Rpdml0aWVzEh0uYXJrLnYxLkxpc3RBY3Rpdml0aWVzUmVxdWVzdBoeLmFyay52MS5MaXN0QWN0aXZpdGllc1Jlc3BvbnNlEkYKC0dldEFjdGl2aXR5EhouYXJrLnYxLkdldEFjdGl2aXR5UmVxdWVzdBobLmFyay52MS5HZXRBY3Rpdml0eVJlc3BvbnNlElUKEFNpbXVsYXRlUm9sbGJhY2sSHy5hcmsudjEuU2ltdWxhdGVSb2xsYmFja1JlcXVlc3QaIC5hcmsudjEuU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlElIKD0V4ZWN1dGVSb2xsYmFjaxIeLmFyay52MS5FeGVjdXRlUm9sbGJhY2tSZXF1ZXN0Gh8uYXJrLnYxLkV4ZWN1dGVSb2xsYmFja1Jlc3BvbnNlElQKD1dhdGNoQWN0aXZpdGllcxIeLmFyay52MS5XYXRjaEFjdGl2aXRpZXNSZXF1ZXN0Gh8uYXJrLnYxLldhdGNoQWN0aXZpdGllc1Jlc3BvbnNlMAFCiwEKCmNvbS5hcmsudjFCDUFjdGl2aXR5UHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_google_protobuf_timestamp]);
+  fileDesc("ChVhcmsvdjEvYWN0aXZpdHkucHJvdG8SBmFyay52MSJGCgpGaWVsZERlbHRhEg0KBWZpZWxkGAEgASgJEhQKDGJlZm9yZV92YWx1ZRgCIAEoCRITCgthZnRlcl92YWx1ZRgDIAEoCSK+AQoKQWN0aW9uSXRlbRInCgthY3Rpb25fdHlwZRgBIAEoDjISLmFyay52MS5BY3Rpb25UeXBlEhMKC2JhZGdlX2xhYmVsGAIgASgJEhMKC3RhcmdldF9raW5kGAMgASgJEhMKC3RhcmdldF9uYW1lGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSIgoGZGVsdGFzGAYgAygLMhIuYXJrLnYxLkZpZWxkRGVsdGESEwoLc3RhdGVfbGFiZWwYByABKAkitAIKDUFjdGl2aXR5RXZlbnQSCgoCaWQYASABKAkSEQoJdGVuYW50X2lkGAIgASgJEhMKC3JldmlzaW9uX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEg0KBWFjdG9yGAUgASgJEhEKCXNvdXJjZV9pcBgGIAEoCRImCgZzdGF0dXMYByABKA4yFi5hcmsudjEuQWN0aXZpdHlTdGF0dXMSFgoOZmFpbHVyZV9yZWFzb24YCCABKAkSKAoGdGltaW5nGAkgASgLMhguYXJrLnYxLlZhbGlkYXRpb25UaW1pbmcSIwoHYWN0aW9ucxgKIAMoCzISLmFyay52MS5BY3Rpb25JdGVtEi8KC29jY3VycmVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKUAQoOUm9sbGJhY2tJbXBhY3QSGgoSdGFyZ2V0X3JldmlzaW9uX2lkGAEgASgJEhgKEHRlYXJkb3duX2VmZmVjdHMYAiADKAkSFwoPcmVzdG9yZV9lZmZlY3RzGAMgAygJEhsKE3NhZmVfZHJ5X3J1bl9wYXNzZWQYBCABKAgSFgoOYmxvY2tlcl9yZWFzb24YBSABKAkicwoVTGlzdEFjdGl2aXRpZXNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIpCg1hY3Rpb25fZmlsdGVyGAMgASgOMhIuYXJrLnYxLkFjdGlvblR5cGUSDQoFbGltaXQYBCABKA0iPwoWTGlzdEFjdGl2aXRpZXNSZXNwb25zZRIlCgZldmVudHMYASADKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCIzChJHZXRBY3Rpdml0eVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJIjsKE0dldEFjdGl2aXR5UmVzcG9uc2USJAoFZXZlbnQYASABKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCJBChdTaW11bGF0ZVJvbGxiYWNrUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSEwoLYWN0aXZpdHlfaWQYAiABKAkiQgoYU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlEiYKBmltcGFjdBgBIAEoCzIWLmFyay52MS5Sb2xsYmFja0ltcGFjdCJAChZFeGVjdXRlUm9sbGJhY2tSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRITCgthY3Rpdml0eV9pZBgCIAEoCSJvChdFeGVjdXRlUm9sbGJhY2tSZXNwb25zZRItCg5yb2xsYmFja19ldmVudBgBIAEoCzIVLmFyay52MS5BY3Rpdml0eUV2ZW50EiUKCHJldmlzaW9uGAIgASgLMhMuYXJrLnYxLlJldmlzaW9uUmVmIisKFldhdGNoQWN0aXZpdGllc1JlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJIj8KF1dhdGNoQWN0aXZpdGllc1Jlc3BvbnNlEiQKBWV2ZW50GAEgASgLMhUuYXJrLnYxLkFjdGl2aXR5RXZlbnQiRAoaR2V0UmV2aXNpb25TbmFwc2hvdFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJInsKElJlc291cmNlU3RhdGVFbnRyeRIMCgRraW5kGAEgASgJEgoKAmlkGAIgASgJEgwKBG5hbWUYAyABKAkSLAoJcmVsYXRpb25zGAQgASgLMhkuYXJrLnYxLlJlc291cmNlUmVsYXRpb25zEg8KB3N1bW1hcnkYBSABKAkiYQobR2V0UmV2aXNpb25TbmFwc2hvdFJlc3BvbnNlEhMKC3JldmlzaW9uX2lkGAEgASgJEi0KCXJlc291cmNlcxgCIAMoCzIaLmFyay52MS5SZXNvdXJjZVN0YXRlRW50cnkq0QEKDkFjdGl2aXR5U3RhdHVzEh8KG0FDVElWSVRZX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF0FDVElWSVRZX1NUQVRVU19BUFBMSUVEEAESHwobQUNUSVZJVFlfU1RBVFVTX1JFQ09OQ0lMSU5HEAISIQodQUNUSVZJVFlfU1RBVFVTX0FVVE9fUkVWRVJURUQQAxIfChtBQ1RJVklUWV9TVEFUVVNfUk9MTEVEX0JBQ0sQBBIcChhBQ1RJVklUWV9TVEFUVVNfREVHUkFERUQQBTKLBAoPQWN0aXZpdHlTZXJ2aWNlEk8KDkxpc3RBY3Rpdml0aWVzEh0uYXJrLnYxLkxpc3RBY3Rpdml0aWVzUmVxdWVzdBoeLmFyay52MS5MaXN0QWN0aXZpdGllc1Jlc3BvbnNlEkYKC0dldEFjdGl2aXR5EhouYXJrLnYxLkdldEFjdGl2aXR5UmVxdWVzdBobLmFyay52MS5HZXRBY3Rpdml0eVJlc3BvbnNlElUKEFNpbXVsYXRlUm9sbGJhY2sSHy5hcmsudjEuU2ltdWxhdGVSb2xsYmFja1JlcXVlc3QaIC5hcmsudjEuU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlElIKD0V4ZWN1dGVSb2xsYmFjaxIeLmFyay52MS5FeGVjdXRlUm9sbGJhY2tSZXF1ZXN0Gh8uYXJrLnYxLkV4ZWN1dGVSb2xsYmFja1Jlc3BvbnNlEl4KE0dldFJldmlzaW9uU25hcHNob3QSIi5hcmsudjEuR2V0UmV2aXNpb25TbmFwc2hvdFJlcXVlc3QaIy5hcmsudjEuR2V0UmV2aXNpb25TbmFwc2hvdFJlc3BvbnNlElQKD1dhdGNoQWN0aXZpdGllcxIeLmFyay52MS5XYXRjaEFjdGl2aXRpZXNSZXF1ZXN0Gh8uYXJrLnYxLldhdGNoQWN0aXZpdGllc1Jlc3BvbnNlMAFCiwEKCmNvbS5hcmsudjFCDUFjdGl2aXR5UHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message ark.v1.FieldDelta
@@ -400,6 +400,87 @@ export const WatchActivitiesResponseSchema: GenMessage<WatchActivitiesResponse> 
   messageDesc(file_ark_v1_activity, 13);
 
 /**
+ * @generated from message ark.v1.GetRevisionSnapshotRequest
+ */
+export type GetRevisionSnapshotRequest = Message<"ark.v1.GetRevisionSnapshotRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string revision_id = 2;
+   */
+  revisionId: string;
+};
+
+/**
+ * Describes the message ark.v1.GetRevisionSnapshotRequest.
+ * Use `create(GetRevisionSnapshotRequestSchema)` to create a new message.
+ */
+export const GetRevisionSnapshotRequestSchema: GenMessage<GetRevisionSnapshotRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 14);
+
+/**
+ * @generated from message ark.v1.ResourceStateEntry
+ */
+export type ResourceStateEntry = Message<"ark.v1.ResourceStateEntry"> & {
+  /**
+   * @generated from field: string kind = 1;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string;
+
+  /**
+   * @generated from field: ark.v1.ResourceRelations relations = 4;
+   */
+  relations?: ResourceRelations | undefined;
+
+  /**
+   * @generated from field: string summary = 5;
+   */
+  summary: string;
+};
+
+/**
+ * Describes the message ark.v1.ResourceStateEntry.
+ * Use `create(ResourceStateEntrySchema)` to create a new message.
+ */
+export const ResourceStateEntrySchema: GenMessage<ResourceStateEntry> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 15);
+
+/**
+ * @generated from message ark.v1.GetRevisionSnapshotResponse
+ */
+export type GetRevisionSnapshotResponse = Message<"ark.v1.GetRevisionSnapshotResponse"> & {
+  /**
+   * @generated from field: string revision_id = 1;
+   */
+  revisionId: string;
+
+  /**
+   * @generated from field: repeated ark.v1.ResourceStateEntry resources = 2;
+   */
+  resources: ResourceStateEntry[];
+};
+
+/**
+ * Describes the message ark.v1.GetRevisionSnapshotResponse.
+ * Use `create(GetRevisionSnapshotResponseSchema)` to create a new message.
+ */
+export const GetRevisionSnapshotResponseSchema: GenMessage<GetRevisionSnapshotResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 16);
+
+/**
  * @generated from enum ark.v1.ActivityStatus
  */
 export enum ActivityStatus {
@@ -475,6 +556,14 @@ export const ActivityService: GenService<{
     methodKind: "unary";
     input: typeof ExecuteRollbackRequestSchema;
     output: typeof ExecuteRollbackResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.ActivityService.GetRevisionSnapshot
+   */
+  getRevisionSnapshot: {
+    methodKind: "unary";
+    input: typeof GetRevisionSnapshotRequestSchema;
+    output: typeof GetRevisionSnapshotResponseSchema;
   },
   /**
    * @generated from rpc ark.v1.ActivityService.WatchActivities

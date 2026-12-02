@@ -928,6 +928,186 @@ func (x *WatchActivitiesResponse) GetEvent() *ActivityEvent {
 	return nil
 }
 
+type GetRevisionSnapshotRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,2,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRevisionSnapshotRequest) Reset() {
+	*x = GetRevisionSnapshotRequest{}
+	mi := &file_ark_v1_activity_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRevisionSnapshotRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRevisionSnapshotRequest) ProtoMessage() {}
+
+func (x *GetRevisionSnapshotRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRevisionSnapshotRequest.ProtoReflect.Descriptor instead.
+func (*GetRevisionSnapshotRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetRevisionSnapshotRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *GetRevisionSnapshotRequest) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+type ResourceStateEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Relations     *ResourceRelations     `protobuf:"bytes,4,opt,name=relations,proto3" json:"relations,omitempty"`
+	Summary       string                 `protobuf:"bytes,5,opt,name=summary,proto3" json:"summary,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourceStateEntry) Reset() {
+	*x = ResourceStateEntry{}
+	mi := &file_ark_v1_activity_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourceStateEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceStateEntry) ProtoMessage() {}
+
+func (x *ResourceStateEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourceStateEntry.ProtoReflect.Descriptor instead.
+func (*ResourceStateEntry) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ResourceStateEntry) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *ResourceStateEntry) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResourceStateEntry) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ResourceStateEntry) GetRelations() *ResourceRelations {
+	if x != nil {
+		return x.Relations
+	}
+	return nil
+}
+
+func (x *ResourceStateEntry) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+type GetRevisionSnapshotResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RevisionId    string                 `protobuf:"bytes,1,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	Resources     []*ResourceStateEntry  `protobuf:"bytes,2,rep,name=resources,proto3" json:"resources,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRevisionSnapshotResponse) Reset() {
+	*x = GetRevisionSnapshotResponse{}
+	mi := &file_ark_v1_activity_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRevisionSnapshotResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRevisionSnapshotResponse) ProtoMessage() {}
+
+func (x *GetRevisionSnapshotResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRevisionSnapshotResponse.ProtoReflect.Descriptor instead.
+func (*GetRevisionSnapshotResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetRevisionSnapshotResponse) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *GetRevisionSnapshotResponse) GetResources() []*ResourceStateEntry {
+	if x != nil {
+		return x.Resources
+	}
+	return nil
+}
+
 var File_ark_v1_activity_proto protoreflect.FileDescriptor
 
 const file_ark_v1_activity_proto_rawDesc = "" +
@@ -1002,19 +1182,34 @@ const file_ark_v1_activity_proto_rawDesc = "" +
 	"\x16WatchActivitiesRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\"F\n" +
 	"\x17WatchActivitiesResponse\x12+\n" +
-	"\x05event\x18\x01 \x01(\v2\x15.ark.v1.ActivityEventR\x05event*\xd1\x01\n" +
+	"\x05event\x18\x01 \x01(\v2\x15.ark.v1.ActivityEventR\x05event\"Z\n" +
+	"\x1aGetRevisionSnapshotRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1f\n" +
+	"\vrevision_id\x18\x02 \x01(\tR\n" +
+	"revisionId\"\x9f\x01\n" +
+	"\x12ResourceStateEntry\x12\x12\n" +
+	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x127\n" +
+	"\trelations\x18\x04 \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\x12\x18\n" +
+	"\asummary\x18\x05 \x01(\tR\asummary\"x\n" +
+	"\x1bGetRevisionSnapshotResponse\x12\x1f\n" +
+	"\vrevision_id\x18\x01 \x01(\tR\n" +
+	"revisionId\x128\n" +
+	"\tresources\x18\x02 \x03(\v2\x1a.ark.v1.ResourceStateEntryR\tresources*\xd1\x01\n" +
 	"\x0eActivityStatus\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17ACTIVITY_STATUS_APPLIED\x10\x01\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_RECONCILING\x10\x02\x12!\n" +
 	"\x1dACTIVITY_STATUS_AUTO_REVERTED\x10\x03\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_ROLLED_BACK\x10\x04\x12\x1c\n" +
-	"\x18ACTIVITY_STATUS_DEGRADED\x10\x052\xab\x03\n" +
+	"\x18ACTIVITY_STATUS_DEGRADED\x10\x052\x8b\x04\n" +
 	"\x0fActivityService\x12O\n" +
 	"\x0eListActivities\x12\x1d.ark.v1.ListActivitiesRequest\x1a\x1e.ark.v1.ListActivitiesResponse\x12F\n" +
 	"\vGetActivity\x12\x1a.ark.v1.GetActivityRequest\x1a\x1b.ark.v1.GetActivityResponse\x12U\n" +
 	"\x10SimulateRollback\x12\x1f.ark.v1.SimulateRollbackRequest\x1a .ark.v1.SimulateRollbackResponse\x12R\n" +
-	"\x0fExecuteRollback\x12\x1e.ark.v1.ExecuteRollbackRequest\x1a\x1f.ark.v1.ExecuteRollbackResponse\x12T\n" +
+	"\x0fExecuteRollback\x12\x1e.ark.v1.ExecuteRollbackRequest\x1a\x1f.ark.v1.ExecuteRollbackResponse\x12^\n" +
+	"\x13GetRevisionSnapshot\x12\".ark.v1.GetRevisionSnapshotRequest\x1a#.ark.v1.GetRevisionSnapshotResponse\x12T\n" +
 	"\x0fWatchActivities\x12\x1e.ark.v1.WatchActivitiesRequest\x1a\x1f.ark.v1.WatchActivitiesResponse0\x01B\x8b\x01\n" +
 	"\n" +
 	"com.ark.v1B\rActivityProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
@@ -1032,57 +1227,65 @@ func file_ark_v1_activity_proto_rawDescGZIP() []byte {
 }
 
 var file_ark_v1_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_ark_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_ark_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_ark_v1_activity_proto_goTypes = []any{
-	(ActivityStatus)(0),              // 0: ark.v1.ActivityStatus
-	(*FieldDelta)(nil),               // 1: ark.v1.FieldDelta
-	(*ActionItem)(nil),               // 2: ark.v1.ActionItem
-	(*ActivityEvent)(nil),            // 3: ark.v1.ActivityEvent
-	(*RollbackImpact)(nil),           // 4: ark.v1.RollbackImpact
-	(*ListActivitiesRequest)(nil),    // 5: ark.v1.ListActivitiesRequest
-	(*ListActivitiesResponse)(nil),   // 6: ark.v1.ListActivitiesResponse
-	(*GetActivityRequest)(nil),       // 7: ark.v1.GetActivityRequest
-	(*GetActivityResponse)(nil),      // 8: ark.v1.GetActivityResponse
-	(*SimulateRollbackRequest)(nil),  // 9: ark.v1.SimulateRollbackRequest
-	(*SimulateRollbackResponse)(nil), // 10: ark.v1.SimulateRollbackResponse
-	(*ExecuteRollbackRequest)(nil),   // 11: ark.v1.ExecuteRollbackRequest
-	(*ExecuteRollbackResponse)(nil),  // 12: ark.v1.ExecuteRollbackResponse
-	(*WatchActivitiesRequest)(nil),   // 13: ark.v1.WatchActivitiesRequest
-	(*WatchActivitiesResponse)(nil),  // 14: ark.v1.WatchActivitiesResponse
-	(ActionType)(0),                  // 15: ark.v1.ActionType
-	(*ValidationTiming)(nil),         // 16: ark.v1.ValidationTiming
-	(*timestamppb.Timestamp)(nil),    // 17: google.protobuf.Timestamp
-	(*RevisionRef)(nil),              // 18: ark.v1.RevisionRef
+	(ActivityStatus)(0),                 // 0: ark.v1.ActivityStatus
+	(*FieldDelta)(nil),                  // 1: ark.v1.FieldDelta
+	(*ActionItem)(nil),                  // 2: ark.v1.ActionItem
+	(*ActivityEvent)(nil),               // 3: ark.v1.ActivityEvent
+	(*RollbackImpact)(nil),              // 4: ark.v1.RollbackImpact
+	(*ListActivitiesRequest)(nil),       // 5: ark.v1.ListActivitiesRequest
+	(*ListActivitiesResponse)(nil),      // 6: ark.v1.ListActivitiesResponse
+	(*GetActivityRequest)(nil),          // 7: ark.v1.GetActivityRequest
+	(*GetActivityResponse)(nil),         // 8: ark.v1.GetActivityResponse
+	(*SimulateRollbackRequest)(nil),     // 9: ark.v1.SimulateRollbackRequest
+	(*SimulateRollbackResponse)(nil),    // 10: ark.v1.SimulateRollbackResponse
+	(*ExecuteRollbackRequest)(nil),      // 11: ark.v1.ExecuteRollbackRequest
+	(*ExecuteRollbackResponse)(nil),     // 12: ark.v1.ExecuteRollbackResponse
+	(*WatchActivitiesRequest)(nil),      // 13: ark.v1.WatchActivitiesRequest
+	(*WatchActivitiesResponse)(nil),     // 14: ark.v1.WatchActivitiesResponse
+	(*GetRevisionSnapshotRequest)(nil),  // 15: ark.v1.GetRevisionSnapshotRequest
+	(*ResourceStateEntry)(nil),          // 16: ark.v1.ResourceStateEntry
+	(*GetRevisionSnapshotResponse)(nil), // 17: ark.v1.GetRevisionSnapshotResponse
+	(ActionType)(0),                     // 18: ark.v1.ActionType
+	(*ValidationTiming)(nil),            // 19: ark.v1.ValidationTiming
+	(*timestamppb.Timestamp)(nil),       // 20: google.protobuf.Timestamp
+	(*RevisionRef)(nil),                 // 21: ark.v1.RevisionRef
+	(*ResourceRelations)(nil),           // 22: ark.v1.ResourceRelations
 }
 var file_ark_v1_activity_proto_depIdxs = []int32{
-	15, // 0: ark.v1.ActionItem.action_type:type_name -> ark.v1.ActionType
+	18, // 0: ark.v1.ActionItem.action_type:type_name -> ark.v1.ActionType
 	1,  // 1: ark.v1.ActionItem.deltas:type_name -> ark.v1.FieldDelta
 	0,  // 2: ark.v1.ActivityEvent.status:type_name -> ark.v1.ActivityStatus
-	16, // 3: ark.v1.ActivityEvent.timing:type_name -> ark.v1.ValidationTiming
+	19, // 3: ark.v1.ActivityEvent.timing:type_name -> ark.v1.ValidationTiming
 	2,  // 4: ark.v1.ActivityEvent.actions:type_name -> ark.v1.ActionItem
-	17, // 5: ark.v1.ActivityEvent.occurred_at:type_name -> google.protobuf.Timestamp
-	15, // 6: ark.v1.ListActivitiesRequest.action_filter:type_name -> ark.v1.ActionType
+	20, // 5: ark.v1.ActivityEvent.occurred_at:type_name -> google.protobuf.Timestamp
+	18, // 6: ark.v1.ListActivitiesRequest.action_filter:type_name -> ark.v1.ActionType
 	3,  // 7: ark.v1.ListActivitiesResponse.events:type_name -> ark.v1.ActivityEvent
 	3,  // 8: ark.v1.GetActivityResponse.event:type_name -> ark.v1.ActivityEvent
 	4,  // 9: ark.v1.SimulateRollbackResponse.impact:type_name -> ark.v1.RollbackImpact
 	3,  // 10: ark.v1.ExecuteRollbackResponse.rollback_event:type_name -> ark.v1.ActivityEvent
-	18, // 11: ark.v1.ExecuteRollbackResponse.revision:type_name -> ark.v1.RevisionRef
+	21, // 11: ark.v1.ExecuteRollbackResponse.revision:type_name -> ark.v1.RevisionRef
 	3,  // 12: ark.v1.WatchActivitiesResponse.event:type_name -> ark.v1.ActivityEvent
-	5,  // 13: ark.v1.ActivityService.ListActivities:input_type -> ark.v1.ListActivitiesRequest
-	7,  // 14: ark.v1.ActivityService.GetActivity:input_type -> ark.v1.GetActivityRequest
-	9,  // 15: ark.v1.ActivityService.SimulateRollback:input_type -> ark.v1.SimulateRollbackRequest
-	11, // 16: ark.v1.ActivityService.ExecuteRollback:input_type -> ark.v1.ExecuteRollbackRequest
-	13, // 17: ark.v1.ActivityService.WatchActivities:input_type -> ark.v1.WatchActivitiesRequest
-	6,  // 18: ark.v1.ActivityService.ListActivities:output_type -> ark.v1.ListActivitiesResponse
-	8,  // 19: ark.v1.ActivityService.GetActivity:output_type -> ark.v1.GetActivityResponse
-	10, // 20: ark.v1.ActivityService.SimulateRollback:output_type -> ark.v1.SimulateRollbackResponse
-	12, // 21: ark.v1.ActivityService.ExecuteRollback:output_type -> ark.v1.ExecuteRollbackResponse
-	14, // 22: ark.v1.ActivityService.WatchActivities:output_type -> ark.v1.WatchActivitiesResponse
-	18, // [18:23] is the sub-list for method output_type
-	13, // [13:18] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	22, // 13: ark.v1.ResourceStateEntry.relations:type_name -> ark.v1.ResourceRelations
+	16, // 14: ark.v1.GetRevisionSnapshotResponse.resources:type_name -> ark.v1.ResourceStateEntry
+	5,  // 15: ark.v1.ActivityService.ListActivities:input_type -> ark.v1.ListActivitiesRequest
+	7,  // 16: ark.v1.ActivityService.GetActivity:input_type -> ark.v1.GetActivityRequest
+	9,  // 17: ark.v1.ActivityService.SimulateRollback:input_type -> ark.v1.SimulateRollbackRequest
+	11, // 18: ark.v1.ActivityService.ExecuteRollback:input_type -> ark.v1.ExecuteRollbackRequest
+	15, // 19: ark.v1.ActivityService.GetRevisionSnapshot:input_type -> ark.v1.GetRevisionSnapshotRequest
+	13, // 20: ark.v1.ActivityService.WatchActivities:input_type -> ark.v1.WatchActivitiesRequest
+	6,  // 21: ark.v1.ActivityService.ListActivities:output_type -> ark.v1.ListActivitiesResponse
+	8,  // 22: ark.v1.ActivityService.GetActivity:output_type -> ark.v1.GetActivityResponse
+	10, // 23: ark.v1.ActivityService.SimulateRollback:output_type -> ark.v1.SimulateRollbackResponse
+	12, // 24: ark.v1.ActivityService.ExecuteRollback:output_type -> ark.v1.ExecuteRollbackResponse
+	17, // 25: ark.v1.ActivityService.GetRevisionSnapshot:output_type -> ark.v1.GetRevisionSnapshotResponse
+	14, // 26: ark.v1.ActivityService.WatchActivities:output_type -> ark.v1.WatchActivitiesResponse
+	21, // [21:27] is the sub-list for method output_type
+	15, // [15:21] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_activity_proto_init() }
@@ -1097,7 +1300,7 @@ func file_ark_v1_activity_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_activity_proto_rawDesc), len(file_ark_v1_activity_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   14,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

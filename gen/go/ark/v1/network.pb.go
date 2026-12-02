@@ -326,6 +326,7 @@ type Subnet struct {
 	TotalIps      uint32                 `protobuf:"varint,11,opt,name=total_ips,json=totalIps,proto3" json:"total_ips,omitempty"`
 	SecurityRules []*SecurityRule        `protobuf:"bytes,12,rep,name=security_rules,json=securityRules,proto3" json:"security_rules,omitempty"`
 	Synced        bool                   `protobuf:"varint,13,opt,name=synced,proto3" json:"synced,omitempty"`
+	Relations     *ResourceRelations     `protobuf:"bytes,14,opt,name=relations,proto3" json:"relations,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -449,6 +450,13 @@ func (x *Subnet) GetSynced() bool {
 		return x.Synced
 	}
 	return false
+}
+
+func (x *Subnet) GetRelations() *ResourceRelations {
+	if x != nil {
+		return x.Relations
+	}
+	return nil
 }
 
 type TopologyNode struct {
@@ -1887,7 +1895,7 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"routerName\x12\x10\n" +
 	"\x03vni\x18\x06 \x01(\rR\x03vni\x12\x10\n" +
 	"\x03mtu\x18\a \x01(\rR\x03mtu\x12\x16\n" +
-	"\x06synced\x18\b \x01(\bR\x06synced\"\x83\x03\n" +
+	"\x06synced\x18\b \x01(\bR\x06synced\"\xbc\x03\n" +
 	"\x06Subnet\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\ttenant_id\x18\x02 \x01(\tR\btenantId\x12\x15\n" +
@@ -1904,7 +1912,8 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	" \x01(\rR\fallocatedIps\x12\x1b\n" +
 	"\ttotal_ips\x18\v \x01(\rR\btotalIps\x12;\n" +
 	"\x0esecurity_rules\x18\f \x03(\v2\x14.ark.v1.SecurityRuleR\rsecurityRules\x12\x16\n" +
-	"\x06synced\x18\r \x01(\bR\x06synced\"\xa7\x02\n" +
+	"\x06synced\x18\r \x01(\bR\x06synced\x127\n" +
+	"\trelations\x18\x0e \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\"\xa7\x02\n" +
 	"\fTopologyNode\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x14\n" +
@@ -2074,58 +2083,60 @@ var file_ark_v1_network_proto_goTypes = []any{
 	(*WatchTopologyRequest)(nil),      // 28: ark.v1.WatchTopologyRequest
 	(*WatchTopologyResponse)(nil),     // 29: ark.v1.WatchTopologyResponse
 	nil,                               // 30: ark.v1.TopologyNode.MetadataEntry
-	(*MutationReceipt)(nil),           // 31: ark.v1.MutationReceipt
+	(*ResourceRelations)(nil),         // 31: ark.v1.ResourceRelations
+	(*MutationReceipt)(nil),           // 32: ark.v1.MutationReceipt
 }
 var file_ark_v1_network_proto_depIdxs = []int32{
 	0,  // 0: ark.v1.SecurityRule.direction:type_name -> ark.v1.RuleDirection
 	1,  // 1: ark.v1.SecurityRule.verdict:type_name -> ark.v1.RuleVerdict
 	2,  // 2: ark.v1.Subnet.security_rules:type_name -> ark.v1.SecurityRule
-	30, // 3: ark.v1.TopologyNode.metadata:type_name -> ark.v1.TopologyNode.MetadataEntry
-	5,  // 4: ark.v1.NetworkTopology.nodes:type_name -> ark.v1.TopologyNode
-	6,  // 5: ark.v1.NetworkTopology.edges:type_name -> ark.v1.TopologyEdge
-	3,  // 6: ark.v1.ListVpcsResponse.vpcs:type_name -> ark.v1.Vpc
-	3,  // 7: ark.v1.CreateVpcResponse.vpc:type_name -> ark.v1.Vpc
-	31, // 8: ark.v1.CreateVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
-	31, // 9: ark.v1.DeleteVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
-	4,  // 10: ark.v1.ListSubnetsResponse.subnets:type_name -> ark.v1.Subnet
-	2,  // 11: ark.v1.CreateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
-	4,  // 12: ark.v1.CreateSubnetResponse.subnet:type_name -> ark.v1.Subnet
-	31, // 13: ark.v1.CreateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
-	2,  // 14: ark.v1.UpdateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
-	4,  // 15: ark.v1.UpdateSubnetResponse.subnet:type_name -> ark.v1.Subnet
-	31, // 16: ark.v1.UpdateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
-	31, // 17: ark.v1.DeleteSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
-	31, // 18: ark.v1.AttachFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
-	31, // 19: ark.v1.ReleaseFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
-	7,  // 20: ark.v1.GetTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
-	7,  // 21: ark.v1.WatchTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
-	8,  // 22: ark.v1.NetworkService.ListVpcs:input_type -> ark.v1.ListVpcsRequest
-	10, // 23: ark.v1.NetworkService.CreateVpc:input_type -> ark.v1.CreateVpcRequest
-	12, // 24: ark.v1.NetworkService.DeleteVpc:input_type -> ark.v1.DeleteVpcRequest
-	14, // 25: ark.v1.NetworkService.ListSubnets:input_type -> ark.v1.ListSubnetsRequest
-	16, // 26: ark.v1.NetworkService.CreateSubnet:input_type -> ark.v1.CreateSubnetRequest
-	18, // 27: ark.v1.NetworkService.UpdateSubnet:input_type -> ark.v1.UpdateSubnetRequest
-	20, // 28: ark.v1.NetworkService.DeleteSubnet:input_type -> ark.v1.DeleteSubnetRequest
-	22, // 29: ark.v1.NetworkService.AttachFloatingIp:input_type -> ark.v1.AttachFloatingIpRequest
-	24, // 30: ark.v1.NetworkService.ReleaseFloatingIp:input_type -> ark.v1.ReleaseFloatingIpRequest
-	26, // 31: ark.v1.NetworkService.GetTopology:input_type -> ark.v1.GetTopologyRequest
-	28, // 32: ark.v1.NetworkService.WatchTopology:input_type -> ark.v1.WatchTopologyRequest
-	9,  // 33: ark.v1.NetworkService.ListVpcs:output_type -> ark.v1.ListVpcsResponse
-	11, // 34: ark.v1.NetworkService.CreateVpc:output_type -> ark.v1.CreateVpcResponse
-	13, // 35: ark.v1.NetworkService.DeleteVpc:output_type -> ark.v1.DeleteVpcResponse
-	15, // 36: ark.v1.NetworkService.ListSubnets:output_type -> ark.v1.ListSubnetsResponse
-	17, // 37: ark.v1.NetworkService.CreateSubnet:output_type -> ark.v1.CreateSubnetResponse
-	19, // 38: ark.v1.NetworkService.UpdateSubnet:output_type -> ark.v1.UpdateSubnetResponse
-	21, // 39: ark.v1.NetworkService.DeleteSubnet:output_type -> ark.v1.DeleteSubnetResponse
-	23, // 40: ark.v1.NetworkService.AttachFloatingIp:output_type -> ark.v1.AttachFloatingIpResponse
-	25, // 41: ark.v1.NetworkService.ReleaseFloatingIp:output_type -> ark.v1.ReleaseFloatingIpResponse
-	27, // 42: ark.v1.NetworkService.GetTopology:output_type -> ark.v1.GetTopologyResponse
-	29, // 43: ark.v1.NetworkService.WatchTopology:output_type -> ark.v1.WatchTopologyResponse
-	33, // [33:44] is the sub-list for method output_type
-	22, // [22:33] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	31, // 3: ark.v1.Subnet.relations:type_name -> ark.v1.ResourceRelations
+	30, // 4: ark.v1.TopologyNode.metadata:type_name -> ark.v1.TopologyNode.MetadataEntry
+	5,  // 5: ark.v1.NetworkTopology.nodes:type_name -> ark.v1.TopologyNode
+	6,  // 6: ark.v1.NetworkTopology.edges:type_name -> ark.v1.TopologyEdge
+	3,  // 7: ark.v1.ListVpcsResponse.vpcs:type_name -> ark.v1.Vpc
+	3,  // 8: ark.v1.CreateVpcResponse.vpc:type_name -> ark.v1.Vpc
+	32, // 9: ark.v1.CreateVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
+	32, // 10: ark.v1.DeleteVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
+	4,  // 11: ark.v1.ListSubnetsResponse.subnets:type_name -> ark.v1.Subnet
+	2,  // 12: ark.v1.CreateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
+	4,  // 13: ark.v1.CreateSubnetResponse.subnet:type_name -> ark.v1.Subnet
+	32, // 14: ark.v1.CreateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
+	2,  // 15: ark.v1.UpdateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
+	4,  // 16: ark.v1.UpdateSubnetResponse.subnet:type_name -> ark.v1.Subnet
+	32, // 17: ark.v1.UpdateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
+	32, // 18: ark.v1.DeleteSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
+	32, // 19: ark.v1.AttachFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
+	32, // 20: ark.v1.ReleaseFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
+	7,  // 21: ark.v1.GetTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
+	7,  // 22: ark.v1.WatchTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
+	8,  // 23: ark.v1.NetworkService.ListVpcs:input_type -> ark.v1.ListVpcsRequest
+	10, // 24: ark.v1.NetworkService.CreateVpc:input_type -> ark.v1.CreateVpcRequest
+	12, // 25: ark.v1.NetworkService.DeleteVpc:input_type -> ark.v1.DeleteVpcRequest
+	14, // 26: ark.v1.NetworkService.ListSubnets:input_type -> ark.v1.ListSubnetsRequest
+	16, // 27: ark.v1.NetworkService.CreateSubnet:input_type -> ark.v1.CreateSubnetRequest
+	18, // 28: ark.v1.NetworkService.UpdateSubnet:input_type -> ark.v1.UpdateSubnetRequest
+	20, // 29: ark.v1.NetworkService.DeleteSubnet:input_type -> ark.v1.DeleteSubnetRequest
+	22, // 30: ark.v1.NetworkService.AttachFloatingIp:input_type -> ark.v1.AttachFloatingIpRequest
+	24, // 31: ark.v1.NetworkService.ReleaseFloatingIp:input_type -> ark.v1.ReleaseFloatingIpRequest
+	26, // 32: ark.v1.NetworkService.GetTopology:input_type -> ark.v1.GetTopologyRequest
+	28, // 33: ark.v1.NetworkService.WatchTopology:input_type -> ark.v1.WatchTopologyRequest
+	9,  // 34: ark.v1.NetworkService.ListVpcs:output_type -> ark.v1.ListVpcsResponse
+	11, // 35: ark.v1.NetworkService.CreateVpc:output_type -> ark.v1.CreateVpcResponse
+	13, // 36: ark.v1.NetworkService.DeleteVpc:output_type -> ark.v1.DeleteVpcResponse
+	15, // 37: ark.v1.NetworkService.ListSubnets:output_type -> ark.v1.ListSubnetsResponse
+	17, // 38: ark.v1.NetworkService.CreateSubnet:output_type -> ark.v1.CreateSubnetResponse
+	19, // 39: ark.v1.NetworkService.UpdateSubnet:output_type -> ark.v1.UpdateSubnetResponse
+	21, // 40: ark.v1.NetworkService.DeleteSubnet:output_type -> ark.v1.DeleteSubnetResponse
+	23, // 41: ark.v1.NetworkService.AttachFloatingIp:output_type -> ark.v1.AttachFloatingIpResponse
+	25, // 42: ark.v1.NetworkService.ReleaseFloatingIp:output_type -> ark.v1.ReleaseFloatingIpResponse
+	27, // 43: ark.v1.NetworkService.GetTopology:output_type -> ark.v1.GetTopologyResponse
+	29, // 44: ark.v1.NetworkService.WatchTopology:output_type -> ark.v1.WatchTopologyResponse
+	34, // [34:45] is the sub-list for method output_type
+	23, // [23:34] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_network_proto_init() }

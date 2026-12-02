@@ -51,6 +51,7 @@ message Subnet {
   uint32 total_ips = 11;
   repeated SecurityRule security_rules = 12;
   bool synced = 13;
+  ResourceRelations relations = 14;
 }
 
 message TopologyNode {

@@ -1,0 +1,47 @@
+name: Verify & Release Proto Contracts
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag version
+        required: true
+        default: v0.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ark-proto
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: gen/go/go.mod
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify generated Go and TypeScript contracts
+        run: |
+          cd gen/go && go build ./...
+          cd ../..
+          npm ci
+          npx tsc -p gen/ts/tsconfig.json
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version || github.ref_name }}
+          name: "Ark Proto ${{ inputs.version || github.ref_name }}"
+          generate_release_notes: true

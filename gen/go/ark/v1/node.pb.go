@@ -1317,6 +1317,7 @@ type CreateJoinTokenResponse struct {
 	ClusterEndpoint  string                 `protobuf:"bytes,3,opt,name=cluster_endpoint,json=clusterEndpoint,proto3" json:"cluster_endpoint,omitempty"`
 	Role             NodeJoinRole           `protobuf:"varint,4,opt,name=role,proto3,enum=ark.v1.NodeJoinRole" json:"role,omitempty"`
 	ExpiresAtRfc3339 string                 `protobuf:"bytes,5,opt,name=expires_at_rfc3339,json=expiresAtRfc3339,proto3" json:"expires_at_rfc3339,omitempty"`
+	CaFingerprint    string                 `protobuf:"bytes,6,opt,name=ca_fingerprint,json=caFingerprint,proto3" json:"ca_fingerprint,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1382,6 +1383,13 @@ func (x *CreateJoinTokenResponse) GetRole() NodeJoinRole {
 func (x *CreateJoinTokenResponse) GetExpiresAtRfc3339() string {
 	if x != nil {
 		return x.ExpiresAtRfc3339
+	}
+	return ""
+}
+
+func (x *CreateJoinTokenResponse) GetCaFingerprint() string {
+	if x != nil {
+		return x.CaFingerprint
 	}
 	return ""
 }
@@ -1476,13 +1484,14 @@ const file_ark_v1_node_proto_rawDesc = "" +
 	"\x04role\x18\x01 \x01(\x0e2\x14.ark.v1.NodeJoinRoleR\x04role\x12$\n" +
 	"\x0enode_name_hint\x18\x02 \x01(\tR\fnodeNameHint\x12\x1f\n" +
 	"\vttl_seconds\x18\x03 \x01(\rR\n" +
-	"ttlSeconds\"\xcd\x01\n" +
+	"ttlSeconds\"\xf4\x01\n" +
 	"\x17CreateJoinTokenResponse\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x12\x19\n" +
 	"\bjoin_url\x18\x02 \x01(\tR\ajoinUrl\x12)\n" +
 	"\x10cluster_endpoint\x18\x03 \x01(\tR\x0fclusterEndpoint\x12(\n" +
 	"\x04role\x18\x04 \x01(\x0e2\x14.ark.v1.NodeJoinRoleR\x04role\x12,\n" +
-	"\x12expires_at_rfc3339\x18\x05 \x01(\tR\x10expiresAtRfc3339*\x87\x01\n" +
+	"\x12expires_at_rfc3339\x18\x05 \x01(\tR\x10expiresAtRfc3339\x12%\n" +
+	"\x0eca_fingerprint\x18\x06 \x01(\tR\rcaFingerprint*\x87\x01\n" +
 	"\bNodeRole\x12\x19\n" +
 	"\x15NODE_ROLE_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14NODE_ROLE_CONTROLLER\x10\x01\x12\x18\n" +

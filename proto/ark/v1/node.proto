@@ -151,6 +151,7 @@ message CreateJoinTokenResponse {
   string cluster_endpoint = 3;
   NodeJoinRole role = 4;
   string expires_at_rfc3339 = 5;
+  string ca_fingerprint = 6;
 }
 
 service NodeService {

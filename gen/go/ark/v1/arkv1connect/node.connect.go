@@ -49,6 +49,9 @@ const (
 	// NodeServiceWatchNodeUpgradeProcedure is the fully-qualified name of the NodeService's
 	// WatchNodeUpgrade RPC.
 	NodeServiceWatchNodeUpgradeProcedure = "/ark.v1.NodeService/WatchNodeUpgrade"
+	// NodeServiceCreateJoinTokenProcedure is the fully-qualified name of the NodeService's
+	// CreateJoinToken RPC.
+	NodeServiceCreateJoinTokenProcedure = "/ark.v1.NodeService/CreateJoinToken"
 )
 
 // NodeServiceClient is a client for the ark.v1.NodeService service.
@@ -59,6 +62,7 @@ type NodeServiceClient interface {
 	PlanNodeUpgrade(context.Context, *connect.Request[v1.PlanNodeUpgradeRequest]) (*connect.Response[v1.PlanNodeUpgradeResponse], error)
 	StartNodeUpgrade(context.Context, *connect.Request[v1.StartNodeUpgradeRequest]) (*connect.Response[v1.StartNodeUpgradeResponse], error)
 	WatchNodeUpgrade(context.Context, *connect.Request[v1.WatchNodeUpgradeRequest]) (*connect.ServerStreamForClient[v1.WatchNodeUpgradeResponse], error)
+	CreateJoinToken(context.Context, *connect.Request[v1.CreateJoinTokenRequest]) (*connect.Response[v1.CreateJoinTokenResponse], error)
 }
 
 // NewNodeServiceClient constructs a client for the ark.v1.NodeService service. By default, it uses
@@ -108,6 +112,12 @@ func NewNodeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(nodeServiceMethods.ByName("WatchNodeUpgrade")),
 			connect.WithClientOptions(opts...),
 		),
+		createJoinToken: connect.NewClient[v1.CreateJoinTokenRequest, v1.CreateJoinTokenResponse](
+			httpClient,
+			baseURL+NodeServiceCreateJoinTokenProcedure,
+			connect.WithSchema(nodeServiceMethods.ByName("CreateJoinToken")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -119,6 +129,7 @@ type nodeServiceClient struct {
 	planNodeUpgrade  *connect.Client[v1.PlanNodeUpgradeRequest, v1.PlanNodeUpgradeResponse]
 	startNodeUpgrade *connect.Client[v1.StartNodeUpgradeRequest, v1.StartNodeUpgradeResponse]
 	watchNodeUpgrade *connect.Client[v1.WatchNodeUpgradeRequest, v1.WatchNodeUpgradeResponse]
+	createJoinToken  *connect.Client[v1.CreateJoinTokenRequest, v1.CreateJoinTokenResponse]
 }
 
 // ListNodes calls ark.v1.NodeService.ListNodes.
@@ -151,6 +162,11 @@ func (c *nodeServiceClient) WatchNodeUpgrade(ctx context.Context, req *connect.R
 	return c.watchNodeUpgrade.CallServerStream(ctx, req)
 }
 
+// CreateJoinToken calls ark.v1.NodeService.CreateJoinToken.
+func (c *nodeServiceClient) CreateJoinToken(ctx context.Context, req *connect.Request[v1.CreateJoinTokenRequest]) (*connect.Response[v1.CreateJoinTokenResponse], error) {
+	return c.createJoinToken.CallUnary(ctx, req)
+}
+
 // NodeServiceHandler is an implementation of the ark.v1.NodeService service.
 type NodeServiceHandler interface {
 	ListNodes(context.Context, *connect.Request[v1.ListNodesRequest]) (*connect.Response[v1.ListNodesResponse], error)
@@ -159,6 +175,7 @@ type NodeServiceHandler interface {
 	PlanNodeUpgrade(context.Context, *connect.Request[v1.PlanNodeUpgradeRequest]) (*connect.Response[v1.PlanNodeUpgradeResponse], error)
 	StartNodeUpgrade(context.Context, *connect.Request[v1.StartNodeUpgradeRequest]) (*connect.Response[v1.StartNodeUpgradeResponse], error)
 	WatchNodeUpgrade(context.Context, *connect.Request[v1.WatchNodeUpgradeRequest], *connect.ServerStream[v1.WatchNodeUpgradeResponse]) error
+	CreateJoinToken(context.Context, *connect.Request[v1.CreateJoinTokenRequest]) (*connect.Response[v1.CreateJoinTokenResponse], error)
 }
 
 // NewNodeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -204,6 +221,12 @@ func NewNodeServiceHandler(svc NodeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(nodeServiceMethods.ByName("WatchNodeUpgrade")),
 		connect.WithHandlerOptions(opts...),
 	)
+	nodeServiceCreateJoinTokenHandler := connect.NewUnaryHandler(
+		NodeServiceCreateJoinTokenProcedure,
+		svc.CreateJoinToken,
+		connect.WithSchema(nodeServiceMethods.ByName("CreateJoinToken")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/ark.v1.NodeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case NodeServiceListNodesProcedure:
@@ -218,6 +241,8 @@ func NewNodeServiceHandler(svc NodeServiceHandler, opts ...connect.HandlerOption
 			nodeServiceStartNodeUpgradeHandler.ServeHTTP(w, r)
 		case NodeServiceWatchNodeUpgradeProcedure:
 			nodeServiceWatchNodeUpgradeHandler.ServeHTTP(w, r)
+		case NodeServiceCreateJoinTokenProcedure:
+			nodeServiceCreateJoinTokenHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -249,4 +274,8 @@ func (UnimplementedNodeServiceHandler) StartNodeUpgrade(context.Context, *connec
 
 func (UnimplementedNodeServiceHandler) WatchNodeUpgrade(context.Context, *connect.Request[v1.WatchNodeUpgradeRequest], *connect.ServerStream[v1.WatchNodeUpgradeResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NodeService.WatchNodeUpgrade is not implemented"))
+}
+
+func (UnimplementedNodeServiceHandler) CreateJoinToken(context.Context, *connect.Request[v1.CreateJoinTokenRequest]) (*connect.Response[v1.CreateJoinTokenResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NodeService.CreateJoinToken is not implemented"))
 }

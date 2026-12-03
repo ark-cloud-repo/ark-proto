@@ -198,6 +198,58 @@ func (UpgradePhase) EnumDescriptor() ([]byte, []int) {
 	return file_ark_v1_node_proto_rawDescGZIP(), []int{2}
 }
 
+type NodeJoinRole int32
+
+const (
+	NodeJoinRole_NODE_JOIN_ROLE_UNSPECIFIED NodeJoinRole = 0
+	NodeJoinRole_NODE_JOIN_ROLE_ALL_IN_ONE  NodeJoinRole = 1
+	NodeJoinRole_NODE_JOIN_ROLE_MASTER_ONLY NodeJoinRole = 2
+	NodeJoinRole_NODE_JOIN_ROLE_WORKER_ONLY NodeJoinRole = 3
+)
+
+// Enum value maps for NodeJoinRole.
+var (
+	NodeJoinRole_name = map[int32]string{
+		0: "NODE_JOIN_ROLE_UNSPECIFIED",
+		1: "NODE_JOIN_ROLE_ALL_IN_ONE",
+		2: "NODE_JOIN_ROLE_MASTER_ONLY",
+		3: "NODE_JOIN_ROLE_WORKER_ONLY",
+	}
+	NodeJoinRole_value = map[string]int32{
+		"NODE_JOIN_ROLE_UNSPECIFIED": 0,
+		"NODE_JOIN_ROLE_ALL_IN_ONE":  1,
+		"NODE_JOIN_ROLE_MASTER_ONLY": 2,
+		"NODE_JOIN_ROLE_WORKER_ONLY": 3,
+	}
+)
+
+func (x NodeJoinRole) Enum() *NodeJoinRole {
+	p := new(NodeJoinRole)
+	*p = x
+	return p
+}
+
+func (x NodeJoinRole) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (NodeJoinRole) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_node_proto_enumTypes[3].Descriptor()
+}
+
+func (NodeJoinRole) Type() protoreflect.EnumType {
+	return &file_ark_v1_node_proto_enumTypes[3]
+}
+
+func (x NodeJoinRole) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use NodeJoinRole.Descriptor instead.
+func (NodeJoinRole) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_node_proto_rawDescGZIP(), []int{3}
+}
+
 type Node struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -1198,6 +1250,142 @@ func (x *WatchNodeUpgradeResponse) GetEvent() *UpgradeStatusEvent {
 	return nil
 }
 
+type CreateJoinTokenRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Role          NodeJoinRole           `protobuf:"varint,1,opt,name=role,proto3,enum=ark.v1.NodeJoinRole" json:"role,omitempty"`
+	NodeNameHint  string                 `protobuf:"bytes,2,opt,name=node_name_hint,json=nodeNameHint,proto3" json:"node_name_hint,omitempty"`
+	TtlSeconds    uint32                 `protobuf:"varint,3,opt,name=ttl_seconds,json=ttlSeconds,proto3" json:"ttl_seconds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateJoinTokenRequest) Reset() {
+	*x = CreateJoinTokenRequest{}
+	mi := &file_ark_v1_node_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateJoinTokenRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateJoinTokenRequest) ProtoMessage() {}
+
+func (x *CreateJoinTokenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_node_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateJoinTokenRequest.ProtoReflect.Descriptor instead.
+func (*CreateJoinTokenRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_node_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *CreateJoinTokenRequest) GetRole() NodeJoinRole {
+	if x != nil {
+		return x.Role
+	}
+	return NodeJoinRole_NODE_JOIN_ROLE_UNSPECIFIED
+}
+
+func (x *CreateJoinTokenRequest) GetNodeNameHint() string {
+	if x != nil {
+		return x.NodeNameHint
+	}
+	return ""
+}
+
+func (x *CreateJoinTokenRequest) GetTtlSeconds() uint32 {
+	if x != nil {
+		return x.TtlSeconds
+	}
+	return 0
+}
+
+type CreateJoinTokenResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Token            string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	JoinUrl          string                 `protobuf:"bytes,2,opt,name=join_url,json=joinUrl,proto3" json:"join_url,omitempty"`
+	ClusterEndpoint  string                 `protobuf:"bytes,3,opt,name=cluster_endpoint,json=clusterEndpoint,proto3" json:"cluster_endpoint,omitempty"`
+	Role             NodeJoinRole           `protobuf:"varint,4,opt,name=role,proto3,enum=ark.v1.NodeJoinRole" json:"role,omitempty"`
+	ExpiresAtRfc3339 string                 `protobuf:"bytes,5,opt,name=expires_at_rfc3339,json=expiresAtRfc3339,proto3" json:"expires_at_rfc3339,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateJoinTokenResponse) Reset() {
+	*x = CreateJoinTokenResponse{}
+	mi := &file_ark_v1_node_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateJoinTokenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateJoinTokenResponse) ProtoMessage() {}
+
+func (x *CreateJoinTokenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_node_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateJoinTokenResponse.ProtoReflect.Descriptor instead.
+func (*CreateJoinTokenResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_node_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *CreateJoinTokenResponse) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *CreateJoinTokenResponse) GetJoinUrl() string {
+	if x != nil {
+		return x.JoinUrl
+	}
+	return ""
+}
+
+func (x *CreateJoinTokenResponse) GetClusterEndpoint() string {
+	if x != nil {
+		return x.ClusterEndpoint
+	}
+	return ""
+}
+
+func (x *CreateJoinTokenResponse) GetRole() NodeJoinRole {
+	if x != nil {
+		return x.Role
+	}
+	return NodeJoinRole_NODE_JOIN_ROLE_UNSPECIFIED
+}
+
+func (x *CreateJoinTokenResponse) GetExpiresAtRfc3339() string {
+	if x != nil {
+		return x.ExpiresAtRfc3339
+	}
+	return ""
+}
+
 var File_ark_v1_node_proto protoreflect.FileDescriptor
 
 const file_ark_v1_node_proto_rawDesc = "" +
@@ -1283,7 +1471,18 @@ const file_ark_v1_node_proto_rawDesc = "" +
 	"\n" +
 	"upgrade_id\x18\x01 \x01(\tR\tupgradeId\"L\n" +
 	"\x18WatchNodeUpgradeResponse\x120\n" +
-	"\x05event\x18\x01 \x01(\v2\x1a.ark.v1.UpgradeStatusEventR\x05event*\x87\x01\n" +
+	"\x05event\x18\x01 \x01(\v2\x1a.ark.v1.UpgradeStatusEventR\x05event\"\x89\x01\n" +
+	"\x16CreateJoinTokenRequest\x12(\n" +
+	"\x04role\x18\x01 \x01(\x0e2\x14.ark.v1.NodeJoinRoleR\x04role\x12$\n" +
+	"\x0enode_name_hint\x18\x02 \x01(\tR\fnodeNameHint\x12\x1f\n" +
+	"\vttl_seconds\x18\x03 \x01(\rR\n" +
+	"ttlSeconds\"\xcd\x01\n" +
+	"\x17CreateJoinTokenResponse\x12\x14\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\x12\x19\n" +
+	"\bjoin_url\x18\x02 \x01(\tR\ajoinUrl\x12)\n" +
+	"\x10cluster_endpoint\x18\x03 \x01(\tR\x0fclusterEndpoint\x12(\n" +
+	"\x04role\x18\x04 \x01(\x0e2\x14.ark.v1.NodeJoinRoleR\x04role\x12,\n" +
+	"\x12expires_at_rfc3339\x18\x05 \x01(\tR\x10expiresAtRfc3339*\x87\x01\n" +
 	"\bNodeRole\x12\x19\n" +
 	"\x15NODE_ROLE_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14NODE_ROLE_CONTROLLER\x10\x01\x12\x18\n" +
@@ -1306,14 +1505,20 @@ const file_ark_v1_node_proto_rawDesc = "" +
 	"\x17UPGRADE_PHASE_RESTORING\x10\b\x12\x1d\n" +
 	"\x19UPGRADE_PHASE_ROLLED_BACK\x10\t\x12\x16\n" +
 	"\x12UPGRADE_PHASE_DONE\x10\n" +
-	"2\xe3\x03\n" +
+	"*\x8d\x01\n" +
+	"\fNodeJoinRole\x12\x1e\n" +
+	"\x1aNODE_JOIN_ROLE_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19NODE_JOIN_ROLE_ALL_IN_ONE\x10\x01\x12\x1e\n" +
+	"\x1aNODE_JOIN_ROLE_MASTER_ONLY\x10\x02\x12\x1e\n" +
+	"\x1aNODE_JOIN_ROLE_WORKER_ONLY\x10\x032\xb7\x04\n" +
 	"\vNodeService\x12@\n" +
 	"\tListNodes\x12\x18.ark.v1.ListNodesRequest\x1a\x19.ark.v1.ListNodesResponse\x12:\n" +
 	"\aGetNode\x12\x16.ark.v1.GetNodeRequest\x1a\x17.ark.v1.GetNodeResponse\x12R\n" +
 	"\x0fUpdateNodeRoles\x12\x1e.ark.v1.UpdateNodeRolesRequest\x1a\x1f.ark.v1.UpdateNodeRolesResponse\x12R\n" +
 	"\x0fPlanNodeUpgrade\x12\x1e.ark.v1.PlanNodeUpgradeRequest\x1a\x1f.ark.v1.PlanNodeUpgradeResponse\x12U\n" +
 	"\x10StartNodeUpgrade\x12\x1f.ark.v1.StartNodeUpgradeRequest\x1a .ark.v1.StartNodeUpgradeResponse\x12W\n" +
-	"\x10WatchNodeUpgrade\x12\x1f.ark.v1.WatchNodeUpgradeRequest\x1a .ark.v1.WatchNodeUpgradeResponse0\x01B\x87\x01\n" +
+	"\x10WatchNodeUpgrade\x12\x1f.ark.v1.WatchNodeUpgradeRequest\x1a .ark.v1.WatchNodeUpgradeResponse0\x01\x12R\n" +
+	"\x0fCreateJoinToken\x12\x1e.ark.v1.CreateJoinTokenRequest\x1a\x1f.ark.v1.CreateJoinTokenResponseB\x87\x01\n" +
 	"\n" +
 	"com.ark.v1B\tNodeProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 
@@ -1329,60 +1534,67 @@ func file_ark_v1_node_proto_rawDescGZIP() []byte {
 	return file_ark_v1_node_proto_rawDescData
 }
 
-var file_ark_v1_node_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_ark_v1_node_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_ark_v1_node_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_ark_v1_node_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_ark_v1_node_proto_goTypes = []any{
 	(NodeRole)(0),                    // 0: ark.v1.NodeRole
 	(UpgradeMode)(0),                 // 1: ark.v1.UpgradeMode
 	(UpgradePhase)(0),                // 2: ark.v1.UpgradePhase
-	(*Node)(nil),                     // 3: ark.v1.Node
-	(*UpgradeStep)(nil),              // 4: ark.v1.UpgradeStep
-	(*UpgradePlan)(nil),              // 5: ark.v1.UpgradePlan
-	(*UpgradeStatusEvent)(nil),       // 6: ark.v1.UpgradeStatusEvent
-	(*ListNodesRequest)(nil),         // 7: ark.v1.ListNodesRequest
-	(*ListNodesResponse)(nil),        // 8: ark.v1.ListNodesResponse
-	(*GetNodeRequest)(nil),           // 9: ark.v1.GetNodeRequest
-	(*GetNodeResponse)(nil),          // 10: ark.v1.GetNodeResponse
-	(*UpdateNodeRolesRequest)(nil),   // 11: ark.v1.UpdateNodeRolesRequest
-	(*UpdateNodeRolesResponse)(nil),  // 12: ark.v1.UpdateNodeRolesResponse
-	(*PlanNodeUpgradeRequest)(nil),   // 13: ark.v1.PlanNodeUpgradeRequest
-	(*PlanNodeUpgradeResponse)(nil),  // 14: ark.v1.PlanNodeUpgradeResponse
-	(*StartNodeUpgradeRequest)(nil),  // 15: ark.v1.StartNodeUpgradeRequest
-	(*StartNodeUpgradeResponse)(nil), // 16: ark.v1.StartNodeUpgradeResponse
-	(*WatchNodeUpgradeRequest)(nil),  // 17: ark.v1.WatchNodeUpgradeRequest
-	(*WatchNodeUpgradeResponse)(nil), // 18: ark.v1.WatchNodeUpgradeResponse
-	(*MutationReceipt)(nil),          // 19: ark.v1.MutationReceipt
+	(NodeJoinRole)(0),                // 3: ark.v1.NodeJoinRole
+	(*Node)(nil),                     // 4: ark.v1.Node
+	(*UpgradeStep)(nil),              // 5: ark.v1.UpgradeStep
+	(*UpgradePlan)(nil),              // 6: ark.v1.UpgradePlan
+	(*UpgradeStatusEvent)(nil),       // 7: ark.v1.UpgradeStatusEvent
+	(*ListNodesRequest)(nil),         // 8: ark.v1.ListNodesRequest
+	(*ListNodesResponse)(nil),        // 9: ark.v1.ListNodesResponse
+	(*GetNodeRequest)(nil),           // 10: ark.v1.GetNodeRequest
+	(*GetNodeResponse)(nil),          // 11: ark.v1.GetNodeResponse
+	(*UpdateNodeRolesRequest)(nil),   // 12: ark.v1.UpdateNodeRolesRequest
+	(*UpdateNodeRolesResponse)(nil),  // 13: ark.v1.UpdateNodeRolesResponse
+	(*PlanNodeUpgradeRequest)(nil),   // 14: ark.v1.PlanNodeUpgradeRequest
+	(*PlanNodeUpgradeResponse)(nil),  // 15: ark.v1.PlanNodeUpgradeResponse
+	(*StartNodeUpgradeRequest)(nil),  // 16: ark.v1.StartNodeUpgradeRequest
+	(*StartNodeUpgradeResponse)(nil), // 17: ark.v1.StartNodeUpgradeResponse
+	(*WatchNodeUpgradeRequest)(nil),  // 18: ark.v1.WatchNodeUpgradeRequest
+	(*WatchNodeUpgradeResponse)(nil), // 19: ark.v1.WatchNodeUpgradeResponse
+	(*CreateJoinTokenRequest)(nil),   // 20: ark.v1.CreateJoinTokenRequest
+	(*CreateJoinTokenResponse)(nil),  // 21: ark.v1.CreateJoinTokenResponse
+	(*MutationReceipt)(nil),          // 22: ark.v1.MutationReceipt
 }
 var file_ark_v1_node_proto_depIdxs = []int32{
 	0,  // 0: ark.v1.Node.roles:type_name -> ark.v1.NodeRole
 	1,  // 1: ark.v1.UpgradePlan.mode:type_name -> ark.v1.UpgradeMode
-	4,  // 2: ark.v1.UpgradePlan.steps:type_name -> ark.v1.UpgradeStep
+	5,  // 2: ark.v1.UpgradePlan.steps:type_name -> ark.v1.UpgradeStep
 	2,  // 3: ark.v1.UpgradeStatusEvent.phase:type_name -> ark.v1.UpgradePhase
-	3,  // 4: ark.v1.ListNodesResponse.nodes:type_name -> ark.v1.Node
-	3,  // 5: ark.v1.GetNodeResponse.node:type_name -> ark.v1.Node
+	4,  // 4: ark.v1.ListNodesResponse.nodes:type_name -> ark.v1.Node
+	4,  // 5: ark.v1.GetNodeResponse.node:type_name -> ark.v1.Node
 	0,  // 6: ark.v1.UpdateNodeRolesRequest.roles:type_name -> ark.v1.NodeRole
-	3,  // 7: ark.v1.UpdateNodeRolesResponse.node:type_name -> ark.v1.Node
-	19, // 8: ark.v1.UpdateNodeRolesResponse.receipt:type_name -> ark.v1.MutationReceipt
-	5,  // 9: ark.v1.PlanNodeUpgradeResponse.plan:type_name -> ark.v1.UpgradePlan
+	4,  // 7: ark.v1.UpdateNodeRolesResponse.node:type_name -> ark.v1.Node
+	22, // 8: ark.v1.UpdateNodeRolesResponse.receipt:type_name -> ark.v1.MutationReceipt
+	6,  // 9: ark.v1.PlanNodeUpgradeResponse.plan:type_name -> ark.v1.UpgradePlan
 	2,  // 10: ark.v1.StartNodeUpgradeResponse.phase:type_name -> ark.v1.UpgradePhase
-	6,  // 11: ark.v1.WatchNodeUpgradeResponse.event:type_name -> ark.v1.UpgradeStatusEvent
-	7,  // 12: ark.v1.NodeService.ListNodes:input_type -> ark.v1.ListNodesRequest
-	9,  // 13: ark.v1.NodeService.GetNode:input_type -> ark.v1.GetNodeRequest
-	11, // 14: ark.v1.NodeService.UpdateNodeRoles:input_type -> ark.v1.UpdateNodeRolesRequest
-	13, // 15: ark.v1.NodeService.PlanNodeUpgrade:input_type -> ark.v1.PlanNodeUpgradeRequest
-	15, // 16: ark.v1.NodeService.StartNodeUpgrade:input_type -> ark.v1.StartNodeUpgradeRequest
-	17, // 17: ark.v1.NodeService.WatchNodeUpgrade:input_type -> ark.v1.WatchNodeUpgradeRequest
-	8,  // 18: ark.v1.NodeService.ListNodes:output_type -> ark.v1.ListNodesResponse
-	10, // 19: ark.v1.NodeService.GetNode:output_type -> ark.v1.GetNodeResponse
-	12, // 20: ark.v1.NodeService.UpdateNodeRoles:output_type -> ark.v1.UpdateNodeRolesResponse
-	14, // 21: ark.v1.NodeService.PlanNodeUpgrade:output_type -> ark.v1.PlanNodeUpgradeResponse
-	16, // 22: ark.v1.NodeService.StartNodeUpgrade:output_type -> ark.v1.StartNodeUpgradeResponse
-	18, // 23: ark.v1.NodeService.WatchNodeUpgrade:output_type -> ark.v1.WatchNodeUpgradeResponse
-	18, // [18:24] is the sub-list for method output_type
-	12, // [12:18] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	7,  // 11: ark.v1.WatchNodeUpgradeResponse.event:type_name -> ark.v1.UpgradeStatusEvent
+	3,  // 12: ark.v1.CreateJoinTokenRequest.role:type_name -> ark.v1.NodeJoinRole
+	3,  // 13: ark.v1.CreateJoinTokenResponse.role:type_name -> ark.v1.NodeJoinRole
+	8,  // 14: ark.v1.NodeService.ListNodes:input_type -> ark.v1.ListNodesRequest
+	10, // 15: ark.v1.NodeService.GetNode:input_type -> ark.v1.GetNodeRequest
+	12, // 16: ark.v1.NodeService.UpdateNodeRoles:input_type -> ark.v1.UpdateNodeRolesRequest
+	14, // 17: ark.v1.NodeService.PlanNodeUpgrade:input_type -> ark.v1.PlanNodeUpgradeRequest
+	16, // 18: ark.v1.NodeService.StartNodeUpgrade:input_type -> ark.v1.StartNodeUpgradeRequest
+	18, // 19: ark.v1.NodeService.WatchNodeUpgrade:input_type -> ark.v1.WatchNodeUpgradeRequest
+	20, // 20: ark.v1.NodeService.CreateJoinToken:input_type -> ark.v1.CreateJoinTokenRequest
+	9,  // 21: ark.v1.NodeService.ListNodes:output_type -> ark.v1.ListNodesResponse
+	11, // 22: ark.v1.NodeService.GetNode:output_type -> ark.v1.GetNodeResponse
+	13, // 23: ark.v1.NodeService.UpdateNodeRoles:output_type -> ark.v1.UpdateNodeRolesResponse
+	15, // 24: ark.v1.NodeService.PlanNodeUpgrade:output_type -> ark.v1.PlanNodeUpgradeResponse
+	17, // 25: ark.v1.NodeService.StartNodeUpgrade:output_type -> ark.v1.StartNodeUpgradeResponse
+	19, // 26: ark.v1.NodeService.WatchNodeUpgrade:output_type -> ark.v1.WatchNodeUpgradeResponse
+	21, // 27: ark.v1.NodeService.CreateJoinToken:output_type -> ark.v1.CreateJoinTokenResponse
+	21, // [21:28] is the sub-list for method output_type
+	14, // [14:21] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_node_proto_init() }
@@ -1396,8 +1608,8 @@ func file_ark_v1_node_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_node_proto_rawDesc), len(file_ark_v1_node_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   16,
+			NumEnums:      4,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

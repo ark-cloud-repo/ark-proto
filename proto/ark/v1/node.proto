@@ -132,6 +132,27 @@ message WatchNodeUpgradeResponse {
   UpgradeStatusEvent event = 1;
 }
 
+enum NodeJoinRole {
+  NODE_JOIN_ROLE_UNSPECIFIED = 0;
+  NODE_JOIN_ROLE_ALL_IN_ONE = 1;
+  NODE_JOIN_ROLE_MASTER_ONLY = 2;
+  NODE_JOIN_ROLE_WORKER_ONLY = 3;
+}
+
+message CreateJoinTokenRequest {
+  NodeJoinRole role = 1;
+  string node_name_hint = 2;
+  uint32 ttl_seconds = 3;
+}
+
+message CreateJoinTokenResponse {
+  string token = 1;
+  string join_url = 2;
+  string cluster_endpoint = 3;
+  NodeJoinRole role = 4;
+  string expires_at_rfc3339 = 5;
+}
+
 service NodeService {
   rpc ListNodes(ListNodesRequest) returns (ListNodesResponse);
   rpc GetNode(GetNodeRequest) returns (GetNodeResponse);
@@ -139,4 +160,5 @@ service NodeService {
   rpc PlanNodeUpgrade(PlanNodeUpgradeRequest) returns (PlanNodeUpgradeResponse);
   rpc StartNodeUpgrade(StartNodeUpgradeRequest) returns (StartNodeUpgradeResponse);
   rpc WatchNodeUpgrade(WatchNodeUpgradeRequest) returns (stream WatchNodeUpgradeResponse);
+  rpc CreateJoinToken(CreateJoinTokenRequest) returns (CreateJoinTokenResponse);
 }

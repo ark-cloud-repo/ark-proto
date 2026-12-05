@@ -2685,7 +2685,7 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\x1dTRACE_HOP_KIND_LOGICAL_ROUTER\x10\x04\x12\x1e\n" +
 	"\x1aTRACE_HOP_KIND_NAT_GATEWAY\x10\x05\x12#\n" +
 	"\x1fTRACE_HOP_KIND_DESTINATION_PORT\x10\x06\x12\"\n" +
-	"\x1eTRACE_HOP_KIND_PHYSICAL_UPLINK\x10\a2\xe7\a\n" +
+	"\x1eTRACE_HOP_KIND_PHYSICAL_UPLINK\x10\a2\xc5\x06\n" +
 	"\x0eNetworkService\x12=\n" +
 	"\bListVpcs\x12\x17.ark.v1.ListVpcsRequest\x1a\x18.ark.v1.ListVpcsResponse\x12@\n" +
 	"\tCreateVpc\x12\x18.ark.v1.CreateVpcRequest\x1a\x19.ark.v1.CreateVpcResponse\x12@\n" +
@@ -2697,8 +2697,10 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\x10AttachFloatingIp\x12\x1f.ark.v1.AttachFloatingIpRequest\x1a .ark.v1.AttachFloatingIpResponse\x12X\n" +
 	"\x11ReleaseFloatingIp\x12 .ark.v1.ReleaseFloatingIpRequest\x1a!.ark.v1.ReleaseFloatingIpResponse\x12F\n" +
 	"\vGetTopology\x12\x1a.ark.v1.GetTopologyRequest\x1a\x1b.ark.v1.GetTopologyResponse\x12N\n" +
-	"\rWatchTopology\x12\x1c.ark.v1.WatchTopologyRequest\x1a\x1d.ark.v1.WatchTopologyResponse0\x01\x12F\n" +
-	"\vTracePacket\x12\x1a.ark.v1.TracePacketRequest\x1a\x1b.ark.v1.TracePacketResponse\x12X\n" +
+	"\rWatchTopology\x12\x1c.ark.v1.WatchTopologyRequest\x1a\x1d.ark.v1.WatchTopologyResponse0\x012c\n" +
+	"\x19NetworkDiagnosticsService\x12F\n" +
+	"\vTracePacket\x12\x1a.ark.v1.TracePacketRequest\x1a\x1b.ark.v1.TracePacketResponse2k\n" +
+	"\x0fPatchBayService\x12X\n" +
 	"\x11RewireWorkloadNic\x12 .ark.v1.RewireWorkloadNicRequest\x1a!.ark.v1.RewireWorkloadNicResponseB\x8a\x01\n" +
 	"\n" +
 	"com.ark.v1B\fNetworkProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
@@ -2809,8 +2811,8 @@ var file_ark_v1_network_proto_depIdxs = []int32{
 	26, // 42: ark.v1.NetworkService.ReleaseFloatingIp:input_type -> ark.v1.ReleaseFloatingIpRequest
 	28, // 43: ark.v1.NetworkService.GetTopology:input_type -> ark.v1.GetTopologyRequest
 	30, // 44: ark.v1.NetworkService.WatchTopology:input_type -> ark.v1.WatchTopologyRequest
-	33, // 45: ark.v1.NetworkService.TracePacket:input_type -> ark.v1.TracePacketRequest
-	35, // 46: ark.v1.NetworkService.RewireWorkloadNic:input_type -> ark.v1.RewireWorkloadNicRequest
+	33, // 45: ark.v1.NetworkDiagnosticsService.TracePacket:input_type -> ark.v1.TracePacketRequest
+	35, // 46: ark.v1.PatchBayService.RewireWorkloadNic:input_type -> ark.v1.RewireWorkloadNicRequest
 	11, // 47: ark.v1.NetworkService.ListVpcs:output_type -> ark.v1.ListVpcsResponse
 	13, // 48: ark.v1.NetworkService.CreateVpc:output_type -> ark.v1.CreateVpcResponse
 	15, // 49: ark.v1.NetworkService.DeleteVpc:output_type -> ark.v1.DeleteVpcResponse
@@ -2822,8 +2824,8 @@ var file_ark_v1_network_proto_depIdxs = []int32{
 	27, // 55: ark.v1.NetworkService.ReleaseFloatingIp:output_type -> ark.v1.ReleaseFloatingIpResponse
 	29, // 56: ark.v1.NetworkService.GetTopology:output_type -> ark.v1.GetTopologyResponse
 	31, // 57: ark.v1.NetworkService.WatchTopology:output_type -> ark.v1.WatchTopologyResponse
-	34, // 58: ark.v1.NetworkService.TracePacket:output_type -> ark.v1.TracePacketResponse
-	36, // 59: ark.v1.NetworkService.RewireWorkloadNic:output_type -> ark.v1.RewireWorkloadNicResponse
+	34, // 58: ark.v1.NetworkDiagnosticsService.TracePacket:output_type -> ark.v1.TracePacketResponse
+	36, // 59: ark.v1.PatchBayService.RewireWorkloadNic:output_type -> ark.v1.RewireWorkloadNicResponse
 	47, // [47:60] is the sub-list for method output_type
 	34, // [34:47] is the sub-list for method input_type
 	34, // [34:34] is the sub-list for extension type_name
@@ -2847,7 +2849,7 @@ func file_ark_v1_network_proto_init() {
 			NumEnums:      4,
 			NumMessages:   34,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   3,
 		},
 		GoTypes:           file_ark_v1_network_proto_goTypes,
 		DependencyIndexes: file_ark_v1_network_proto_depIdxs,

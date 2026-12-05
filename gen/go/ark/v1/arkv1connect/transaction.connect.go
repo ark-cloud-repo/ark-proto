@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// TransactionServiceName is the fully-qualified name of the TransactionService service.
 	TransactionServiceName = "ark.v1.TransactionService"
+	// IntentServiceName is the fully-qualified name of the IntentService service.
+	IntentServiceName = "ark.v1.IntentService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -39,16 +41,15 @@ const (
 	// TransactionServiceCommitTransactionProcedure is the fully-qualified name of the
 	// TransactionService's CommitTransaction RPC.
 	TransactionServiceCommitTransactionProcedure = "/ark.v1.TransactionService/CommitTransaction"
-	// TransactionServiceCompileIntentProcedure is the fully-qualified name of the TransactionService's
+	// IntentServiceCompileIntentProcedure is the fully-qualified name of the IntentService's
 	// CompileIntent RPC.
-	TransactionServiceCompileIntentProcedure = "/ark.v1.TransactionService/CompileIntent"
+	IntentServiceCompileIntentProcedure = "/ark.v1.IntentService/CompileIntent"
 )
 
 // TransactionServiceClient is a client for the ark.v1.TransactionService service.
 type TransactionServiceClient interface {
 	ValidateTransaction(context.Context, *connect.Request[v1.ValidateTransactionRequest]) (*connect.Response[v1.ValidateTransactionResponse], error)
 	CommitTransaction(context.Context, *connect.Request[v1.CommitTransactionRequest]) (*connect.Response[v1.CommitTransactionResponse], error)
-	CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error)
 }
 
 // NewTransactionServiceClient constructs a client for the ark.v1.TransactionService service. By
@@ -74,12 +75,6 @@ func NewTransactionServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(transactionServiceMethods.ByName("CommitTransaction")),
 			connect.WithClientOptions(opts...),
 		),
-		compileIntent: connect.NewClient[v1.CompileIntentRequest, v1.CompileIntentResponse](
-			httpClient,
-			baseURL+TransactionServiceCompileIntentProcedure,
-			connect.WithSchema(transactionServiceMethods.ByName("CompileIntent")),
-			connect.WithClientOptions(opts...),
-		),
 	}
 }
 
@@ -87,7 +82,6 @@ func NewTransactionServiceClient(httpClient connect.HTTPClient, baseURL string, 
 type transactionServiceClient struct {
 	validateTransaction *connect.Client[v1.ValidateTransactionRequest, v1.ValidateTransactionResponse]
 	commitTransaction   *connect.Client[v1.CommitTransactionRequest, v1.CommitTransactionResponse]
-	compileIntent       *connect.Client[v1.CompileIntentRequest, v1.CompileIntentResponse]
 }
 
 // ValidateTransaction calls ark.v1.TransactionService.ValidateTransaction.
@@ -100,16 +94,10 @@ func (c *transactionServiceClient) CommitTransaction(ctx context.Context, req *c
 	return c.commitTransaction.CallUnary(ctx, req)
 }
 
-// CompileIntent calls ark.v1.TransactionService.CompileIntent.
-func (c *transactionServiceClient) CompileIntent(ctx context.Context, req *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error) {
-	return c.compileIntent.CallUnary(ctx, req)
-}
-
 // TransactionServiceHandler is an implementation of the ark.v1.TransactionService service.
 type TransactionServiceHandler interface {
 	ValidateTransaction(context.Context, *connect.Request[v1.ValidateTransactionRequest]) (*connect.Response[v1.ValidateTransactionResponse], error)
 	CommitTransaction(context.Context, *connect.Request[v1.CommitTransactionRequest]) (*connect.Response[v1.CommitTransactionResponse], error)
-	CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error)
 }
 
 // NewTransactionServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -131,20 +119,12 @@ func NewTransactionServiceHandler(svc TransactionServiceHandler, opts ...connect
 		connect.WithSchema(transactionServiceMethods.ByName("CommitTransaction")),
 		connect.WithHandlerOptions(opts...),
 	)
-	transactionServiceCompileIntentHandler := connect.NewUnaryHandler(
-		TransactionServiceCompileIntentProcedure,
-		svc.CompileIntent,
-		connect.WithSchema(transactionServiceMethods.ByName("CompileIntent")),
-		connect.WithHandlerOptions(opts...),
-	)
 	return "/ark.v1.TransactionService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case TransactionServiceValidateTransactionProcedure:
 			transactionServiceValidateTransactionHandler.ServeHTTP(w, r)
 		case TransactionServiceCommitTransactionProcedure:
 			transactionServiceCommitTransactionHandler.ServeHTTP(w, r)
-		case TransactionServiceCompileIntentProcedure:
-			transactionServiceCompileIntentHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -162,6 +142,72 @@ func (UnimplementedTransactionServiceHandler) CommitTransaction(context.Context,
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TransactionService.CommitTransaction is not implemented"))
 }
 
-func (UnimplementedTransactionServiceHandler) CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TransactionService.CompileIntent is not implemented"))
+// IntentServiceClient is a client for the ark.v1.IntentService service.
+type IntentServiceClient interface {
+	CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error)
+}
+
+// NewIntentServiceClient constructs a client for the ark.v1.IntentService service. By default, it
+// uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses, and sends
+// uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the connect.WithGRPC() or
+// connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewIntentServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) IntentServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	intentServiceMethods := v1.File_ark_v1_transaction_proto.Services().ByName("IntentService").Methods()
+	return &intentServiceClient{
+		compileIntent: connect.NewClient[v1.CompileIntentRequest, v1.CompileIntentResponse](
+			httpClient,
+			baseURL+IntentServiceCompileIntentProcedure,
+			connect.WithSchema(intentServiceMethods.ByName("CompileIntent")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// intentServiceClient implements IntentServiceClient.
+type intentServiceClient struct {
+	compileIntent *connect.Client[v1.CompileIntentRequest, v1.CompileIntentResponse]
+}
+
+// CompileIntent calls ark.v1.IntentService.CompileIntent.
+func (c *intentServiceClient) CompileIntent(ctx context.Context, req *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error) {
+	return c.compileIntent.CallUnary(ctx, req)
+}
+
+// IntentServiceHandler is an implementation of the ark.v1.IntentService service.
+type IntentServiceHandler interface {
+	CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error)
+}
+
+// NewIntentServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewIntentServiceHandler(svc IntentServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	intentServiceMethods := v1.File_ark_v1_transaction_proto.Services().ByName("IntentService").Methods()
+	intentServiceCompileIntentHandler := connect.NewUnaryHandler(
+		IntentServiceCompileIntentProcedure,
+		svc.CompileIntent,
+		connect.WithSchema(intentServiceMethods.ByName("CompileIntent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.IntentService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case IntentServiceCompileIntentProcedure:
+			intentServiceCompileIntentHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedIntentServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedIntentServiceHandler struct{}
+
+func (UnimplementedIntentServiceHandler) CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.IntentService.CompileIntent is not implemented"))
 }

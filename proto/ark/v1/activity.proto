@@ -181,7 +181,10 @@ service ActivityService {
   rpc SimulateRollback(SimulateRollbackRequest) returns (SimulateRollbackResponse);
   rpc ExecuteRollback(ExecuteRollbackRequest) returns (ExecuteRollbackResponse);
   rpc GetRevisionSnapshot(GetRevisionSnapshotRequest) returns (GetRevisionSnapshotResponse);
+  rpc WatchActivities(WatchActivitiesRequest) returns (stream WatchActivitiesResponse);
+}
+
+service TimeMachineService {
   rpc SimulateCherryPickRestore(SimulateCherryPickRestoreRequest) returns (SimulateCherryPickRestoreResponse);
   rpc ExecuteCherryPickRestore(ExecuteCherryPickRestoreRequest) returns (ExecuteCherryPickRestoreResponse);
-  rpc WatchActivities(WatchActivitiesRequest) returns (stream WatchActivitiesResponse);
 }

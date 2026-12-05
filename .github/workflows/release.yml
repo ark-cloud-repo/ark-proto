@@ -42,7 +42,7 @@ jobs:
         run: |
           buf lint
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin "${{ github.base_ref }}" --depth=0
+            git fetch origin "${{ github.base_ref }}"
             buf breaking --against ".git#branch=origin/${{ github.base_ref }}"
           fi
 

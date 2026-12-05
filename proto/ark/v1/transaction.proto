@@ -46,6 +46,8 @@ message TransactionOperation {
   google.protobuf.Struct spec = 6;
   string expected_resource_revision_id = 7;
   bool partial_nic_rewire = 8;
+  string source_ghost_draft_id = 9;
+  bool patch_update = 10;
 }
 
 message OperationValidationResult {
@@ -61,6 +63,7 @@ message ValidateTransactionRequest {
   TransactionMode mode = 1;
   string comment = 2;
   repeated TransactionOperation operations = 3;
+  string ghost_draft_id = 4;
 }
 
 message ValidateTransactionResponse {
@@ -69,6 +72,8 @@ message ValidateTransactionResponse {
   repeated OperationValidationResult results = 3;
   repeated string execution_order_ids = 4;
   string head_revision_id = 5;
+  string operations_digest = 6;
+  string ghost_draft_id = 7;
 }
 
 message CommitTransactionRequest {
@@ -125,5 +130,8 @@ message CompileIntentResponse {
 service TransactionService {
   rpc ValidateTransaction(ValidateTransactionRequest) returns (ValidateTransactionResponse);
   rpc CommitTransaction(CommitTransactionRequest) returns (CommitTransactionResponse);
+}
+
+service IntentService {
   rpc CompileIntent(CompileIntentRequest) returns (CompileIntentResponse);
 }

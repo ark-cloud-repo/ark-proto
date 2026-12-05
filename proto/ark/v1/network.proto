@@ -279,6 +279,12 @@ service NetworkService {
   rpc ReleaseFloatingIp(ReleaseFloatingIpRequest) returns (ReleaseFloatingIpResponse);
   rpc GetTopology(GetTopologyRequest) returns (GetTopologyResponse);
   rpc WatchTopology(WatchTopologyRequest) returns (stream WatchTopologyResponse);
+}
+
+service NetworkDiagnosticsService {
   rpc TracePacket(TracePacketRequest) returns (TracePacketResponse);
+}
+
+service PatchBayService {
   rpc RewireWorkloadNic(RewireWorkloadNicRequest) returns (RewireWorkloadNicResponse);
 }

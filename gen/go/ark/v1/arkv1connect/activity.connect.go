@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// ActivityServiceName is the fully-qualified name of the ActivityService service.
 	ActivityServiceName = "ark.v1.ActivityService"
+	// TimeMachineServiceName is the fully-qualified name of the TimeMachineService service.
+	TimeMachineServiceName = "ark.v1.TimeMachineService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -48,15 +50,15 @@ const (
 	// ActivityServiceGetRevisionSnapshotProcedure is the fully-qualified name of the ActivityService's
 	// GetRevisionSnapshot RPC.
 	ActivityServiceGetRevisionSnapshotProcedure = "/ark.v1.ActivityService/GetRevisionSnapshot"
-	// ActivityServiceSimulateCherryPickRestoreProcedure is the fully-qualified name of the
-	// ActivityService's SimulateCherryPickRestore RPC.
-	ActivityServiceSimulateCherryPickRestoreProcedure = "/ark.v1.ActivityService/SimulateCherryPickRestore"
-	// ActivityServiceExecuteCherryPickRestoreProcedure is the fully-qualified name of the
-	// ActivityService's ExecuteCherryPickRestore RPC.
-	ActivityServiceExecuteCherryPickRestoreProcedure = "/ark.v1.ActivityService/ExecuteCherryPickRestore"
 	// ActivityServiceWatchActivitiesProcedure is the fully-qualified name of the ActivityService's
 	// WatchActivities RPC.
 	ActivityServiceWatchActivitiesProcedure = "/ark.v1.ActivityService/WatchActivities"
+	// TimeMachineServiceSimulateCherryPickRestoreProcedure is the fully-qualified name of the
+	// TimeMachineService's SimulateCherryPickRestore RPC.
+	TimeMachineServiceSimulateCherryPickRestoreProcedure = "/ark.v1.TimeMachineService/SimulateCherryPickRestore"
+	// TimeMachineServiceExecuteCherryPickRestoreProcedure is the fully-qualified name of the
+	// TimeMachineService's ExecuteCherryPickRestore RPC.
+	TimeMachineServiceExecuteCherryPickRestoreProcedure = "/ark.v1.TimeMachineService/ExecuteCherryPickRestore"
 )
 
 // ActivityServiceClient is a client for the ark.v1.ActivityService service.
@@ -66,8 +68,6 @@ type ActivityServiceClient interface {
 	SimulateRollback(context.Context, *connect.Request[v1.SimulateRollbackRequest]) (*connect.Response[v1.SimulateRollbackResponse], error)
 	ExecuteRollback(context.Context, *connect.Request[v1.ExecuteRollbackRequest]) (*connect.Response[v1.ExecuteRollbackResponse], error)
 	GetRevisionSnapshot(context.Context, *connect.Request[v1.GetRevisionSnapshotRequest]) (*connect.Response[v1.GetRevisionSnapshotResponse], error)
-	SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error)
-	ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error)
 	WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest]) (*connect.ServerStreamForClient[v1.WatchActivitiesResponse], error)
 }
 
@@ -112,18 +112,6 @@ func NewActivityServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(activityServiceMethods.ByName("GetRevisionSnapshot")),
 			connect.WithClientOptions(opts...),
 		),
-		simulateCherryPickRestore: connect.NewClient[v1.SimulateCherryPickRestoreRequest, v1.SimulateCherryPickRestoreResponse](
-			httpClient,
-			baseURL+ActivityServiceSimulateCherryPickRestoreProcedure,
-			connect.WithSchema(activityServiceMethods.ByName("SimulateCherryPickRestore")),
-			connect.WithClientOptions(opts...),
-		),
-		executeCherryPickRestore: connect.NewClient[v1.ExecuteCherryPickRestoreRequest, v1.ExecuteCherryPickRestoreResponse](
-			httpClient,
-			baseURL+ActivityServiceExecuteCherryPickRestoreProcedure,
-			connect.WithSchema(activityServiceMethods.ByName("ExecuteCherryPickRestore")),
-			connect.WithClientOptions(opts...),
-		),
 		watchActivities: connect.NewClient[v1.WatchActivitiesRequest, v1.WatchActivitiesResponse](
 			httpClient,
 			baseURL+ActivityServiceWatchActivitiesProcedure,
@@ -135,14 +123,12 @@ func NewActivityServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 
 // activityServiceClient implements ActivityServiceClient.
 type activityServiceClient struct {
-	listActivities            *connect.Client[v1.ListActivitiesRequest, v1.ListActivitiesResponse]
-	getActivity               *connect.Client[v1.GetActivityRequest, v1.GetActivityResponse]
-	simulateRollback          *connect.Client[v1.SimulateRollbackRequest, v1.SimulateRollbackResponse]
-	executeRollback           *connect.Client[v1.ExecuteRollbackRequest, v1.ExecuteRollbackResponse]
-	getRevisionSnapshot       *connect.Client[v1.GetRevisionSnapshotRequest, v1.GetRevisionSnapshotResponse]
-	simulateCherryPickRestore *connect.Client[v1.SimulateCherryPickRestoreRequest, v1.SimulateCherryPickRestoreResponse]
-	executeCherryPickRestore  *connect.Client[v1.ExecuteCherryPickRestoreRequest, v1.ExecuteCherryPickRestoreResponse]
-	watchActivities           *connect.Client[v1.WatchActivitiesRequest, v1.WatchActivitiesResponse]
+	listActivities      *connect.Client[v1.ListActivitiesRequest, v1.ListActivitiesResponse]
+	getActivity         *connect.Client[v1.GetActivityRequest, v1.GetActivityResponse]
+	simulateRollback    *connect.Client[v1.SimulateRollbackRequest, v1.SimulateRollbackResponse]
+	executeRollback     *connect.Client[v1.ExecuteRollbackRequest, v1.ExecuteRollbackResponse]
+	getRevisionSnapshot *connect.Client[v1.GetRevisionSnapshotRequest, v1.GetRevisionSnapshotResponse]
+	watchActivities     *connect.Client[v1.WatchActivitiesRequest, v1.WatchActivitiesResponse]
 }
 
 // ListActivities calls ark.v1.ActivityService.ListActivities.
@@ -170,16 +156,6 @@ func (c *activityServiceClient) GetRevisionSnapshot(ctx context.Context, req *co
 	return c.getRevisionSnapshot.CallUnary(ctx, req)
 }
 
-// SimulateCherryPickRestore calls ark.v1.ActivityService.SimulateCherryPickRestore.
-func (c *activityServiceClient) SimulateCherryPickRestore(ctx context.Context, req *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error) {
-	return c.simulateCherryPickRestore.CallUnary(ctx, req)
-}
-
-// ExecuteCherryPickRestore calls ark.v1.ActivityService.ExecuteCherryPickRestore.
-func (c *activityServiceClient) ExecuteCherryPickRestore(ctx context.Context, req *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error) {
-	return c.executeCherryPickRestore.CallUnary(ctx, req)
-}
-
 // WatchActivities calls ark.v1.ActivityService.WatchActivities.
 func (c *activityServiceClient) WatchActivities(ctx context.Context, req *connect.Request[v1.WatchActivitiesRequest]) (*connect.ServerStreamForClient[v1.WatchActivitiesResponse], error) {
 	return c.watchActivities.CallServerStream(ctx, req)
@@ -192,8 +168,6 @@ type ActivityServiceHandler interface {
 	SimulateRollback(context.Context, *connect.Request[v1.SimulateRollbackRequest]) (*connect.Response[v1.SimulateRollbackResponse], error)
 	ExecuteRollback(context.Context, *connect.Request[v1.ExecuteRollbackRequest]) (*connect.Response[v1.ExecuteRollbackResponse], error)
 	GetRevisionSnapshot(context.Context, *connect.Request[v1.GetRevisionSnapshotRequest]) (*connect.Response[v1.GetRevisionSnapshotResponse], error)
-	SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error)
-	ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error)
 	WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest], *connect.ServerStream[v1.WatchActivitiesResponse]) error
 }
 
@@ -234,18 +208,6 @@ func NewActivityServiceHandler(svc ActivityServiceHandler, opts ...connect.Handl
 		connect.WithSchema(activityServiceMethods.ByName("GetRevisionSnapshot")),
 		connect.WithHandlerOptions(opts...),
 	)
-	activityServiceSimulateCherryPickRestoreHandler := connect.NewUnaryHandler(
-		ActivityServiceSimulateCherryPickRestoreProcedure,
-		svc.SimulateCherryPickRestore,
-		connect.WithSchema(activityServiceMethods.ByName("SimulateCherryPickRestore")),
-		connect.WithHandlerOptions(opts...),
-	)
-	activityServiceExecuteCherryPickRestoreHandler := connect.NewUnaryHandler(
-		ActivityServiceExecuteCherryPickRestoreProcedure,
-		svc.ExecuteCherryPickRestore,
-		connect.WithSchema(activityServiceMethods.ByName("ExecuteCherryPickRestore")),
-		connect.WithHandlerOptions(opts...),
-	)
 	activityServiceWatchActivitiesHandler := connect.NewServerStreamHandler(
 		ActivityServiceWatchActivitiesProcedure,
 		svc.WatchActivities,
@@ -264,10 +226,6 @@ func NewActivityServiceHandler(svc ActivityServiceHandler, opts ...connect.Handl
 			activityServiceExecuteRollbackHandler.ServeHTTP(w, r)
 		case ActivityServiceGetRevisionSnapshotProcedure:
 			activityServiceGetRevisionSnapshotHandler.ServeHTTP(w, r)
-		case ActivityServiceSimulateCherryPickRestoreProcedure:
-			activityServiceSimulateCherryPickRestoreHandler.ServeHTTP(w, r)
-		case ActivityServiceExecuteCherryPickRestoreProcedure:
-			activityServiceExecuteCherryPickRestoreHandler.ServeHTTP(w, r)
 		case ActivityServiceWatchActivitiesProcedure:
 			activityServiceWatchActivitiesHandler.ServeHTTP(w, r)
 		default:
@@ -299,14 +257,102 @@ func (UnimplementedActivityServiceHandler) GetRevisionSnapshot(context.Context, 
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.GetRevisionSnapshot is not implemented"))
 }
 
-func (UnimplementedActivityServiceHandler) SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.SimulateCherryPickRestore is not implemented"))
-}
-
-func (UnimplementedActivityServiceHandler) ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.ExecuteCherryPickRestore is not implemented"))
-}
-
 func (UnimplementedActivityServiceHandler) WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest], *connect.ServerStream[v1.WatchActivitiesResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.WatchActivities is not implemented"))
+}
+
+// TimeMachineServiceClient is a client for the ark.v1.TimeMachineService service.
+type TimeMachineServiceClient interface {
+	SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error)
+	ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error)
+}
+
+// NewTimeMachineServiceClient constructs a client for the ark.v1.TimeMachineService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewTimeMachineServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) TimeMachineServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	timeMachineServiceMethods := v1.File_ark_v1_activity_proto.Services().ByName("TimeMachineService").Methods()
+	return &timeMachineServiceClient{
+		simulateCherryPickRestore: connect.NewClient[v1.SimulateCherryPickRestoreRequest, v1.SimulateCherryPickRestoreResponse](
+			httpClient,
+			baseURL+TimeMachineServiceSimulateCherryPickRestoreProcedure,
+			connect.WithSchema(timeMachineServiceMethods.ByName("SimulateCherryPickRestore")),
+			connect.WithClientOptions(opts...),
+		),
+		executeCherryPickRestore: connect.NewClient[v1.ExecuteCherryPickRestoreRequest, v1.ExecuteCherryPickRestoreResponse](
+			httpClient,
+			baseURL+TimeMachineServiceExecuteCherryPickRestoreProcedure,
+			connect.WithSchema(timeMachineServiceMethods.ByName("ExecuteCherryPickRestore")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// timeMachineServiceClient implements TimeMachineServiceClient.
+type timeMachineServiceClient struct {
+	simulateCherryPickRestore *connect.Client[v1.SimulateCherryPickRestoreRequest, v1.SimulateCherryPickRestoreResponse]
+	executeCherryPickRestore  *connect.Client[v1.ExecuteCherryPickRestoreRequest, v1.ExecuteCherryPickRestoreResponse]
+}
+
+// SimulateCherryPickRestore calls ark.v1.TimeMachineService.SimulateCherryPickRestore.
+func (c *timeMachineServiceClient) SimulateCherryPickRestore(ctx context.Context, req *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error) {
+	return c.simulateCherryPickRestore.CallUnary(ctx, req)
+}
+
+// ExecuteCherryPickRestore calls ark.v1.TimeMachineService.ExecuteCherryPickRestore.
+func (c *timeMachineServiceClient) ExecuteCherryPickRestore(ctx context.Context, req *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error) {
+	return c.executeCherryPickRestore.CallUnary(ctx, req)
+}
+
+// TimeMachineServiceHandler is an implementation of the ark.v1.TimeMachineService service.
+type TimeMachineServiceHandler interface {
+	SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error)
+	ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error)
+}
+
+// NewTimeMachineServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewTimeMachineServiceHandler(svc TimeMachineServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	timeMachineServiceMethods := v1.File_ark_v1_activity_proto.Services().ByName("TimeMachineService").Methods()
+	timeMachineServiceSimulateCherryPickRestoreHandler := connect.NewUnaryHandler(
+		TimeMachineServiceSimulateCherryPickRestoreProcedure,
+		svc.SimulateCherryPickRestore,
+		connect.WithSchema(timeMachineServiceMethods.ByName("SimulateCherryPickRestore")),
+		connect.WithHandlerOptions(opts...),
+	)
+	timeMachineServiceExecuteCherryPickRestoreHandler := connect.NewUnaryHandler(
+		TimeMachineServiceExecuteCherryPickRestoreProcedure,
+		svc.ExecuteCherryPickRestore,
+		connect.WithSchema(timeMachineServiceMethods.ByName("ExecuteCherryPickRestore")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.TimeMachineService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case TimeMachineServiceSimulateCherryPickRestoreProcedure:
+			timeMachineServiceSimulateCherryPickRestoreHandler.ServeHTTP(w, r)
+		case TimeMachineServiceExecuteCherryPickRestoreProcedure:
+			timeMachineServiceExecuteCherryPickRestoreHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedTimeMachineServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedTimeMachineServiceHandler struct{}
+
+func (UnimplementedTimeMachineServiceHandler) SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TimeMachineService.SimulateCherryPickRestore is not implemented"))
+}
+
+func (UnimplementedTimeMachineServiceHandler) ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TimeMachineService.ExecuteCherryPickRestore is not implemented"))
 }

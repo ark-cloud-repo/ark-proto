@@ -1778,16 +1778,17 @@ const file_ark_v1_activity_proto_rawDesc = "" +
 	"\x17CherryPickRestoreAction\x12*\n" +
 	"&CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED\x10\x00\x12%\n" +
 	"!CHERRY_PICK_RESTORE_ACTION_CREATE\x10\x01\x12%\n" +
-	"!CHERRY_PICK_RESTORE_ACTION_UPDATE\x10\x022\xec\x05\n" +
+	"!CHERRY_PICK_RESTORE_ACTION_UPDATE\x10\x022\x8b\x04\n" +
 	"\x0fActivityService\x12O\n" +
 	"\x0eListActivities\x12\x1d.ark.v1.ListActivitiesRequest\x1a\x1e.ark.v1.ListActivitiesResponse\x12F\n" +
 	"\vGetActivity\x12\x1a.ark.v1.GetActivityRequest\x1a\x1b.ark.v1.GetActivityResponse\x12U\n" +
 	"\x10SimulateRollback\x12\x1f.ark.v1.SimulateRollbackRequest\x1a .ark.v1.SimulateRollbackResponse\x12R\n" +
 	"\x0fExecuteRollback\x12\x1e.ark.v1.ExecuteRollbackRequest\x1a\x1f.ark.v1.ExecuteRollbackResponse\x12^\n" +
-	"\x13GetRevisionSnapshot\x12\".ark.v1.GetRevisionSnapshotRequest\x1a#.ark.v1.GetRevisionSnapshotResponse\x12p\n" +
+	"\x13GetRevisionSnapshot\x12\".ark.v1.GetRevisionSnapshotRequest\x1a#.ark.v1.GetRevisionSnapshotResponse\x12T\n" +
+	"\x0fWatchActivities\x12\x1e.ark.v1.WatchActivitiesRequest\x1a\x1f.ark.v1.WatchActivitiesResponse0\x012\xf5\x01\n" +
+	"\x12TimeMachineService\x12p\n" +
 	"\x19SimulateCherryPickRestore\x12(.ark.v1.SimulateCherryPickRestoreRequest\x1a).ark.v1.SimulateCherryPickRestoreResponse\x12m\n" +
-	"\x18ExecuteCherryPickRestore\x12'.ark.v1.ExecuteCherryPickRestoreRequest\x1a(.ark.v1.ExecuteCherryPickRestoreResponse\x12T\n" +
-	"\x0fWatchActivities\x12\x1e.ark.v1.WatchActivitiesRequest\x1a\x1f.ark.v1.WatchActivitiesResponse0\x01B\x8b\x01\n" +
+	"\x18ExecuteCherryPickRestore\x12'.ark.v1.ExecuteCherryPickRestoreRequest\x1a(.ark.v1.ExecuteCherryPickRestoreResponseB\x8b\x01\n" +
 	"\n" +
 	"com.ark.v1B\rActivityProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 
@@ -1870,17 +1871,17 @@ var file_ark_v1_activity_proto_depIdxs = []int32{
 	11, // 27: ark.v1.ActivityService.SimulateRollback:input_type -> ark.v1.SimulateRollbackRequest
 	13, // 28: ark.v1.ActivityService.ExecuteRollback:input_type -> ark.v1.ExecuteRollbackRequest
 	17, // 29: ark.v1.ActivityService.GetRevisionSnapshot:input_type -> ark.v1.GetRevisionSnapshotRequest
-	21, // 30: ark.v1.ActivityService.SimulateCherryPickRestore:input_type -> ark.v1.SimulateCherryPickRestoreRequest
-	23, // 31: ark.v1.ActivityService.ExecuteCherryPickRestore:input_type -> ark.v1.ExecuteCherryPickRestoreRequest
-	15, // 32: ark.v1.ActivityService.WatchActivities:input_type -> ark.v1.WatchActivitiesRequest
+	15, // 30: ark.v1.ActivityService.WatchActivities:input_type -> ark.v1.WatchActivitiesRequest
+	21, // 31: ark.v1.TimeMachineService.SimulateCherryPickRestore:input_type -> ark.v1.SimulateCherryPickRestoreRequest
+	23, // 32: ark.v1.TimeMachineService.ExecuteCherryPickRestore:input_type -> ark.v1.ExecuteCherryPickRestoreRequest
 	8,  // 33: ark.v1.ActivityService.ListActivities:output_type -> ark.v1.ListActivitiesResponse
 	10, // 34: ark.v1.ActivityService.GetActivity:output_type -> ark.v1.GetActivityResponse
 	12, // 35: ark.v1.ActivityService.SimulateRollback:output_type -> ark.v1.SimulateRollbackResponse
 	14, // 36: ark.v1.ActivityService.ExecuteRollback:output_type -> ark.v1.ExecuteRollbackResponse
 	19, // 37: ark.v1.ActivityService.GetRevisionSnapshot:output_type -> ark.v1.GetRevisionSnapshotResponse
-	22, // 38: ark.v1.ActivityService.SimulateCherryPickRestore:output_type -> ark.v1.SimulateCherryPickRestoreResponse
-	24, // 39: ark.v1.ActivityService.ExecuteCherryPickRestore:output_type -> ark.v1.ExecuteCherryPickRestoreResponse
-	16, // 40: ark.v1.ActivityService.WatchActivities:output_type -> ark.v1.WatchActivitiesResponse
+	16, // 38: ark.v1.ActivityService.WatchActivities:output_type -> ark.v1.WatchActivitiesResponse
+	22, // 39: ark.v1.TimeMachineService.SimulateCherryPickRestore:output_type -> ark.v1.SimulateCherryPickRestoreResponse
+	24, // 40: ark.v1.TimeMachineService.ExecuteCherryPickRestore:output_type -> ark.v1.ExecuteCherryPickRestoreResponse
 	33, // [33:41] is the sub-list for method output_type
 	25, // [25:33] is the sub-list for method input_type
 	25, // [25:25] is the sub-list for extension type_name
@@ -1902,7 +1903,7 @@ func file_ark_v1_activity_proto_init() {
 			NumEnums:      3,
 			NumMessages:   23,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_ark_v1_activity_proto_goTypes,
 		DependencyIndexes: file_ark_v1_activity_proto_depIdxs,

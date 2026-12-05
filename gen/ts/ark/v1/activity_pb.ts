@@ -4,7 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { ActionType, ResourceRelations, RevisionRef, ValidationTiming } from "./common_pb";
+import type { ActionType, MutationReceipt, ResourceRelations, RevisionRef, ValidationTiming } from "./common_pb";
 import { file_ark_v1_common } from "./common_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file ark/v1/activity.proto.
  */
 export const file_ark_v1_activity: GenFile = /*@__PURE__*/
-  fileDesc("ChVhcmsvdjEvYWN0aXZpdHkucHJvdG8SBmFyay52MSJGCgpGaWVsZERlbHRhEg0KBWZpZWxkGAEgASgJEhQKDGJlZm9yZV92YWx1ZRgCIAEoCRITCgthZnRlcl92YWx1ZRgDIAEoCSK+AQoKQWN0aW9uSXRlbRInCgthY3Rpb25fdHlwZRgBIAEoDjISLmFyay52MS5BY3Rpb25UeXBlEhMKC2JhZGdlX2xhYmVsGAIgASgJEhMKC3RhcmdldF9raW5kGAMgASgJEhMKC3RhcmdldF9uYW1lGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSIgoGZGVsdGFzGAYgAygLMhIuYXJrLnYxLkZpZWxkRGVsdGESEwoLc3RhdGVfbGFiZWwYByABKAkitAIKDUFjdGl2aXR5RXZlbnQSCgoCaWQYASABKAkSEQoJdGVuYW50X2lkGAIgASgJEhMKC3JldmlzaW9uX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEg0KBWFjdG9yGAUgASgJEhEKCXNvdXJjZV9pcBgGIAEoCRImCgZzdGF0dXMYByABKA4yFi5hcmsudjEuQWN0aXZpdHlTdGF0dXMSFgoOZmFpbHVyZV9yZWFzb24YCCABKAkSKAoGdGltaW5nGAkgASgLMhguYXJrLnYxLlZhbGlkYXRpb25UaW1pbmcSIwoHYWN0aW9ucxgKIAMoCzISLmFyay52MS5BY3Rpb25JdGVtEi8KC29jY3VycmVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKUAQoOUm9sbGJhY2tJbXBhY3QSGgoSdGFyZ2V0X3JldmlzaW9uX2lkGAEgASgJEhgKEHRlYXJkb3duX2VmZmVjdHMYAiADKAkSFwoPcmVzdG9yZV9lZmZlY3RzGAMgAygJEhsKE3NhZmVfZHJ5X3J1bl9wYXNzZWQYBCABKAgSFgoOYmxvY2tlcl9yZWFzb24YBSABKAkicwoVTGlzdEFjdGl2aXRpZXNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIpCg1hY3Rpb25fZmlsdGVyGAMgASgOMhIuYXJrLnYxLkFjdGlvblR5cGUSDQoFbGltaXQYBCABKA0iPwoWTGlzdEFjdGl2aXRpZXNSZXNwb25zZRIlCgZldmVudHMYASADKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCIzChJHZXRBY3Rpdml0eVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJIjsKE0dldEFjdGl2aXR5UmVzcG9uc2USJAoFZXZlbnQYASABKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCJBChdTaW11bGF0ZVJvbGxiYWNrUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSEwoLYWN0aXZpdHlfaWQYAiABKAkiQgoYU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlEiYKBmltcGFjdBgBIAEoCzIWLmFyay52MS5Sb2xsYmFja0ltcGFjdCJAChZFeGVjdXRlUm9sbGJhY2tSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRITCgthY3Rpdml0eV9pZBgCIAEoCSJvChdFeGVjdXRlUm9sbGJhY2tSZXNwb25zZRItCg5yb2xsYmFja19ldmVudBgBIAEoCzIVLmFyay52MS5BY3Rpdml0eUV2ZW50EiUKCHJldmlzaW9uGAIgASgLMhMuYXJrLnYxLlJldmlzaW9uUmVmIisKFldhdGNoQWN0aXZpdGllc1JlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJIj8KF1dhdGNoQWN0aXZpdGllc1Jlc3BvbnNlEiQKBWV2ZW50GAEgASgLMhUuYXJrLnYxLkFjdGl2aXR5RXZlbnQiRAoaR2V0UmV2aXNpb25TbmFwc2hvdFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJInsKElJlc291cmNlU3RhdGVFbnRyeRIMCgRraW5kGAEgASgJEgoKAmlkGAIgASgJEgwKBG5hbWUYAyABKAkSLAoJcmVsYXRpb25zGAQgASgLMhkuYXJrLnYxLlJlc291cmNlUmVsYXRpb25zEg8KB3N1bW1hcnkYBSABKAkiYQobR2V0UmV2aXNpb25TbmFwc2hvdFJlc3BvbnNlEhMKC3JldmlzaW9uX2lkGAEgASgJEi0KCXJlc291cmNlcxgCIAMoCzIaLmFyay52MS5SZXNvdXJjZVN0YXRlRW50cnkq0QEKDkFjdGl2aXR5U3RhdHVzEh8KG0FDVElWSVRZX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF0FDVElWSVRZX1NUQVRVU19BUFBMSUVEEAESHwobQUNUSVZJVFlfU1RBVFVTX1JFQ09OQ0lMSU5HEAISIQodQUNUSVZJVFlfU1RBVFVTX0FVVE9fUkVWRVJURUQQAxIfChtBQ1RJVklUWV9TVEFUVVNfUk9MTEVEX0JBQ0sQBBIcChhBQ1RJVklUWV9TVEFUVVNfREVHUkFERUQQBTKLBAoPQWN0aXZpdHlTZXJ2aWNlEk8KDkxpc3RBY3Rpdml0aWVzEh0uYXJrLnYxLkxpc3RBY3Rpdml0aWVzUmVxdWVzdBoeLmFyay52MS5MaXN0QWN0aXZpdGllc1Jlc3BvbnNlEkYKC0dldEFjdGl2aXR5EhouYXJrLnYxLkdldEFjdGl2aXR5UmVxdWVzdBobLmFyay52MS5HZXRBY3Rpdml0eVJlc3BvbnNlElUKEFNpbXVsYXRlUm9sbGJhY2sSHy5hcmsudjEuU2ltdWxhdGVSb2xsYmFja1JlcXVlc3QaIC5hcmsudjEuU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlElIKD0V4ZWN1dGVSb2xsYmFjaxIeLmFyay52MS5FeGVjdXRlUm9sbGJhY2tSZXF1ZXN0Gh8uYXJrLnYxLkV4ZWN1dGVSb2xsYmFja1Jlc3BvbnNlEl4KE0dldFJldmlzaW9uU25hcHNob3QSIi5hcmsudjEuR2V0UmV2aXNpb25TbmFwc2hvdFJlcXVlc3QaIy5hcmsudjEuR2V0UmV2aXNpb25TbmFwc2hvdFJlc3BvbnNlElQKD1dhdGNoQWN0aXZpdGllcxIeLmFyay52MS5XYXRjaEFjdGl2aXRpZXNSZXF1ZXN0Gh8uYXJrLnYxLldhdGNoQWN0aXZpdGllc1Jlc3BvbnNlMAFCiwEKCmNvbS5hcmsudjFCDUFjdGl2aXR5UHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_google_protobuf_timestamp]);
+  fileDesc("ChVhcmsvdjEvYWN0aXZpdHkucHJvdG8SBmFyay52MSJGCgpGaWVsZERlbHRhEg0KBWZpZWxkGAEgASgJEhQKDGJlZm9yZV92YWx1ZRgCIAEoCRITCgthZnRlcl92YWx1ZRgDIAEoCSK+AQoKQWN0aW9uSXRlbRInCgthY3Rpb25fdHlwZRgBIAEoDjISLmFyay52MS5BY3Rpb25UeXBlEhMKC2JhZGdlX2xhYmVsGAIgASgJEhMKC3RhcmdldF9raW5kGAMgASgJEhMKC3RhcmdldF9uYW1lGAQgASgJEg8KB3N1bW1hcnkYBSABKAkSIgoGZGVsdGFzGAYgAygLMhIuYXJrLnYxLkZpZWxkRGVsdGESEwoLc3RhdGVfbGFiZWwYByABKAkitAIKDUFjdGl2aXR5RXZlbnQSCgoCaWQYASABKAkSEQoJdGVuYW50X2lkGAIgASgJEhMKC3JldmlzaW9uX2lkGAMgASgJEg0KBXRpdGxlGAQgASgJEg0KBWFjdG9yGAUgASgJEhEKCXNvdXJjZV9pcBgGIAEoCRImCgZzdGF0dXMYByABKA4yFi5hcmsudjEuQWN0aXZpdHlTdGF0dXMSFgoOZmFpbHVyZV9yZWFzb24YCCABKAkSKAoGdGltaW5nGAkgASgLMhguYXJrLnYxLlZhbGlkYXRpb25UaW1pbmcSIwoHYWN0aW9ucxgKIAMoCzISLmFyay52MS5BY3Rpb25JdGVtEi8KC29jY3VycmVkX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKUAQoOUm9sbGJhY2tJbXBhY3QSGgoSdGFyZ2V0X3JldmlzaW9uX2lkGAEgASgJEhgKEHRlYXJkb3duX2VmZmVjdHMYAiADKAkSFwoPcmVzdG9yZV9lZmZlY3RzGAMgAygJEhsKE3NhZmVfZHJ5X3J1bl9wYXNzZWQYBCABKAgSFgoOYmxvY2tlcl9yZWFzb24YBSABKAkicwoVTGlzdEFjdGl2aXRpZXNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRINCgVxdWVyeRgCIAEoCRIpCg1hY3Rpb25fZmlsdGVyGAMgASgOMhIuYXJrLnYxLkFjdGlvblR5cGUSDQoFbGltaXQYBCABKA0iPwoWTGlzdEFjdGl2aXRpZXNSZXNwb25zZRIlCgZldmVudHMYASADKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCIzChJHZXRBY3Rpdml0eVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJIjsKE0dldEFjdGl2aXR5UmVzcG9uc2USJAoFZXZlbnQYASABKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCJBChdTaW11bGF0ZVJvbGxiYWNrUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSEwoLYWN0aXZpdHlfaWQYAiABKAkiQgoYU2ltdWxhdGVSb2xsYmFja1Jlc3BvbnNlEiYKBmltcGFjdBgBIAEoCzIWLmFyay52MS5Sb2xsYmFja0ltcGFjdCJAChZFeGVjdXRlUm9sbGJhY2tSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRITCgthY3Rpdml0eV9pZBgCIAEoCSJvChdFeGVjdXRlUm9sbGJhY2tSZXNwb25zZRItCg5yb2xsYmFja19ldmVudBgBIAEoCzIVLmFyay52MS5BY3Rpdml0eUV2ZW50EiUKCHJldmlzaW9uGAIgASgLMhMuYXJrLnYxLlJldmlzaW9uUmVmIisKFldhdGNoQWN0aXZpdGllc1JlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJIj8KF1dhdGNoQWN0aXZpdGllc1Jlc3BvbnNlEiQKBWV2ZW50GAEgASgLMhUuYXJrLnYxLkFjdGl2aXR5RXZlbnQiRAoaR2V0UmV2aXNpb25TbmFwc2hvdFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJIssCChJSZXNvdXJjZVN0YXRlRW50cnkSDAoEa2luZBgBIAEoCRIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJEiwKCXJlbGF0aW9ucxgEIAEoCzIZLmFyay52MS5SZXNvdXJjZVJlbGF0aW9ucxIPCgdzdW1tYXJ5GAUgASgJEi8KDGRpZmZfdnNfaGVhZBgGIAEoDjIZLmFyay52MS5TbmFwc2hvdERpZmZTdGF0ZRI+CgphdHRyaWJ1dGVzGAcgAygLMiouYXJrLnYxLlJlc291cmNlU3RhdGVFbnRyeS5BdHRyaWJ1dGVzRW50cnkSKgoOZGVsdGFzX3ZzX2hlYWQYCCADKAsyEi5hcmsudjEuRmllbGREZWx0YRoxCg9BdHRyaWJ1dGVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASLLAQobR2V0UmV2aXNpb25TbmFwc2hvdFJlc3BvbnNlEhMKC3JldmlzaW9uX2lkGAEgASgJEi0KCXJlc291cmNlcxgCIAMoCzIaLmFyay52MS5SZXNvdXJjZVN0YXRlRW50cnkSMAoMY29tbWl0dGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBINCgV0aXRsZRgEIAEoCRINCgVhY3RvchgFIAEoCRIYChBoZWFkX3JldmlzaW9uX2lkGAYgASgJItgCChBDaGVycnlQaWNrSW1wYWN0EhoKEnNvdXJjZV9yZXZpc2lvbl9pZBgBIAEoCRIYChBoZWFkX3JldmlzaW9uX2lkGAIgASgJEhUKDXJlc291cmNlX2tpbmQYAyABKAkSEwoLdGFyZ2V0X25hbWUYBCABKAkSNwoOcmVzdG9yZV9hY3Rpb24YBSABKA4yHy5hcmsudjEuQ2hlcnJ5UGlja1Jlc3RvcmVBY3Rpb24SIgoGZGVsdGFzGAYgAygLMhIuYXJrLnYxLkZpZWxkRGVsdGESDwoHZWZmZWN0cxgHIAMoCRIbChNzYWZlX2RyeV9ydW5fcGFzc2VkGAggASgIEhUKDWNvbmZsaWN0X2NvZGUYCSABKAkSFgoOYmxvY2tlcl9yZWFzb24YCiABKAkSKAoGdGltaW5nGAsgASgLMhguYXJrLnYxLlZhbGlkYXRpb25UaW1pbmcifQogU2ltdWxhdGVDaGVycnlQaWNrUmVzdG9yZVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhoKEnNvdXJjZV9yZXZpc2lvbl9pZBgCIAEoCRIVCg1yZXNvdXJjZV9raW5kGAMgASgJEhMKC3RhcmdldF9uYW1lGAQgASgJIk0KIVNpbXVsYXRlQ2hlcnJ5UGlja1Jlc3RvcmVSZXNwb25zZRIoCgZpbXBhY3QYASABKAsyGC5hcmsudjEuQ2hlcnJ5UGlja0ltcGFjdCKfAQofRXhlY3V0ZUNoZXJyeVBpY2tSZXN0b3JlUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSGgoSc291cmNlX3JldmlzaW9uX2lkGAIgASgJEiEKGWV4cGVjdGVkX2hlYWRfcmV2aXNpb25faWQYAyABKAkSFQoNcmVzb3VyY2Vfa2luZBgEIAEoCRITCgt0YXJnZXRfbmFtZRgFIAEoCSJ6CiBFeGVjdXRlQ2hlcnJ5UGlja1Jlc3RvcmVSZXNwb25zZRIsCg1yZXN0b3JlX2V2ZW50GAEgASgLMhUuYXJrLnYxLkFjdGl2aXR5RXZlbnQSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQq0QEKDkFjdGl2aXR5U3RhdHVzEh8KG0FDVElWSVRZX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF0FDVElWSVRZX1NUQVRVU19BUFBMSUVEEAESHwobQUNUSVZJVFlfU1RBVFVTX1JFQ09OQ0lMSU5HEAISIQodQUNUSVZJVFlfU1RBVFVTX0FVVE9fUkVWRVJURUQQAxIfChtBQ1RJVklUWV9TVEFUVVNfUk9MTEVEX0JBQ0sQBBIcChhBQ1RJVklUWV9TVEFUVVNfREVHUkFERUQQBSqqAQoRU25hcHNob3REaWZmU3RhdGUSIwofU05BUFNIT1RfRElGRl9TVEFURV9VTlNQRUNJRklFRBAAEiEKHVNOQVBTSE9UX0RJRkZfU1RBVEVfVU5DSEFOR0VEEAESJgoiU05BUFNIT1RfRElGRl9TVEFURV9NT0RJRklFRF9TSU5DRRACEiUKIVNOQVBTSE9UX0RJRkZfU1RBVEVfREVMRVRFRF9TSU5DRRADKpMBChdDaGVycnlQaWNrUmVzdG9yZUFjdGlvbhIqCiZDSEVSUllfUElDS19SRVNUT1JFX0FDVElPTl9VTlNQRUNJRklFRBAAEiUKIUNIRVJSWV9QSUNLX1JFU1RPUkVfQUNUSU9OX0NSRUFURRABEiUKIUNIRVJSWV9QSUNLX1JFU1RPUkVfQUNUSU9OX1VQREFURRACMuwFCg9BY3Rpdml0eVNlcnZpY2USTwoOTGlzdEFjdGl2aXRpZXMSHS5hcmsudjEuTGlzdEFjdGl2aXRpZXNSZXF1ZXN0Gh4uYXJrLnYxLkxpc3RBY3Rpdml0aWVzUmVzcG9uc2USRgoLR2V0QWN0aXZpdHkSGi5hcmsudjEuR2V0QWN0aXZpdHlSZXF1ZXN0GhsuYXJrLnYxLkdldEFjdGl2aXR5UmVzcG9uc2USVQoQU2ltdWxhdGVSb2xsYmFjaxIfLmFyay52MS5TaW11bGF0ZVJvbGxiYWNrUmVxdWVzdBogLmFyay52MS5TaW11bGF0ZVJvbGxiYWNrUmVzcG9uc2USUgoPRXhlY3V0ZVJvbGxiYWNrEh4uYXJrLnYxLkV4ZWN1dGVSb2xsYmFja1JlcXVlc3QaHy5hcmsudjEuRXhlY3V0ZVJvbGxiYWNrUmVzcG9uc2USXgoTR2V0UmV2aXNpb25TbmFwc2hvdBIiLmFyay52MS5HZXRSZXZpc2lvblNuYXBzaG90UmVxdWVzdBojLmFyay52MS5HZXRSZXZpc2lvblNuYXBzaG90UmVzcG9uc2UScAoZU2ltdWxhdGVDaGVycnlQaWNrUmVzdG9yZRIoLmFyay52MS5TaW11bGF0ZUNoZXJyeVBpY2tSZXN0b3JlUmVxdWVzdBopLmFyay52MS5TaW11bGF0ZUNoZXJyeVBpY2tSZXN0b3JlUmVzcG9uc2USbQoYRXhlY3V0ZUNoZXJyeVBpY2tSZXN0b3JlEicuYXJrLnYxLkV4ZWN1dGVDaGVycnlQaWNrUmVzdG9yZVJlcXVlc3QaKC5hcmsudjEuRXhlY3V0ZUNoZXJyeVBpY2tSZXN0b3JlUmVzcG9uc2USVAoPV2F0Y2hBY3Rpdml0aWVzEh4uYXJrLnYxLldhdGNoQWN0aXZpdGllc1JlcXVlc3QaHy5hcmsudjEuV2F0Y2hBY3Rpdml0aWVzUmVzcG9uc2UwAUKLAQoKY29tLmFyay52MUINQWN0aXZpdHlQcm90b1ABWjVnaXRodWIuY29tL2Fyay1jbG91ZC1vcy9hcmstcHJvdG8vZ2VuL2dvL2Fyay92MTthcmt2MaICA0FYWKoCBkFyay5WMcoCBkFya1xWMeICEkFya1xWMVxHUEJNZXRhZGF0YeoCB0Fyazo6VjFiBnByb3RvMw", [file_ark_v1_common, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message ark.v1.FieldDelta
@@ -449,6 +449,21 @@ export type ResourceStateEntry = Message<"ark.v1.ResourceStateEntry"> & {
    * @generated from field: string summary = 5;
    */
   summary: string;
+
+  /**
+   * @generated from field: ark.v1.SnapshotDiffState diff_vs_head = 6;
+   */
+  diffVsHead: SnapshotDiffState;
+
+  /**
+   * @generated from field: map<string, string> attributes = 7;
+   */
+  attributes: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated ark.v1.FieldDelta deltas_vs_head = 8;
+   */
+  deltasVsHead: FieldDelta[];
 };
 
 /**
@@ -471,6 +486,26 @@ export type GetRevisionSnapshotResponse = Message<"ark.v1.GetRevisionSnapshotRes
    * @generated from field: repeated ark.v1.ResourceStateEntry resources = 2;
    */
   resources: ResourceStateEntry[];
+
+  /**
+   * @generated from field: google.protobuf.Timestamp committed_at = 3;
+   */
+  committedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string title = 4;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string actor = 5;
+   */
+  actor: string;
+
+  /**
+   * @generated from field: string head_revision_id = 6;
+   */
+  headRevisionId: string;
 };
 
 /**
@@ -479,6 +514,181 @@ export type GetRevisionSnapshotResponse = Message<"ark.v1.GetRevisionSnapshotRes
  */
 export const GetRevisionSnapshotResponseSchema: GenMessage<GetRevisionSnapshotResponse> = /*@__PURE__*/
   messageDesc(file_ark_v1_activity, 16);
+
+/**
+ * @generated from message ark.v1.CherryPickImpact
+ */
+export type CherryPickImpact = Message<"ark.v1.CherryPickImpact"> & {
+  /**
+   * @generated from field: string source_revision_id = 1;
+   */
+  sourceRevisionId: string;
+
+  /**
+   * @generated from field: string head_revision_id = 2;
+   */
+  headRevisionId: string;
+
+  /**
+   * @generated from field: string resource_kind = 3;
+   */
+  resourceKind: string;
+
+  /**
+   * @generated from field: string target_name = 4;
+   */
+  targetName: string;
+
+  /**
+   * @generated from field: ark.v1.CherryPickRestoreAction restore_action = 5;
+   */
+  restoreAction: CherryPickRestoreAction;
+
+  /**
+   * @generated from field: repeated ark.v1.FieldDelta deltas = 6;
+   */
+  deltas: FieldDelta[];
+
+  /**
+   * @generated from field: repeated string effects = 7;
+   */
+  effects: string[];
+
+  /**
+   * @generated from field: bool safe_dry_run_passed = 8;
+   */
+  safeDryRunPassed: boolean;
+
+  /**
+   * @generated from field: string conflict_code = 9;
+   */
+  conflictCode: string;
+
+  /**
+   * @generated from field: string blocker_reason = 10;
+   */
+  blockerReason: string;
+
+  /**
+   * @generated from field: ark.v1.ValidationTiming timing = 11;
+   */
+  timing?: ValidationTiming | undefined;
+};
+
+/**
+ * Describes the message ark.v1.CherryPickImpact.
+ * Use `create(CherryPickImpactSchema)` to create a new message.
+ */
+export const CherryPickImpactSchema: GenMessage<CherryPickImpact> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 17);
+
+/**
+ * @generated from message ark.v1.SimulateCherryPickRestoreRequest
+ */
+export type SimulateCherryPickRestoreRequest = Message<"ark.v1.SimulateCherryPickRestoreRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string source_revision_id = 2;
+   */
+  sourceRevisionId: string;
+
+  /**
+   * @generated from field: string resource_kind = 3;
+   */
+  resourceKind: string;
+
+  /**
+   * @generated from field: string target_name = 4;
+   */
+  targetName: string;
+};
+
+/**
+ * Describes the message ark.v1.SimulateCherryPickRestoreRequest.
+ * Use `create(SimulateCherryPickRestoreRequestSchema)` to create a new message.
+ */
+export const SimulateCherryPickRestoreRequestSchema: GenMessage<SimulateCherryPickRestoreRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 18);
+
+/**
+ * @generated from message ark.v1.SimulateCherryPickRestoreResponse
+ */
+export type SimulateCherryPickRestoreResponse = Message<"ark.v1.SimulateCherryPickRestoreResponse"> & {
+  /**
+   * @generated from field: ark.v1.CherryPickImpact impact = 1;
+   */
+  impact?: CherryPickImpact | undefined;
+};
+
+/**
+ * Describes the message ark.v1.SimulateCherryPickRestoreResponse.
+ * Use `create(SimulateCherryPickRestoreResponseSchema)` to create a new message.
+ */
+export const SimulateCherryPickRestoreResponseSchema: GenMessage<SimulateCherryPickRestoreResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 19);
+
+/**
+ * @generated from message ark.v1.ExecuteCherryPickRestoreRequest
+ */
+export type ExecuteCherryPickRestoreRequest = Message<"ark.v1.ExecuteCherryPickRestoreRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string source_revision_id = 2;
+   */
+  sourceRevisionId: string;
+
+  /**
+   * @generated from field: string expected_head_revision_id = 3;
+   */
+  expectedHeadRevisionId: string;
+
+  /**
+   * @generated from field: string resource_kind = 4;
+   */
+  resourceKind: string;
+
+  /**
+   * @generated from field: string target_name = 5;
+   */
+  targetName: string;
+};
+
+/**
+ * Describes the message ark.v1.ExecuteCherryPickRestoreRequest.
+ * Use `create(ExecuteCherryPickRestoreRequestSchema)` to create a new message.
+ */
+export const ExecuteCherryPickRestoreRequestSchema: GenMessage<ExecuteCherryPickRestoreRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 20);
+
+/**
+ * @generated from message ark.v1.ExecuteCherryPickRestoreResponse
+ */
+export type ExecuteCherryPickRestoreResponse = Message<"ark.v1.ExecuteCherryPickRestoreResponse"> & {
+  /**
+   * @generated from field: ark.v1.ActivityEvent restore_event = 1;
+   */
+  restoreEvent?: ActivityEvent | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 2;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.ExecuteCherryPickRestoreResponse.
+ * Use `create(ExecuteCherryPickRestoreResponseSchema)` to create a new message.
+ */
+export const ExecuteCherryPickRestoreResponseSchema: GenMessage<ExecuteCherryPickRestoreResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_activity, 21);
 
 /**
  * @generated from enum ark.v1.ActivityStatus
@@ -520,6 +730,63 @@ export enum ActivityStatus {
  */
 export const ActivityStatusSchema: GenEnum<ActivityStatus> = /*@__PURE__*/
   enumDesc(file_ark_v1_activity, 0);
+
+/**
+ * @generated from enum ark.v1.SnapshotDiffState
+ */
+export enum SnapshotDiffState {
+  /**
+   * @generated from enum value: SNAPSHOT_DIFF_STATE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SNAPSHOT_DIFF_STATE_UNCHANGED = 1;
+   */
+  UNCHANGED = 1,
+
+  /**
+   * @generated from enum value: SNAPSHOT_DIFF_STATE_MODIFIED_SINCE = 2;
+   */
+  MODIFIED_SINCE = 2,
+
+  /**
+   * @generated from enum value: SNAPSHOT_DIFF_STATE_DELETED_SINCE = 3;
+   */
+  DELETED_SINCE = 3,
+}
+
+/**
+ * Describes the enum ark.v1.SnapshotDiffState.
+ */
+export const SnapshotDiffStateSchema: GenEnum<SnapshotDiffState> = /*@__PURE__*/
+  enumDesc(file_ark_v1_activity, 1);
+
+/**
+ * @generated from enum ark.v1.CherryPickRestoreAction
+ */
+export enum CherryPickRestoreAction {
+  /**
+   * @generated from enum value: CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CHERRY_PICK_RESTORE_ACTION_CREATE = 1;
+   */
+  CREATE = 1,
+
+  /**
+   * @generated from enum value: CHERRY_PICK_RESTORE_ACTION_UPDATE = 2;
+   */
+  UPDATE = 2,
+}
+
+/**
+ * Describes the enum ark.v1.CherryPickRestoreAction.
+ */
+export const CherryPickRestoreActionSchema: GenEnum<CherryPickRestoreAction> = /*@__PURE__*/
+  enumDesc(file_ark_v1_activity, 2);
 
 /**
  * @generated from service ark.v1.ActivityService
@@ -564,6 +831,22 @@ export const ActivityService: GenService<{
     methodKind: "unary";
     input: typeof GetRevisionSnapshotRequestSchema;
     output: typeof GetRevisionSnapshotResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.ActivityService.SimulateCherryPickRestore
+   */
+  simulateCherryPickRestore: {
+    methodKind: "unary";
+    input: typeof SimulateCherryPickRestoreRequestSchema;
+    output: typeof SimulateCherryPickRestoreResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.ActivityService.ExecuteCherryPickRestore
+   */
+  executeCherryPickRestore: {
+    methodKind: "unary";
+    input: typeof ExecuteCherryPickRestoreRequestSchema;
+    output: typeof ExecuteCherryPickRestoreResponseSchema;
   },
   /**
    * @generated from rpc ark.v1.ActivityService.WatchActivities

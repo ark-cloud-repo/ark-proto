@@ -6,13 +6,17 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { MutationReceipt, ResourceRelations } from "./common_pb";
 import { file_ark_v1_common } from "./common_pb";
+import type { TransactionMode, TransactionOperation, ValidateTransactionResponse } from "./transaction_pb";
+import { file_ark_v1_transaction } from "./transaction_pb";
+import type { Workload } from "./workload_pb";
+import { file_ark_v1_workload } from "./workload_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file ark/v1/network.proto.
  */
 export const file_ark_v1_network: GenFile = /*@__PURE__*/
-  fileDesc("ChRhcmsvdjEvbmV0d29yay5wcm90bxIGYXJrLnYxIrMBCgxTZWN1cml0eVJ1bGUSCgoCaWQYASABKAkSKAoJZGlyZWN0aW9uGAIgASgOMhUuYXJrLnYxLlJ1bGVEaXJlY3Rpb24SJAoHdmVyZGljdBgDIAEoDjITLmFyay52MS5SdWxlVmVyZGljdBIQCghwcm90b2NvbBgEIAEoCRISCgpwb3J0X3JhbmdlGAUgASgJEgwKBGNpZHIYBiABKAkSEwoLZGVzY3JpcHRpb24YByABKAkihQEKA1ZwYxIKCgJpZBgBIAEoCRIRCgl0ZW5hbnRfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRISCgpjaWRyX2Jsb2NrGAQgASgJEhMKC3JvdXRlcl9uYW1lGAUgASgJEgsKA3ZuaRgGIAEoDRILCgNtdHUYByABKA0SDgoGc3luY2VkGAggASgIIrcCCgZTdWJuZXQSCgoCaWQYASABKAkSEQoJdGVuYW50X2lkGAIgASgJEg4KBnZwY19pZBgDIAEoCRIMCgRuYW1lGAQgASgJEhIKCmNpZHJfYmxvY2sYBSABKAkSEgoKZ2F0ZXdheV9pcBgGIAEoCRIPCgd2bGFuX2lkGAcgASgNEgsKA210dRgIIAEoDRIUCgxuYXRfb3V0Z29pbmcYCSABKAgSFQoNYWxsb2NhdGVkX2lwcxgKIAEoDRIRCgl0b3RhbF9pcHMYCyABKA0SLAoOc2VjdXJpdHlfcnVsZXMYDCADKAsyFC5hcmsudjEuU2VjdXJpdHlSdWxlEg4KBnN5bmNlZBgNIAEoCBIsCglyZWxhdGlvbnMYDiABKAsyGS5hcmsudjEuUmVzb3VyY2VSZWxhdGlvbnMi3AEKDFRvcG9sb2d5Tm9kZRIKCgJpZBgBIAEoCRIMCgRraW5kGAIgASgJEg0KBWxhYmVsGAMgASgJEhQKDHByaW1hcnlfYWRkchgEIAEoCRIWCg5zZWNvbmRhcnlfYWRkchgFIAEoCRIOCgZzdGF0dXMYBiABKAkSNAoIbWV0YWRhdGEYByADKAsyIi5hcmsudjEuVG9wb2xvZ3lOb2RlLk1ldGFkYXRhRW50cnkaLwoNTWV0YWRhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIk8KDFRvcG9sb2d5RWRnZRIKCgJpZBgBIAEoCRIRCglzb3VyY2VfaWQYAiABKAkSEQoJdGFyZ2V0X2lkGAMgASgJEg0KBWxhYmVsGAQgASgJIlsKD05ldHdvcmtUb3BvbG9neRIjCgVub2RlcxgBIAMoCzIULmFyay52MS5Ub3BvbG9neU5vZGUSIwoFZWRnZXMYAiADKAsyFC5hcmsudjEuVG9wb2xvZ3lFZGdlIiQKD0xpc3RWcGNzUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkiLQoQTGlzdFZwY3NSZXNwb25zZRIZCgR2cGNzGAEgAygLMgsuYXJrLnYxLlZwYyJUChBDcmVhdGVWcGNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhIKCmNpZHJfYmxvY2sYAyABKAkSCwoDbXR1GAQgASgNIlcKEUNyZWF0ZVZwY1Jlc3BvbnNlEhgKA3ZwYxgBIAEoCzILLmFyay52MS5WcGMSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiMQoQRGVsZXRlVnBjUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSCgoCaWQYAiABKAkiPQoRRGVsZXRlVnBjUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiNwoSTGlzdFN1Ym5ldHNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIOCgZ2cGNfaWQYAiABKAkiNgoTTGlzdFN1Ym5ldHNSZXNwb25zZRIfCgdzdWJuZXRzGAEgAygLMg4uYXJrLnYxLlN1Ym5ldCLQAQoTQ3JlYXRlU3VibmV0UmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSDgoGdnBjX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSEgoKY2lkcl9ibG9jaxgEIAEoCRISCgpnYXRld2F5X2lwGAUgASgJEg8KB3ZsYW5faWQYBiABKA0SCwoDbXR1GAcgASgNEhQKDG5hdF9vdXRnb2luZxgIIAEoCBIsCg5zZWN1cml0eV9ydWxlcxgJIAMoCzIULmFyay52MS5TZWN1cml0eVJ1bGUiYAoUQ3JlYXRlU3VibmV0UmVzcG9uc2USHgoGc3VibmV0GAEgASgLMg4uYXJrLnYxLlN1Ym5ldBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJ4ChNVcGRhdGVTdWJuZXRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIKCgJpZBgCIAEoCRIUCgxuYXRfb3V0Z29pbmcYAyABKAgSLAoOc2VjdXJpdHlfcnVsZXMYBCADKAsyFC5hcmsudjEuU2VjdXJpdHlSdWxlImAKFFVwZGF0ZVN1Ym5ldFJlc3BvbnNlEh4KBnN1Ym5ldBgBIAEoCzIOLmFyay52MS5TdWJuZXQSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiNAoTRGVsZXRlU3VibmV0UmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSCgoCaWQYAiABKAkiQAoURGVsZXRlU3VibmV0UmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiaAoXQXR0YWNoRmxvYXRpbmdJcFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3dvcmtsb2FkX2lkGAIgASgJEhAKCG5pY19uYW1lGAMgASgJEhMKC2Zsb2F0aW5nX2lwGAQgASgJIlkKGEF0dGFjaEZsb2F0aW5nSXBSZXNwb25zZRITCgtmbG9hdGluZ19pcBgBIAEoCRIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJpChhSZWxlYXNlRmxvYXRpbmdJcFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3dvcmtsb2FkX2lkGAIgASgJEhAKCG5pY19uYW1lGAMgASgJEhMKC2Zsb2F0aW5nX2lwGAQgASgJIkUKGVJlbGVhc2VGbG9hdGluZ0lwUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiNwoSR2V0VG9wb2xvZ3lSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIOCgZ2cGNfaWQYAiABKAkiQAoTR2V0VG9wb2xvZ3lSZXNwb25zZRIpCgh0b3BvbG9neRgBIAEoCzIXLmFyay52MS5OZXR3b3JrVG9wb2xvZ3kiOQoUV2F0Y2hUb3BvbG9neVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEg4KBnZwY19pZBgCIAEoCSJCChVXYXRjaFRvcG9sb2d5UmVzcG9uc2USKQoIdG9wb2xvZ3kYASABKAsyFy5hcmsudjEuTmV0d29ya1RvcG9sb2d5KmYKDVJ1bGVEaXJlY3Rpb24SHgoaUlVMRV9ESVJFQ1RJT05fVU5TUEVDSUZJRUQQABIaChZSVUxFX0RJUkVDVElPTl9JTkdSRVNTEAESGQoVUlVMRV9ESVJFQ1RJT05fRUdSRVNTEAIqWgoLUnVsZVZlcmRpY3QSHAoYUlVMRV9WRVJESUNUX1VOU1BFQ0lGSUVEEAASFgoSUlVMRV9WRVJESUNUX0FMTE9XEAESFQoRUlVMRV9WRVJESUNUX0RFTlkQAjLFBgoOTmV0d29ya1NlcnZpY2USPQoITGlzdFZwY3MSFy5hcmsudjEuTGlzdFZwY3NSZXF1ZXN0GhguYXJrLnYxLkxpc3RWcGNzUmVzcG9uc2USQAoJQ3JlYXRlVnBjEhguYXJrLnYxLkNyZWF0ZVZwY1JlcXVlc3QaGS5hcmsudjEuQ3JlYXRlVnBjUmVzcG9uc2USQAoJRGVsZXRlVnBjEhguYXJrLnYxLkRlbGV0ZVZwY1JlcXVlc3QaGS5hcmsudjEuRGVsZXRlVnBjUmVzcG9uc2USRgoLTGlzdFN1Ym5ldHMSGi5hcmsudjEuTGlzdFN1Ym5ldHNSZXF1ZXN0GhsuYXJrLnYxLkxpc3RTdWJuZXRzUmVzcG9uc2USSQoMQ3JlYXRlU3VibmV0EhsuYXJrLnYxLkNyZWF0ZVN1Ym5ldFJlcXVlc3QaHC5hcmsudjEuQ3JlYXRlU3VibmV0UmVzcG9uc2USSQoMVXBkYXRlU3VibmV0EhsuYXJrLnYxLlVwZGF0ZVN1Ym5ldFJlcXVlc3QaHC5hcmsudjEuVXBkYXRlU3VibmV0UmVzcG9uc2USSQoMRGVsZXRlU3VibmV0EhsuYXJrLnYxLkRlbGV0ZVN1Ym5ldFJlcXVlc3QaHC5hcmsudjEuRGVsZXRlU3VibmV0UmVzcG9uc2USVQoQQXR0YWNoRmxvYXRpbmdJcBIfLmFyay52MS5BdHRhY2hGbG9hdGluZ0lwUmVxdWVzdBogLmFyay52MS5BdHRhY2hGbG9hdGluZ0lwUmVzcG9uc2USWAoRUmVsZWFzZUZsb2F0aW5nSXASIC5hcmsudjEuUmVsZWFzZUZsb2F0aW5nSXBSZXF1ZXN0GiEuYXJrLnYxLlJlbGVhc2VGbG9hdGluZ0lwUmVzcG9uc2USRgoLR2V0VG9wb2xvZ3kSGi5hcmsudjEuR2V0VG9wb2xvZ3lSZXF1ZXN0GhsuYXJrLnYxLkdldFRvcG9sb2d5UmVzcG9uc2USTgoNV2F0Y2hUb3BvbG9neRIcLmFyay52MS5XYXRjaFRvcG9sb2d5UmVxdWVzdBodLmFyay52MS5XYXRjaFRvcG9sb2d5UmVzcG9uc2UwAUKKAQoKY29tLmFyay52MUIMTmV0d29ya1Byb3RvUAFaNWdpdGh1Yi5jb20vYXJrLWNsb3VkLW9zL2Fyay1wcm90by9nZW4vZ28vYXJrL3YxO2Fya3YxogIDQVhYqgIGQXJrLlYxygIGQXJrXFYx4gISQXJrXFYxXEdQQk1ldGFkYXRh6gIHQXJrOjpWMWIGcHJvdG8z", [file_ark_v1_common]);
+  fileDesc("ChRhcmsvdjEvbmV0d29yay5wcm90bxIGYXJrLnYxIrMBCgxTZWN1cml0eVJ1bGUSCgoCaWQYASABKAkSKAoJZGlyZWN0aW9uGAIgASgOMhUuYXJrLnYxLlJ1bGVEaXJlY3Rpb24SJAoHdmVyZGljdBgDIAEoDjITLmFyay52MS5SdWxlVmVyZGljdBIQCghwcm90b2NvbBgEIAEoCRISCgpwb3J0X3JhbmdlGAUgASgJEgwKBGNpZHIYBiABKAkSEwoLZGVzY3JpcHRpb24YByABKAkihQEKA1ZwYxIKCgJpZBgBIAEoCRIRCgl0ZW5hbnRfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRISCgpjaWRyX2Jsb2NrGAQgASgJEhMKC3JvdXRlcl9uYW1lGAUgASgJEgsKA3ZuaRgGIAEoDRILCgNtdHUYByABKA0SDgoGc3luY2VkGAggASgIIrcCCgZTdWJuZXQSCgoCaWQYASABKAkSEQoJdGVuYW50X2lkGAIgASgJEg4KBnZwY19pZBgDIAEoCRIMCgRuYW1lGAQgASgJEhIKCmNpZHJfYmxvY2sYBSABKAkSEgoKZ2F0ZXdheV9pcBgGIAEoCRIPCgd2bGFuX2lkGAcgASgNEgsKA210dRgIIAEoDRIUCgxuYXRfb3V0Z29pbmcYCSABKAgSFQoNYWxsb2NhdGVkX2lwcxgKIAEoDRIRCgl0b3RhbF9pcHMYCyABKA0SLAoOc2VjdXJpdHlfcnVsZXMYDCADKAsyFC5hcmsudjEuU2VjdXJpdHlSdWxlEg4KBnN5bmNlZBgNIAEoCBIsCglyZWxhdGlvbnMYDiABKAsyGS5hcmsudjEuUmVzb3VyY2VSZWxhdGlvbnMiigIKDFRvcG9sb2d5Tm9kZRIKCgJpZBgBIAEoCRIMCgRraW5kGAIgASgJEg0KBWxhYmVsGAMgASgJEhQKDHByaW1hcnlfYWRkchgEIAEoCRIWCg5zZWNvbmRhcnlfYWRkchgFIAEoCRIOCgZzdGF0dXMYBiABKAkSNAoIbWV0YWRhdGEYByADKAsyIi5hcmsudjEuVG9wb2xvZ3lOb2RlLk1ldGFkYXRhRW50cnkSLAoJcmVsYXRpb25zGAggASgLMhkuYXJrLnYxLlJlc291cmNlUmVsYXRpb25zGi8KDU1ldGFkYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJyCgxUb3BvbG9neUVkZ2USCgoCaWQYASABKAkSEQoJc291cmNlX2lkGAIgASgJEhEKCXRhcmdldF9pZBgDIAEoCRINCgVsYWJlbBgEIAEoCRIQCghuaWNfbmFtZRgFIAEoCRIPCgd2bGFuX2lkGAYgASgNIlsKD05ldHdvcmtUb3BvbG9neRIjCgVub2RlcxgBIAMoCzIULmFyay52MS5Ub3BvbG9neU5vZGUSIwoFZWRnZXMYAiADKAsyFC5hcmsudjEuVG9wb2xvZ3lFZGdlIiQKD0xpc3RWcGNzUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkiLQoQTGlzdFZwY3NSZXNwb25zZRIZCgR2cGNzGAEgAygLMgsuYXJrLnYxLlZwYyJUChBDcmVhdGVWcGNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhIKCmNpZHJfYmxvY2sYAyABKAkSCwoDbXR1GAQgASgNIlcKEUNyZWF0ZVZwY1Jlc3BvbnNlEhgKA3ZwYxgBIAEoCzILLmFyay52MS5WcGMSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiMQoQRGVsZXRlVnBjUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSCgoCaWQYAiABKAkiPQoRRGVsZXRlVnBjUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiNwoSTGlzdFN1Ym5ldHNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIOCgZ2cGNfaWQYAiABKAkiNgoTTGlzdFN1Ym5ldHNSZXNwb25zZRIfCgdzdWJuZXRzGAEgAygLMg4uYXJrLnYxLlN1Ym5ldCLQAQoTQ3JlYXRlU3VibmV0UmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSDgoGdnBjX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSEgoKY2lkcl9ibG9jaxgEIAEoCRISCgpnYXRld2F5X2lwGAUgASgJEg8KB3ZsYW5faWQYBiABKA0SCwoDbXR1GAcgASgNEhQKDG5hdF9vdXRnb2luZxgIIAEoCBIsCg5zZWN1cml0eV9ydWxlcxgJIAMoCzIULmFyay52MS5TZWN1cml0eVJ1bGUiYAoUQ3JlYXRlU3VibmV0UmVzcG9uc2USHgoGc3VibmV0GAEgASgLMg4uYXJrLnYxLlN1Ym5ldBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJ4ChNVcGRhdGVTdWJuZXRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIKCgJpZBgCIAEoCRIUCgxuYXRfb3V0Z29pbmcYAyABKAgSLAoOc2VjdXJpdHlfcnVsZXMYBCADKAsyFC5hcmsudjEuU2VjdXJpdHlSdWxlImAKFFVwZGF0ZVN1Ym5ldFJlc3BvbnNlEh4KBnN1Ym5ldBgBIAEoCzIOLmFyay52MS5TdWJuZXQSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiNAoTRGVsZXRlU3VibmV0UmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSCgoCaWQYAiABKAkiQAoURGVsZXRlU3VibmV0UmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiaAoXQXR0YWNoRmxvYXRpbmdJcFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3dvcmtsb2FkX2lkGAIgASgJEhAKCG5pY19uYW1lGAMgASgJEhMKC2Zsb2F0aW5nX2lwGAQgASgJIlkKGEF0dGFjaEZsb2F0aW5nSXBSZXNwb25zZRITCgtmbG9hdGluZ19pcBgBIAEoCRIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJpChhSZWxlYXNlRmxvYXRpbmdJcFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3dvcmtsb2FkX2lkGAIgASgJEhAKCG5pY19uYW1lGAMgASgJEhMKC2Zsb2F0aW5nX2lwGAQgASgJIkUKGVJlbGVhc2VGbG9hdGluZ0lwUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiNwoSR2V0VG9wb2xvZ3lSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIOCgZ2cGNfaWQYAiABKAkiQAoTR2V0VG9wb2xvZ3lSZXNwb25zZRIpCgh0b3BvbG9neRgBIAEoCzIXLmFyay52MS5OZXR3b3JrVG9wb2xvZ3kiOQoUV2F0Y2hUb3BvbG9neVJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEg4KBnZwY19pZBgCIAEoCSJCChVXYXRjaFRvcG9sb2d5UmVzcG9uc2USKQoIdG9wb2xvZ3kYASABKAsyFy5hcmsudjEuTmV0d29ya1RvcG9sb2d5IpMCCghUcmFjZUhvcBINCgVpbmRleBgBIAEoDRIiCgRraW5kGAIgASgOMhQuYXJrLnYxLlRyYWNlSG9wS2luZBIVCg1kYXRhcGF0aF9uYW1lGAMgASgJEg8KB25vZGVfaWQYBCABKAkSKAoJZGlyZWN0aW9uGAUgASgOMhUuYXJrLnYxLlJ1bGVEaXJlY3Rpb24SFwoPbWF0Y2hlZF9ydWxlX2lkGAYgASgJEhQKDG1hdGNoZWRfZmxvdxgHIAEoCRIlCgd2ZXJkaWN0GAggASgOMhQuYXJrLnYxLlRyYWNlVmVyZGljdBIcChRzaW11bGF0ZWRfbGF0ZW5jeV91cxgJIAEoDRIOCgZkZXRhaWwYCiABKAkiwQEKElRyYWNlUGFja2V0UmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSGgoSc291cmNlX3dvcmtsb2FkX2lkGAIgASgJEhcKD3NvdXJjZV9uaWNfbmFtZRgDIAEoCRIfChdkZXN0aW5hdGlvbl93b3JrbG9hZF9pZBgEIAEoCRIWCg5kZXN0aW5hdGlvbl9pcBgFIAEoCRIQCghwcm90b2NvbBgGIAEoCRIYChBkZXN0aW5hdGlvbl9wb3J0GAcgASgNIp0BChNUcmFjZVBhY2tldFJlc3BvbnNlEisKDWZpbmFsX3ZlcmRpY3QYASABKA4yFC5hcmsudjEuVHJhY2VWZXJkaWN0Eg8KB3N1bW1hcnkYAiABKAkSHgoEaG9wcxgDIAMoCzIQLmFyay52MS5UcmFjZUhvcBITCgtlbmdpbmVfbW9kZRgEIAEoCRITCgtkdXJhdGlvbl9tcxgFIAEoDSK/AQoYUmV3aXJlV29ya2xvYWROaWNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRITCgt3b3JrbG9hZF9pZBgCIAEoCRIQCghuaWNfbmFtZRgDIAEoCRIYChB0YXJnZXRfc3VibmV0X2lkGAQgASgJEhIKCmlwX2FkZHJlc3MYBSABKAkSJQoEbW9kZRgGIAEoDjIXLmFyay52MS5UcmFuc2FjdGlvbk1vZGUSFAoMZHJ5X3J1bl9vbmx5GAcgASgIIvABChlSZXdpcmVXb3JrbG9hZE5pY1Jlc3BvbnNlEiIKCHdvcmtsb2FkGAEgASgLMhAuYXJrLnYxLldvcmtsb2FkEhQKDGFsbG9jYXRlZF9pcBgCIAEoCRI2ChBzdGFnZWRfb3BlcmF0aW9uGAMgASgLMhwuYXJrLnYxLlRyYW5zYWN0aW9uT3BlcmF0aW9uEjcKCnZhbGlkYXRpb24YBCABKAsyIy5hcmsudjEuVmFsaWRhdGVUcmFuc2FjdGlvblJlc3BvbnNlEigKB3JlY2VpcHQYBSABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0KmYKDVJ1bGVEaXJlY3Rpb24SHgoaUlVMRV9ESVJFQ1RJT05fVU5TUEVDSUZJRUQQABIaChZSVUxFX0RJUkVDVElPTl9JTkdSRVNTEAESGQoVUlVMRV9ESVJFQ1RJT05fRUdSRVNTEAIqWgoLUnVsZVZlcmRpY3QSHAoYUlVMRV9WRVJESUNUX1VOU1BFQ0lGSUVEEAASFgoSUlVMRV9WRVJESUNUX0FMTE9XEAESFQoRUlVMRV9WRVJESUNUX0RFTlkQAiq4AQoMVHJhY2VWZXJkaWN0Eh0KGVRSQUNFX1ZFUkRJQ1RfVU5TUEVDSUZJRUQQABIXChNUUkFDRV9WRVJESUNUX0FMTE9XEAESFgoSVFJBQ0VfVkVSRElDVF9EUk9QEAISGAoUVFJBQ0VfVkVSRElDVF9SRUpFQ1QQAxIfChtUUkFDRV9WRVJESUNUX1JFRElSRUNUX1NOQVQQBBIdChlUUkFDRV9WRVJESUNUX1VOUkVBQ0hBQkxFEAUqlQIKDFRyYWNlSG9wS2luZBIeChpUUkFDRV9IT1BfS0lORF9VTlNQRUNJRklFRBAAEh4KGlRSQUNFX0hPUF9LSU5EX1NPVVJDRV9QT1JUEAESIQodVFJBQ0VfSE9QX0tJTkRfTE9HSUNBTF9TV0lUQ0gQAhIWChJUUkFDRV9IT1BfS0lORF9BQ0wQAxIhCh1UUkFDRV9IT1BfS0lORF9MT0dJQ0FMX1JPVVRFUhAEEh4KGlRSQUNFX0hPUF9LSU5EX05BVF9HQVRFV0FZEAUSIwofVFJBQ0VfSE9QX0tJTkRfREVTVElOQVRJT05fUE9SVBAGEiIKHlRSQUNFX0hPUF9LSU5EX1BIWVNJQ0FMX1VQTElOSxAHMucHCg5OZXR3b3JrU2VydmljZRI9CghMaXN0VnBjcxIXLmFyay52MS5MaXN0VnBjc1JlcXVlc3QaGC5hcmsudjEuTGlzdFZwY3NSZXNwb25zZRJACglDcmVhdGVWcGMSGC5hcmsudjEuQ3JlYXRlVnBjUmVxdWVzdBoZLmFyay52MS5DcmVhdGVWcGNSZXNwb25zZRJACglEZWxldGVWcGMSGC5hcmsudjEuRGVsZXRlVnBjUmVxdWVzdBoZLmFyay52MS5EZWxldGVWcGNSZXNwb25zZRJGCgtMaXN0U3VibmV0cxIaLmFyay52MS5MaXN0U3VibmV0c1JlcXVlc3QaGy5hcmsudjEuTGlzdFN1Ym5ldHNSZXNwb25zZRJJCgxDcmVhdGVTdWJuZXQSGy5hcmsudjEuQ3JlYXRlU3VibmV0UmVxdWVzdBocLmFyay52MS5DcmVhdGVTdWJuZXRSZXNwb25zZRJJCgxVcGRhdGVTdWJuZXQSGy5hcmsudjEuVXBkYXRlU3VibmV0UmVxdWVzdBocLmFyay52MS5VcGRhdGVTdWJuZXRSZXNwb25zZRJJCgxEZWxldGVTdWJuZXQSGy5hcmsudjEuRGVsZXRlU3VibmV0UmVxdWVzdBocLmFyay52MS5EZWxldGVTdWJuZXRSZXNwb25zZRJVChBBdHRhY2hGbG9hdGluZ0lwEh8uYXJrLnYxLkF0dGFjaEZsb2F0aW5nSXBSZXF1ZXN0GiAuYXJrLnYxLkF0dGFjaEZsb2F0aW5nSXBSZXNwb25zZRJYChFSZWxlYXNlRmxvYXRpbmdJcBIgLmFyay52MS5SZWxlYXNlRmxvYXRpbmdJcFJlcXVlc3QaIS5hcmsudjEuUmVsZWFzZUZsb2F0aW5nSXBSZXNwb25zZRJGCgtHZXRUb3BvbG9neRIaLmFyay52MS5HZXRUb3BvbG9neVJlcXVlc3QaGy5hcmsudjEuR2V0VG9wb2xvZ3lSZXNwb25zZRJOCg1XYXRjaFRvcG9sb2d5EhwuYXJrLnYxLldhdGNoVG9wb2xvZ3lSZXF1ZXN0Gh0uYXJrLnYxLldhdGNoVG9wb2xvZ3lSZXNwb25zZTABEkYKC1RyYWNlUGFja2V0EhouYXJrLnYxLlRyYWNlUGFja2V0UmVxdWVzdBobLmFyay52MS5UcmFjZVBhY2tldFJlc3BvbnNlElgKEVJld2lyZVdvcmtsb2FkTmljEiAuYXJrLnYxLlJld2lyZVdvcmtsb2FkTmljUmVxdWVzdBohLmFyay52MS5SZXdpcmVXb3JrbG9hZE5pY1Jlc3BvbnNlQooBCgpjb20uYXJrLnYxQgxOZXR3b3JrUHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_ark_v1_transaction, file_ark_v1_workload]);
 
 /**
  * @generated from message ark.v1.SecurityRule
@@ -233,6 +237,11 @@ export type TopologyNode = Message<"ark.v1.TopologyNode"> & {
    * @generated from field: map<string, string> metadata = 7;
    */
   metadata: { [key: string]: string };
+
+  /**
+   * @generated from field: ark.v1.ResourceRelations relations = 8;
+   */
+  relations?: ResourceRelations | undefined;
 };
 
 /**
@@ -265,6 +274,16 @@ export type TopologyEdge = Message<"ark.v1.TopologyEdge"> & {
    * @generated from field: string label = 4;
    */
   label: string;
+
+  /**
+   * @generated from field: string nic_name = 5;
+   */
+  nicName: string;
+
+  /**
+   * @generated from field: uint32 vlan_id = 6;
+   */
+  vlanId: number;
 };
 
 /**
@@ -816,6 +835,236 @@ export const WatchTopologyResponseSchema: GenMessage<WatchTopologyResponse> = /*
   messageDesc(file_ark_v1_network, 27);
 
 /**
+ * @generated from message ark.v1.TraceHop
+ */
+export type TraceHop = Message<"ark.v1.TraceHop"> & {
+  /**
+   * @generated from field: uint32 index = 1;
+   */
+  index: number;
+
+  /**
+   * @generated from field: ark.v1.TraceHopKind kind = 2;
+   */
+  kind: TraceHopKind;
+
+  /**
+   * @generated from field: string datapath_name = 3;
+   */
+  datapathName: string;
+
+  /**
+   * @generated from field: string node_id = 4;
+   */
+  nodeId: string;
+
+  /**
+   * @generated from field: ark.v1.RuleDirection direction = 5;
+   */
+  direction: RuleDirection;
+
+  /**
+   * @generated from field: string matched_rule_id = 6;
+   */
+  matchedRuleId: string;
+
+  /**
+   * @generated from field: string matched_flow = 7;
+   */
+  matchedFlow: string;
+
+  /**
+   * @generated from field: ark.v1.TraceVerdict verdict = 8;
+   */
+  verdict: TraceVerdict;
+
+  /**
+   * @generated from field: uint32 simulated_latency_us = 9;
+   */
+  simulatedLatencyUs: number;
+
+  /**
+   * @generated from field: string detail = 10;
+   */
+  detail: string;
+};
+
+/**
+ * Describes the message ark.v1.TraceHop.
+ * Use `create(TraceHopSchema)` to create a new message.
+ */
+export const TraceHopSchema: GenMessage<TraceHop> = /*@__PURE__*/
+  messageDesc(file_ark_v1_network, 28);
+
+/**
+ * @generated from message ark.v1.TracePacketRequest
+ */
+export type TracePacketRequest = Message<"ark.v1.TracePacketRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string source_workload_id = 2;
+   */
+  sourceWorkloadId: string;
+
+  /**
+   * @generated from field: string source_nic_name = 3;
+   */
+  sourceNicName: string;
+
+  /**
+   * @generated from field: string destination_workload_id = 4;
+   */
+  destinationWorkloadId: string;
+
+  /**
+   * @generated from field: string destination_ip = 5;
+   */
+  destinationIp: string;
+
+  /**
+   * @generated from field: string protocol = 6;
+   */
+  protocol: string;
+
+  /**
+   * @generated from field: uint32 destination_port = 7;
+   */
+  destinationPort: number;
+};
+
+/**
+ * Describes the message ark.v1.TracePacketRequest.
+ * Use `create(TracePacketRequestSchema)` to create a new message.
+ */
+export const TracePacketRequestSchema: GenMessage<TracePacketRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_network, 29);
+
+/**
+ * @generated from message ark.v1.TracePacketResponse
+ */
+export type TracePacketResponse = Message<"ark.v1.TracePacketResponse"> & {
+  /**
+   * @generated from field: ark.v1.TraceVerdict final_verdict = 1;
+   */
+  finalVerdict: TraceVerdict;
+
+  /**
+   * @generated from field: string summary = 2;
+   */
+  summary: string;
+
+  /**
+   * @generated from field: repeated ark.v1.TraceHop hops = 3;
+   */
+  hops: TraceHop[];
+
+  /**
+   * @generated from field: string engine_mode = 4;
+   */
+  engineMode: string;
+
+  /**
+   * @generated from field: uint32 duration_ms = 5;
+   */
+  durationMs: number;
+};
+
+/**
+ * Describes the message ark.v1.TracePacketResponse.
+ * Use `create(TracePacketResponseSchema)` to create a new message.
+ */
+export const TracePacketResponseSchema: GenMessage<TracePacketResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_network, 30);
+
+/**
+ * @generated from message ark.v1.RewireWorkloadNicRequest
+ */
+export type RewireWorkloadNicRequest = Message<"ark.v1.RewireWorkloadNicRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string workload_id = 2;
+   */
+  workloadId: string;
+
+  /**
+   * @generated from field: string nic_name = 3;
+   */
+  nicName: string;
+
+  /**
+   * @generated from field: string target_subnet_id = 4;
+   */
+  targetSubnetId: string;
+
+  /**
+   * @generated from field: string ip_address = 5;
+   */
+  ipAddress: string;
+
+  /**
+   * @generated from field: ark.v1.TransactionMode mode = 6;
+   */
+  mode: TransactionMode;
+
+  /**
+   * @generated from field: bool dry_run_only = 7;
+   */
+  dryRunOnly: boolean;
+};
+
+/**
+ * Describes the message ark.v1.RewireWorkloadNicRequest.
+ * Use `create(RewireWorkloadNicRequestSchema)` to create a new message.
+ */
+export const RewireWorkloadNicRequestSchema: GenMessage<RewireWorkloadNicRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_network, 31);
+
+/**
+ * @generated from message ark.v1.RewireWorkloadNicResponse
+ */
+export type RewireWorkloadNicResponse = Message<"ark.v1.RewireWorkloadNicResponse"> & {
+  /**
+   * @generated from field: ark.v1.Workload workload = 1;
+   */
+  workload?: Workload | undefined;
+
+  /**
+   * @generated from field: string allocated_ip = 2;
+   */
+  allocatedIp: string;
+
+  /**
+   * @generated from field: ark.v1.TransactionOperation staged_operation = 3;
+   */
+  stagedOperation?: TransactionOperation | undefined;
+
+  /**
+   * @generated from field: ark.v1.ValidateTransactionResponse validation = 4;
+   */
+  validation?: ValidateTransactionResponse | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 5;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.RewireWorkloadNicResponse.
+ * Use `create(RewireWorkloadNicResponseSchema)` to create a new message.
+ */
+export const RewireWorkloadNicResponseSchema: GenMessage<RewireWorkloadNicResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_network, 32);
+
+/**
  * @generated from enum ark.v1.RuleDirection
  */
 export enum RuleDirection {
@@ -866,6 +1115,98 @@ export enum RuleVerdict {
  */
 export const RuleVerdictSchema: GenEnum<RuleVerdict> = /*@__PURE__*/
   enumDesc(file_ark_v1_network, 1);
+
+/**
+ * @generated from enum ark.v1.TraceVerdict
+ */
+export enum TraceVerdict {
+  /**
+   * @generated from enum value: TRACE_VERDICT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: TRACE_VERDICT_ALLOW = 1;
+   */
+  ALLOW = 1,
+
+  /**
+   * @generated from enum value: TRACE_VERDICT_DROP = 2;
+   */
+  DROP = 2,
+
+  /**
+   * @generated from enum value: TRACE_VERDICT_REJECT = 3;
+   */
+  REJECT = 3,
+
+  /**
+   * @generated from enum value: TRACE_VERDICT_REDIRECT_SNAT = 4;
+   */
+  REDIRECT_SNAT = 4,
+
+  /**
+   * @generated from enum value: TRACE_VERDICT_UNREACHABLE = 5;
+   */
+  UNREACHABLE = 5,
+}
+
+/**
+ * Describes the enum ark.v1.TraceVerdict.
+ */
+export const TraceVerdictSchema: GenEnum<TraceVerdict> = /*@__PURE__*/
+  enumDesc(file_ark_v1_network, 2);
+
+/**
+ * @generated from enum ark.v1.TraceHopKind
+ */
+export enum TraceHopKind {
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_SOURCE_PORT = 1;
+   */
+  SOURCE_PORT = 1,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_LOGICAL_SWITCH = 2;
+   */
+  LOGICAL_SWITCH = 2,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_ACL = 3;
+   */
+  ACL = 3,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_LOGICAL_ROUTER = 4;
+   */
+  LOGICAL_ROUTER = 4,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_NAT_GATEWAY = 5;
+   */
+  NAT_GATEWAY = 5,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_DESTINATION_PORT = 6;
+   */
+  DESTINATION_PORT = 6,
+
+  /**
+   * @generated from enum value: TRACE_HOP_KIND_PHYSICAL_UPLINK = 7;
+   */
+  PHYSICAL_UPLINK = 7,
+}
+
+/**
+ * Describes the enum ark.v1.TraceHopKind.
+ */
+export const TraceHopKindSchema: GenEnum<TraceHopKind> = /*@__PURE__*/
+  enumDesc(file_ark_v1_network, 3);
 
 /**
  * @generated from service ark.v1.NetworkService
@@ -958,6 +1299,22 @@ export const NetworkService: GenService<{
     methodKind: "server_streaming";
     input: typeof WatchTopologyRequestSchema;
     output: typeof WatchTopologyResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.NetworkService.TracePacket
+   */
+  tracePacket: {
+    methodKind: "unary";
+    input: typeof TracePacketRequestSchema;
+    output: typeof TracePacketResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.NetworkService.RewireWorkloadNic
+   */
+  rewireWorkloadNic: {
+    methodKind: "unary";
+    input: typeof RewireWorkloadNicRequestSchema;
+    output: typeof RewireWorkloadNicResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_ark_v1_network, 0);

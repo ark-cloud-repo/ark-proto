@@ -65,6 +65,12 @@ const (
 	// NetworkServiceWatchTopologyProcedure is the fully-qualified name of the NetworkService's
 	// WatchTopology RPC.
 	NetworkServiceWatchTopologyProcedure = "/ark.v1.NetworkService/WatchTopology"
+	// NetworkServiceTracePacketProcedure is the fully-qualified name of the NetworkService's
+	// TracePacket RPC.
+	NetworkServiceTracePacketProcedure = "/ark.v1.NetworkService/TracePacket"
+	// NetworkServiceRewireWorkloadNicProcedure is the fully-qualified name of the NetworkService's
+	// RewireWorkloadNic RPC.
+	NetworkServiceRewireWorkloadNicProcedure = "/ark.v1.NetworkService/RewireWorkloadNic"
 )
 
 // NetworkServiceClient is a client for the ark.v1.NetworkService service.
@@ -80,6 +86,8 @@ type NetworkServiceClient interface {
 	ReleaseFloatingIp(context.Context, *connect.Request[v1.ReleaseFloatingIpRequest]) (*connect.Response[v1.ReleaseFloatingIpResponse], error)
 	GetTopology(context.Context, *connect.Request[v1.GetTopologyRequest]) (*connect.Response[v1.GetTopologyResponse], error)
 	WatchTopology(context.Context, *connect.Request[v1.WatchTopologyRequest]) (*connect.ServerStreamForClient[v1.WatchTopologyResponse], error)
+	TracePacket(context.Context, *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error)
+	RewireWorkloadNic(context.Context, *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error)
 }
 
 // NewNetworkServiceClient constructs a client for the ark.v1.NetworkService service. By default, it
@@ -159,6 +167,18 @@ func NewNetworkServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(networkServiceMethods.ByName("WatchTopology")),
 			connect.WithClientOptions(opts...),
 		),
+		tracePacket: connect.NewClient[v1.TracePacketRequest, v1.TracePacketResponse](
+			httpClient,
+			baseURL+NetworkServiceTracePacketProcedure,
+			connect.WithSchema(networkServiceMethods.ByName("TracePacket")),
+			connect.WithClientOptions(opts...),
+		),
+		rewireWorkloadNic: connect.NewClient[v1.RewireWorkloadNicRequest, v1.RewireWorkloadNicResponse](
+			httpClient,
+			baseURL+NetworkServiceRewireWorkloadNicProcedure,
+			connect.WithSchema(networkServiceMethods.ByName("RewireWorkloadNic")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -175,6 +195,8 @@ type networkServiceClient struct {
 	releaseFloatingIp *connect.Client[v1.ReleaseFloatingIpRequest, v1.ReleaseFloatingIpResponse]
 	getTopology       *connect.Client[v1.GetTopologyRequest, v1.GetTopologyResponse]
 	watchTopology     *connect.Client[v1.WatchTopologyRequest, v1.WatchTopologyResponse]
+	tracePacket       *connect.Client[v1.TracePacketRequest, v1.TracePacketResponse]
+	rewireWorkloadNic *connect.Client[v1.RewireWorkloadNicRequest, v1.RewireWorkloadNicResponse]
 }
 
 // ListVpcs calls ark.v1.NetworkService.ListVpcs.
@@ -232,6 +254,16 @@ func (c *networkServiceClient) WatchTopology(ctx context.Context, req *connect.R
 	return c.watchTopology.CallServerStream(ctx, req)
 }
 
+// TracePacket calls ark.v1.NetworkService.TracePacket.
+func (c *networkServiceClient) TracePacket(ctx context.Context, req *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error) {
+	return c.tracePacket.CallUnary(ctx, req)
+}
+
+// RewireWorkloadNic calls ark.v1.NetworkService.RewireWorkloadNic.
+func (c *networkServiceClient) RewireWorkloadNic(ctx context.Context, req *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error) {
+	return c.rewireWorkloadNic.CallUnary(ctx, req)
+}
+
 // NetworkServiceHandler is an implementation of the ark.v1.NetworkService service.
 type NetworkServiceHandler interface {
 	ListVpcs(context.Context, *connect.Request[v1.ListVpcsRequest]) (*connect.Response[v1.ListVpcsResponse], error)
@@ -245,6 +277,8 @@ type NetworkServiceHandler interface {
 	ReleaseFloatingIp(context.Context, *connect.Request[v1.ReleaseFloatingIpRequest]) (*connect.Response[v1.ReleaseFloatingIpResponse], error)
 	GetTopology(context.Context, *connect.Request[v1.GetTopologyRequest]) (*connect.Response[v1.GetTopologyResponse], error)
 	WatchTopology(context.Context, *connect.Request[v1.WatchTopologyRequest], *connect.ServerStream[v1.WatchTopologyResponse]) error
+	TracePacket(context.Context, *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error)
+	RewireWorkloadNic(context.Context, *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error)
 }
 
 // NewNetworkServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -320,6 +354,18 @@ func NewNetworkServiceHandler(svc NetworkServiceHandler, opts ...connect.Handler
 		connect.WithSchema(networkServiceMethods.ByName("WatchTopology")),
 		connect.WithHandlerOptions(opts...),
 	)
+	networkServiceTracePacketHandler := connect.NewUnaryHandler(
+		NetworkServiceTracePacketProcedure,
+		svc.TracePacket,
+		connect.WithSchema(networkServiceMethods.ByName("TracePacket")),
+		connect.WithHandlerOptions(opts...),
+	)
+	networkServiceRewireWorkloadNicHandler := connect.NewUnaryHandler(
+		NetworkServiceRewireWorkloadNicProcedure,
+		svc.RewireWorkloadNic,
+		connect.WithSchema(networkServiceMethods.ByName("RewireWorkloadNic")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/ark.v1.NetworkService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case NetworkServiceListVpcsProcedure:
@@ -344,6 +390,10 @@ func NewNetworkServiceHandler(svc NetworkServiceHandler, opts ...connect.Handler
 			networkServiceGetTopologyHandler.ServeHTTP(w, r)
 		case NetworkServiceWatchTopologyProcedure:
 			networkServiceWatchTopologyHandler.ServeHTTP(w, r)
+		case NetworkServiceTracePacketProcedure:
+			networkServiceTracePacketHandler.ServeHTTP(w, r)
+		case NetworkServiceRewireWorkloadNicProcedure:
+			networkServiceRewireWorkloadNicHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -395,4 +445,12 @@ func (UnimplementedNetworkServiceHandler) GetTopology(context.Context, *connect.
 
 func (UnimplementedNetworkServiceHandler) WatchTopology(context.Context, *connect.Request[v1.WatchTopologyRequest], *connect.ServerStream[v1.WatchTopologyResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NetworkService.WatchTopology is not implemented"))
+}
+
+func (UnimplementedNetworkServiceHandler) TracePacket(context.Context, *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NetworkService.TracePacket is not implemented"))
+}
+
+func (UnimplementedNetworkServiceHandler) RewireWorkloadNic(context.Context, *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NetworkService.RewireWorkloadNic is not implemented"))
 }

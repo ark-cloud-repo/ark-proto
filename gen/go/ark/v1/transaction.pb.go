@@ -190,6 +190,55 @@ func (ResourceKind) EnumDescriptor() ([]byte, []int) {
 	return file_ark_v1_transaction_proto_rawDescGZIP(), []int{2}
 }
 
+type DecisionEngineSource int32
+
+const (
+	DecisionEngineSource_DECISION_ENGINE_SOURCE_UNSPECIFIED            DecisionEngineSource = 0
+	DecisionEngineSource_DECISION_ENGINE_SOURCE_GEMINI                 DecisionEngineSource = 1
+	DecisionEngineSource_DECISION_ENGINE_SOURCE_DETERMINISTIC_FALLBACK DecisionEngineSource = 2
+)
+
+// Enum value maps for DecisionEngineSource.
+var (
+	DecisionEngineSource_name = map[int32]string{
+		0: "DECISION_ENGINE_SOURCE_UNSPECIFIED",
+		1: "DECISION_ENGINE_SOURCE_GEMINI",
+		2: "DECISION_ENGINE_SOURCE_DETERMINISTIC_FALLBACK",
+	}
+	DecisionEngineSource_value = map[string]int32{
+		"DECISION_ENGINE_SOURCE_UNSPECIFIED":            0,
+		"DECISION_ENGINE_SOURCE_GEMINI":                 1,
+		"DECISION_ENGINE_SOURCE_DETERMINISTIC_FALLBACK": 2,
+	}
+)
+
+func (x DecisionEngineSource) Enum() *DecisionEngineSource {
+	p := new(DecisionEngineSource)
+	*p = x
+	return p
+}
+
+func (x DecisionEngineSource) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DecisionEngineSource) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_transaction_proto_enumTypes[3].Descriptor()
+}
+
+func (DecisionEngineSource) Type() protoreflect.EnumType {
+	return &file_ark_v1_transaction_proto_enumTypes[3]
+}
+
+func (x DecisionEngineSource) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DecisionEngineSource.Descriptor instead.
+func (DecisionEngineSource) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_transaction_proto_rawDescGZIP(), []int{3}
+}
+
 type TransactionOperation struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
@@ -419,12 +468,14 @@ func (x *ValidateTransactionRequest) GetOperations() []*TransactionOperation {
 }
 
 type ValidateTransactionResponse struct {
-	state         protoimpl.MessageState       `protogen:"open.v1"`
-	Valid         bool                         `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
-	Timing        *ValidationTiming            `protobuf:"bytes,2,opt,name=timing,proto3" json:"timing,omitempty"`
-	Results       []*OperationValidationResult `protobuf:"bytes,3,rep,name=results,proto3" json:"results,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState       `protogen:"open.v1"`
+	Valid             bool                         `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
+	Timing            *ValidationTiming            `protobuf:"bytes,2,opt,name=timing,proto3" json:"timing,omitempty"`
+	Results           []*OperationValidationResult `protobuf:"bytes,3,rep,name=results,proto3" json:"results,omitempty"`
+	ExecutionOrderIds []string                     `protobuf:"bytes,4,rep,name=execution_order_ids,json=executionOrderIds,proto3" json:"execution_order_ids,omitempty"`
+	HeadRevisionId    string                       `protobuf:"bytes,5,opt,name=head_revision_id,json=headRevisionId,proto3" json:"head_revision_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ValidateTransactionResponse) Reset() {
@@ -478,13 +529,28 @@ func (x *ValidateTransactionResponse) GetResults() []*OperationValidationResult 
 	return nil
 }
 
+func (x *ValidateTransactionResponse) GetExecutionOrderIds() []string {
+	if x != nil {
+		return x.ExecutionOrderIds
+	}
+	return nil
+}
+
+func (x *ValidateTransactionResponse) GetHeadRevisionId() string {
+	if x != nil {
+		return x.HeadRevisionId
+	}
+	return ""
+}
+
 type CommitTransactionRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Mode          TransactionMode         `protobuf:"varint,1,opt,name=mode,proto3,enum=ark.v1.TransactionMode" json:"mode,omitempty"`
-	Comment       string                  `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
-	Operations    []*TransactionOperation `protobuf:"bytes,3,rep,name=operations,proto3" json:"operations,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                  protoimpl.MessageState  `protogen:"open.v1"`
+	Mode                   TransactionMode         `protobuf:"varint,1,opt,name=mode,proto3,enum=ark.v1.TransactionMode" json:"mode,omitempty"`
+	Comment                string                  `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
+	Operations             []*TransactionOperation `protobuf:"bytes,3,rep,name=operations,proto3" json:"operations,omitempty"`
+	ExpectedHeadRevisionId string                  `protobuf:"bytes,4,opt,name=expected_head_revision_id,json=expectedHeadRevisionId,proto3" json:"expected_head_revision_id,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *CommitTransactionRequest) Reset() {
@@ -536,6 +602,13 @@ func (x *CommitTransactionRequest) GetOperations() []*TransactionOperation {
 		return x.Operations
 	}
 	return nil
+}
+
+func (x *CommitTransactionRequest) GetExpectedHeadRevisionId() string {
+	if x != nil {
+		return x.ExpectedHeadRevisionId
+	}
+	return ""
 }
 
 type CommitTransactionResponse struct {
@@ -590,6 +663,326 @@ func (x *CommitTransactionResponse) GetActivity() *ActivityEvent {
 	return nil
 }
 
+type GhostResourceDiff struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OperationId    string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Action         OperationAction        `protobuf:"varint,2,opt,name=action,proto3,enum=ark.v1.OperationAction" json:"action,omitempty"`
+	Kind           ResourceKind           `protobuf:"varint,3,opt,name=kind,proto3,enum=ark.v1.ResourceKind" json:"kind,omitempty"`
+	TargetName     string                 `protobuf:"bytes,4,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	PreviewSummary string                 `protobuf:"bytes,5,opt,name=preview_summary,json=previewSummary,proto3" json:"preview_summary,omitempty"`
+	Deltas         []*FieldDelta          `protobuf:"bytes,6,rep,name=deltas,proto3" json:"deltas,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GhostResourceDiff) Reset() {
+	*x = GhostResourceDiff{}
+	mi := &file_ark_v1_transaction_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GhostResourceDiff) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GhostResourceDiff) ProtoMessage() {}
+
+func (x *GhostResourceDiff) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_transaction_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GhostResourceDiff.ProtoReflect.Descriptor instead.
+func (*GhostResourceDiff) Descriptor() ([]byte, []int) {
+	return file_ark_v1_transaction_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GhostResourceDiff) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *GhostResourceDiff) GetAction() OperationAction {
+	if x != nil {
+		return x.Action
+	}
+	return OperationAction_OPERATION_ACTION_UNSPECIFIED
+}
+
+func (x *GhostResourceDiff) GetKind() ResourceKind {
+	if x != nil {
+		return x.Kind
+	}
+	return ResourceKind_RESOURCE_KIND_UNSPECIFIED
+}
+
+func (x *GhostResourceDiff) GetTargetName() string {
+	if x != nil {
+		return x.TargetName
+	}
+	return ""
+}
+
+func (x *GhostResourceDiff) GetPreviewSummary() string {
+	if x != nil {
+		return x.PreviewSummary
+	}
+	return ""
+}
+
+func (x *GhostResourceDiff) GetDeltas() []*FieldDelta {
+	if x != nil {
+		return x.Deltas
+	}
+	return nil
+}
+
+type GhostBlueprintPreview struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	StagedOnly           bool                   `protobuf:"varint,1,opt,name=staged_only,json=stagedOnly,proto3" json:"staged_only,omitempty"`
+	AutoCommit           bool                   `protobuf:"varint,2,opt,name=auto_commit,json=autoCommit,proto3" json:"auto_commit,omitempty"`
+	RequiresConfirmation bool                   `protobuf:"varint,3,opt,name=requires_confirmation,json=requiresConfirmation,proto3" json:"requires_confirmation,omitempty"`
+	DecisionSummary      string                 `protobuf:"bytes,4,opt,name=decision_summary,json=decisionSummary,proto3" json:"decision_summary,omitempty"`
+	ReasoningTags        []string               `protobuf:"bytes,5,rep,name=reasoning_tags,json=reasoningTags,proto3" json:"reasoning_tags,omitempty"`
+	ResourceDiffs        []*GhostResourceDiff   `protobuf:"bytes,6,rep,name=resource_diffs,json=resourceDiffs,proto3" json:"resource_diffs,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *GhostBlueprintPreview) Reset() {
+	*x = GhostBlueprintPreview{}
+	mi := &file_ark_v1_transaction_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GhostBlueprintPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GhostBlueprintPreview) ProtoMessage() {}
+
+func (x *GhostBlueprintPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_transaction_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GhostBlueprintPreview.ProtoReflect.Descriptor instead.
+func (*GhostBlueprintPreview) Descriptor() ([]byte, []int) {
+	return file_ark_v1_transaction_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GhostBlueprintPreview) GetStagedOnly() bool {
+	if x != nil {
+		return x.StagedOnly
+	}
+	return false
+}
+
+func (x *GhostBlueprintPreview) GetAutoCommit() bool {
+	if x != nil {
+		return x.AutoCommit
+	}
+	return false
+}
+
+func (x *GhostBlueprintPreview) GetRequiresConfirmation() bool {
+	if x != nil {
+		return x.RequiresConfirmation
+	}
+	return false
+}
+
+func (x *GhostBlueprintPreview) GetDecisionSummary() string {
+	if x != nil {
+		return x.DecisionSummary
+	}
+	return ""
+}
+
+func (x *GhostBlueprintPreview) GetReasoningTags() []string {
+	if x != nil {
+		return x.ReasoningTags
+	}
+	return nil
+}
+
+func (x *GhostBlueprintPreview) GetResourceDiffs() []*GhostResourceDiff {
+	if x != nil {
+		return x.ResourceDiffs
+	}
+	return nil
+}
+
+type CompileIntentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Prompt        string                 `protobuf:"bytes,2,opt,name=prompt,proto3" json:"prompt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompileIntentRequest) Reset() {
+	*x = CompileIntentRequest{}
+	mi := &file_ark_v1_transaction_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompileIntentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompileIntentRequest) ProtoMessage() {}
+
+func (x *CompileIntentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_transaction_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompileIntentRequest.ProtoReflect.Descriptor instead.
+func (*CompileIntentRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_transaction_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CompileIntentRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *CompileIntentRequest) GetPrompt() string {
+	if x != nil {
+		return x.Prompt
+	}
+	return ""
+}
+
+type CompileIntentResponse struct {
+	state          protoimpl.MessageState       `protogen:"open.v1"`
+	Mode           TransactionMode              `protobuf:"varint,1,opt,name=mode,proto3,enum=ark.v1.TransactionMode" json:"mode,omitempty"`
+	Comment        string                       `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
+	Operations     []*TransactionOperation      `protobuf:"bytes,3,rep,name=operations,proto3" json:"operations,omitempty"`
+	GhostPreview   *GhostBlueprintPreview       `protobuf:"bytes,4,opt,name=ghost_preview,json=ghostPreview,proto3" json:"ghost_preview,omitempty"`
+	Validation     *ValidateTransactionResponse `protobuf:"bytes,5,opt,name=validation,proto3" json:"validation,omitempty"`
+	EngineSource   DecisionEngineSource         `protobuf:"varint,6,opt,name=engine_source,json=engineSource,proto3,enum=ark.v1.DecisionEngineSource" json:"engine_source,omitempty"`
+	ModelId        string                       `protobuf:"bytes,7,opt,name=model_id,json=modelId,proto3" json:"model_id,omitempty"`
+	FallbackReason string                       `protobuf:"bytes,8,opt,name=fallback_reason,json=fallbackReason,proto3" json:"fallback_reason,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CompileIntentResponse) Reset() {
+	*x = CompileIntentResponse{}
+	mi := &file_ark_v1_transaction_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompileIntentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompileIntentResponse) ProtoMessage() {}
+
+func (x *CompileIntentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_transaction_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompileIntentResponse.ProtoReflect.Descriptor instead.
+func (*CompileIntentResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_transaction_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CompileIntentResponse) GetMode() TransactionMode {
+	if x != nil {
+		return x.Mode
+	}
+	return TransactionMode_TRANSACTION_MODE_UNSPECIFIED
+}
+
+func (x *CompileIntentResponse) GetComment() string {
+	if x != nil {
+		return x.Comment
+	}
+	return ""
+}
+
+func (x *CompileIntentResponse) GetOperations() []*TransactionOperation {
+	if x != nil {
+		return x.Operations
+	}
+	return nil
+}
+
+func (x *CompileIntentResponse) GetGhostPreview() *GhostBlueprintPreview {
+	if x != nil {
+		return x.GhostPreview
+	}
+	return nil
+}
+
+func (x *CompileIntentResponse) GetValidation() *ValidateTransactionResponse {
+	if x != nil {
+		return x.Validation
+	}
+	return nil
+}
+
+func (x *CompileIntentResponse) GetEngineSource() DecisionEngineSource {
+	if x != nil {
+		return x.EngineSource
+	}
+	return DecisionEngineSource_DECISION_ENGINE_SOURCE_UNSPECIFIED
+}
+
+func (x *CompileIntentResponse) GetModelId() string {
+	if x != nil {
+		return x.ModelId
+	}
+	return ""
+}
+
+func (x *CompileIntentResponse) GetFallbackReason() string {
+	if x != nil {
+		return x.FallbackReason
+	}
+	return ""
+}
+
 var File_ark_v1_transaction_proto protoreflect.FileDescriptor
 
 const file_ark_v1_transaction_proto_rawDesc = "" +
@@ -616,20 +1009,56 @@ const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\acomment\x18\x02 \x01(\tR\acomment\x12<\n" +
 	"\n" +
 	"operations\x18\x03 \x03(\v2\x1c.ark.v1.TransactionOperationR\n" +
-	"operations\"\xa2\x01\n" +
+	"operations\"\xfc\x01\n" +
 	"\x1bValidateTransactionResponse\x12\x14\n" +
 	"\x05valid\x18\x01 \x01(\bR\x05valid\x120\n" +
 	"\x06timing\x18\x02 \x01(\v2\x18.ark.v1.ValidationTimingR\x06timing\x12;\n" +
-	"\aresults\x18\x03 \x03(\v2!.ark.v1.OperationValidationResultR\aresults\"\x9f\x01\n" +
+	"\aresults\x18\x03 \x03(\v2!.ark.v1.OperationValidationResultR\aresults\x12.\n" +
+	"\x13execution_order_ids\x18\x04 \x03(\tR\x11executionOrderIds\x12(\n" +
+	"\x10head_revision_id\x18\x05 \x01(\tR\x0eheadRevisionId\"\xda\x01\n" +
 	"\x18CommitTransactionRequest\x12+\n" +
 	"\x04mode\x18\x01 \x01(\x0e2\x17.ark.v1.TransactionModeR\x04mode\x12\x18\n" +
 	"\acomment\x18\x02 \x01(\tR\acomment\x12<\n" +
 	"\n" +
 	"operations\x18\x03 \x03(\v2\x1c.ark.v1.TransactionOperationR\n" +
-	"operations\"\x81\x01\n" +
+	"operations\x129\n" +
+	"\x19expected_head_revision_id\x18\x04 \x01(\tR\x16expectedHeadRevisionId\"\x81\x01\n" +
 	"\x19CommitTransactionResponse\x121\n" +
 	"\areceipt\x18\x01 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\x121\n" +
-	"\bactivity\x18\x02 \x01(\v2\x15.ark.v1.ActivityEventR\bactivity*p\n" +
+	"\bactivity\x18\x02 \x01(\v2\x15.ark.v1.ActivityEventR\bactivity\"\x87\x02\n" +
+	"\x11GhostResourceDiff\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12/\n" +
+	"\x06action\x18\x02 \x01(\x0e2\x17.ark.v1.OperationActionR\x06action\x12(\n" +
+	"\x04kind\x18\x03 \x01(\x0e2\x14.ark.v1.ResourceKindR\x04kind\x12\x1f\n" +
+	"\vtarget_name\x18\x04 \x01(\tR\n" +
+	"targetName\x12'\n" +
+	"\x0fpreview_summary\x18\x05 \x01(\tR\x0epreviewSummary\x12*\n" +
+	"\x06deltas\x18\x06 \x03(\v2\x12.ark.v1.FieldDeltaR\x06deltas\"\xa2\x02\n" +
+	"\x15GhostBlueprintPreview\x12\x1f\n" +
+	"\vstaged_only\x18\x01 \x01(\bR\n" +
+	"stagedOnly\x12\x1f\n" +
+	"\vauto_commit\x18\x02 \x01(\bR\n" +
+	"autoCommit\x123\n" +
+	"\x15requires_confirmation\x18\x03 \x01(\bR\x14requiresConfirmation\x12)\n" +
+	"\x10decision_summary\x18\x04 \x01(\tR\x0fdecisionSummary\x12%\n" +
+	"\x0ereasoning_tags\x18\x05 \x03(\tR\rreasoningTags\x12@\n" +
+	"\x0eresource_diffs\x18\x06 \x03(\v2\x19.ark.v1.GhostResourceDiffR\rresourceDiffs\"K\n" +
+	"\x14CompileIntentRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x16\n" +
+	"\x06prompt\x18\x02 \x01(\tR\x06prompt\"\xac\x03\n" +
+	"\x15CompileIntentResponse\x12+\n" +
+	"\x04mode\x18\x01 \x01(\x0e2\x17.ark.v1.TransactionModeR\x04mode\x12\x18\n" +
+	"\acomment\x18\x02 \x01(\tR\acomment\x12<\n" +
+	"\n" +
+	"operations\x18\x03 \x03(\v2\x1c.ark.v1.TransactionOperationR\n" +
+	"operations\x12B\n" +
+	"\rghost_preview\x18\x04 \x01(\v2\x1d.ark.v1.GhostBlueprintPreviewR\fghostPreview\x12C\n" +
+	"\n" +
+	"validation\x18\x05 \x01(\v2#.ark.v1.ValidateTransactionResponseR\n" +
+	"validation\x12A\n" +
+	"\rengine_source\x18\x06 \x01(\x0e2\x1c.ark.v1.DecisionEngineSourceR\fengineSource\x12\x19\n" +
+	"\bmodel_id\x18\a \x01(\tR\amodelId\x12'\n" +
+	"\x0ffallback_reason\x18\b \x01(\tR\x0efallbackReason*p\n" +
 	"\x0fTransactionMode\x12 \n" +
 	"\x1cTRANSACTION_MODE_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aTRANSACTION_MODE_IMMEDIATE\x10\x01\x12\x1b\n" +
@@ -648,10 +1077,15 @@ const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\x19RESOURCE_KIND_FLOATING_IP\x10\x05\x12\x18\n" +
 	"\x14RESOURCE_KIND_VOLUME\x10\x06\x12\x1c\n" +
 	"\x18RESOURCE_KIND_NODE_ROLES\x10\a\x12\x18\n" +
-	"\x14RESOURCE_KIND_PLUGIN\x10\b2\xce\x01\n" +
+	"\x14RESOURCE_KIND_PLUGIN\x10\b*\x94\x01\n" +
+	"\x14DecisionEngineSource\x12&\n" +
+	"\"DECISION_ENGINE_SOURCE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dDECISION_ENGINE_SOURCE_GEMINI\x10\x01\x121\n" +
+	"-DECISION_ENGINE_SOURCE_DETERMINISTIC_FALLBACK\x10\x022\x9c\x02\n" +
 	"\x12TransactionService\x12^\n" +
 	"\x13ValidateTransaction\x12\".ark.v1.ValidateTransactionRequest\x1a#.ark.v1.ValidateTransactionResponse\x12X\n" +
-	"\x11CommitTransaction\x12 .ark.v1.CommitTransactionRequest\x1a!.ark.v1.CommitTransactionResponseB\x8e\x01\n" +
+	"\x11CommitTransaction\x12 .ark.v1.CommitTransactionRequest\x1a!.ark.v1.CommitTransactionResponse\x12L\n" +
+	"\rCompileIntent\x12\x1c.ark.v1.CompileIntentRequest\x1a\x1d.ark.v1.CompileIntentResponseB\x8e\x01\n" +
 	"\n" +
 	"com.ark.v1B\x10TransactionProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 
@@ -667,44 +1101,61 @@ func file_ark_v1_transaction_proto_rawDescGZIP() []byte {
 	return file_ark_v1_transaction_proto_rawDescData
 }
 
-var file_ark_v1_transaction_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_ark_v1_transaction_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_ark_v1_transaction_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_ark_v1_transaction_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_ark_v1_transaction_proto_goTypes = []any{
 	(TransactionMode)(0),                // 0: ark.v1.TransactionMode
 	(OperationAction)(0),                // 1: ark.v1.OperationAction
 	(ResourceKind)(0),                   // 2: ark.v1.ResourceKind
-	(*TransactionOperation)(nil),        // 3: ark.v1.TransactionOperation
-	(*OperationValidationResult)(nil),   // 4: ark.v1.OperationValidationResult
-	(*ValidateTransactionRequest)(nil),  // 5: ark.v1.ValidateTransactionRequest
-	(*ValidateTransactionResponse)(nil), // 6: ark.v1.ValidateTransactionResponse
-	(*CommitTransactionRequest)(nil),    // 7: ark.v1.CommitTransactionRequest
-	(*CommitTransactionResponse)(nil),   // 8: ark.v1.CommitTransactionResponse
-	(*structpb.Struct)(nil),             // 9: google.protobuf.Struct
-	(*ValidationTiming)(nil),            // 10: ark.v1.ValidationTiming
-	(*MutationReceipt)(nil),             // 11: ark.v1.MutationReceipt
-	(*ActivityEvent)(nil),               // 12: ark.v1.ActivityEvent
+	(DecisionEngineSource)(0),           // 3: ark.v1.DecisionEngineSource
+	(*TransactionOperation)(nil),        // 4: ark.v1.TransactionOperation
+	(*OperationValidationResult)(nil),   // 5: ark.v1.OperationValidationResult
+	(*ValidateTransactionRequest)(nil),  // 6: ark.v1.ValidateTransactionRequest
+	(*ValidateTransactionResponse)(nil), // 7: ark.v1.ValidateTransactionResponse
+	(*CommitTransactionRequest)(nil),    // 8: ark.v1.CommitTransactionRequest
+	(*CommitTransactionResponse)(nil),   // 9: ark.v1.CommitTransactionResponse
+	(*GhostResourceDiff)(nil),           // 10: ark.v1.GhostResourceDiff
+	(*GhostBlueprintPreview)(nil),       // 11: ark.v1.GhostBlueprintPreview
+	(*CompileIntentRequest)(nil),        // 12: ark.v1.CompileIntentRequest
+	(*CompileIntentResponse)(nil),       // 13: ark.v1.CompileIntentResponse
+	(*structpb.Struct)(nil),             // 14: google.protobuf.Struct
+	(*ValidationTiming)(nil),            // 15: ark.v1.ValidationTiming
+	(*MutationReceipt)(nil),             // 16: ark.v1.MutationReceipt
+	(*ActivityEvent)(nil),               // 17: ark.v1.ActivityEvent
+	(*FieldDelta)(nil),                  // 18: ark.v1.FieldDelta
 }
 var file_ark_v1_transaction_proto_depIdxs = []int32{
 	1,  // 0: ark.v1.TransactionOperation.action:type_name -> ark.v1.OperationAction
 	2,  // 1: ark.v1.TransactionOperation.kind:type_name -> ark.v1.ResourceKind
-	9,  // 2: ark.v1.TransactionOperation.spec:type_name -> google.protobuf.Struct
+	14, // 2: ark.v1.TransactionOperation.spec:type_name -> google.protobuf.Struct
 	0,  // 3: ark.v1.ValidateTransactionRequest.mode:type_name -> ark.v1.TransactionMode
-	3,  // 4: ark.v1.ValidateTransactionRequest.operations:type_name -> ark.v1.TransactionOperation
-	10, // 5: ark.v1.ValidateTransactionResponse.timing:type_name -> ark.v1.ValidationTiming
-	4,  // 6: ark.v1.ValidateTransactionResponse.results:type_name -> ark.v1.OperationValidationResult
+	4,  // 4: ark.v1.ValidateTransactionRequest.operations:type_name -> ark.v1.TransactionOperation
+	15, // 5: ark.v1.ValidateTransactionResponse.timing:type_name -> ark.v1.ValidationTiming
+	5,  // 6: ark.v1.ValidateTransactionResponse.results:type_name -> ark.v1.OperationValidationResult
 	0,  // 7: ark.v1.CommitTransactionRequest.mode:type_name -> ark.v1.TransactionMode
-	3,  // 8: ark.v1.CommitTransactionRequest.operations:type_name -> ark.v1.TransactionOperation
-	11, // 9: ark.v1.CommitTransactionResponse.receipt:type_name -> ark.v1.MutationReceipt
-	12, // 10: ark.v1.CommitTransactionResponse.activity:type_name -> ark.v1.ActivityEvent
-	5,  // 11: ark.v1.TransactionService.ValidateTransaction:input_type -> ark.v1.ValidateTransactionRequest
-	7,  // 12: ark.v1.TransactionService.CommitTransaction:input_type -> ark.v1.CommitTransactionRequest
-	6,  // 13: ark.v1.TransactionService.ValidateTransaction:output_type -> ark.v1.ValidateTransactionResponse
-	8,  // 14: ark.v1.TransactionService.CommitTransaction:output_type -> ark.v1.CommitTransactionResponse
-	13, // [13:15] is the sub-list for method output_type
-	11, // [11:13] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	4,  // 8: ark.v1.CommitTransactionRequest.operations:type_name -> ark.v1.TransactionOperation
+	16, // 9: ark.v1.CommitTransactionResponse.receipt:type_name -> ark.v1.MutationReceipt
+	17, // 10: ark.v1.CommitTransactionResponse.activity:type_name -> ark.v1.ActivityEvent
+	1,  // 11: ark.v1.GhostResourceDiff.action:type_name -> ark.v1.OperationAction
+	2,  // 12: ark.v1.GhostResourceDiff.kind:type_name -> ark.v1.ResourceKind
+	18, // 13: ark.v1.GhostResourceDiff.deltas:type_name -> ark.v1.FieldDelta
+	10, // 14: ark.v1.GhostBlueprintPreview.resource_diffs:type_name -> ark.v1.GhostResourceDiff
+	0,  // 15: ark.v1.CompileIntentResponse.mode:type_name -> ark.v1.TransactionMode
+	4,  // 16: ark.v1.CompileIntentResponse.operations:type_name -> ark.v1.TransactionOperation
+	11, // 17: ark.v1.CompileIntentResponse.ghost_preview:type_name -> ark.v1.GhostBlueprintPreview
+	7,  // 18: ark.v1.CompileIntentResponse.validation:type_name -> ark.v1.ValidateTransactionResponse
+	3,  // 19: ark.v1.CompileIntentResponse.engine_source:type_name -> ark.v1.DecisionEngineSource
+	6,  // 20: ark.v1.TransactionService.ValidateTransaction:input_type -> ark.v1.ValidateTransactionRequest
+	8,  // 21: ark.v1.TransactionService.CommitTransaction:input_type -> ark.v1.CommitTransactionRequest
+	12, // 22: ark.v1.TransactionService.CompileIntent:input_type -> ark.v1.CompileIntentRequest
+	7,  // 23: ark.v1.TransactionService.ValidateTransaction:output_type -> ark.v1.ValidateTransactionResponse
+	9,  // 24: ark.v1.TransactionService.CommitTransaction:output_type -> ark.v1.CommitTransactionResponse
+	13, // 25: ark.v1.TransactionService.CompileIntent:output_type -> ark.v1.CompileIntentResponse
+	23, // [23:26] is the sub-list for method output_type
+	20, // [20:23] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_transaction_proto_init() }
@@ -719,8 +1170,8 @@ func file_ark_v1_transaction_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_transaction_proto_rawDesc), len(file_ark_v1_transaction_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   6,
+			NumEnums:      4,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

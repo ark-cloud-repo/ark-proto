@@ -39,12 +39,16 @@ const (
 	// TransactionServiceCommitTransactionProcedure is the fully-qualified name of the
 	// TransactionService's CommitTransaction RPC.
 	TransactionServiceCommitTransactionProcedure = "/ark.v1.TransactionService/CommitTransaction"
+	// TransactionServiceCompileIntentProcedure is the fully-qualified name of the TransactionService's
+	// CompileIntent RPC.
+	TransactionServiceCompileIntentProcedure = "/ark.v1.TransactionService/CompileIntent"
 )
 
 // TransactionServiceClient is a client for the ark.v1.TransactionService service.
 type TransactionServiceClient interface {
 	ValidateTransaction(context.Context, *connect.Request[v1.ValidateTransactionRequest]) (*connect.Response[v1.ValidateTransactionResponse], error)
 	CommitTransaction(context.Context, *connect.Request[v1.CommitTransactionRequest]) (*connect.Response[v1.CommitTransactionResponse], error)
+	CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error)
 }
 
 // NewTransactionServiceClient constructs a client for the ark.v1.TransactionService service. By
@@ -70,6 +74,12 @@ func NewTransactionServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(transactionServiceMethods.ByName("CommitTransaction")),
 			connect.WithClientOptions(opts...),
 		),
+		compileIntent: connect.NewClient[v1.CompileIntentRequest, v1.CompileIntentResponse](
+			httpClient,
+			baseURL+TransactionServiceCompileIntentProcedure,
+			connect.WithSchema(transactionServiceMethods.ByName("CompileIntent")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -77,6 +87,7 @@ func NewTransactionServiceClient(httpClient connect.HTTPClient, baseURL string, 
 type transactionServiceClient struct {
 	validateTransaction *connect.Client[v1.ValidateTransactionRequest, v1.ValidateTransactionResponse]
 	commitTransaction   *connect.Client[v1.CommitTransactionRequest, v1.CommitTransactionResponse]
+	compileIntent       *connect.Client[v1.CompileIntentRequest, v1.CompileIntentResponse]
 }
 
 // ValidateTransaction calls ark.v1.TransactionService.ValidateTransaction.
@@ -89,10 +100,16 @@ func (c *transactionServiceClient) CommitTransaction(ctx context.Context, req *c
 	return c.commitTransaction.CallUnary(ctx, req)
 }
 
+// CompileIntent calls ark.v1.TransactionService.CompileIntent.
+func (c *transactionServiceClient) CompileIntent(ctx context.Context, req *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error) {
+	return c.compileIntent.CallUnary(ctx, req)
+}
+
 // TransactionServiceHandler is an implementation of the ark.v1.TransactionService service.
 type TransactionServiceHandler interface {
 	ValidateTransaction(context.Context, *connect.Request[v1.ValidateTransactionRequest]) (*connect.Response[v1.ValidateTransactionResponse], error)
 	CommitTransaction(context.Context, *connect.Request[v1.CommitTransactionRequest]) (*connect.Response[v1.CommitTransactionResponse], error)
+	CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error)
 }
 
 // NewTransactionServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -114,12 +131,20 @@ func NewTransactionServiceHandler(svc TransactionServiceHandler, opts ...connect
 		connect.WithSchema(transactionServiceMethods.ByName("CommitTransaction")),
 		connect.WithHandlerOptions(opts...),
 	)
+	transactionServiceCompileIntentHandler := connect.NewUnaryHandler(
+		TransactionServiceCompileIntentProcedure,
+		svc.CompileIntent,
+		connect.WithSchema(transactionServiceMethods.ByName("CompileIntent")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/ark.v1.TransactionService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case TransactionServiceValidateTransactionProcedure:
 			transactionServiceValidateTransactionHandler.ServeHTTP(w, r)
 		case TransactionServiceCommitTransactionProcedure:
 			transactionServiceCommitTransactionHandler.ServeHTTP(w, r)
+		case TransactionServiceCompileIntentProcedure:
+			transactionServiceCompileIntentHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -135,4 +160,8 @@ func (UnimplementedTransactionServiceHandler) ValidateTransaction(context.Contex
 
 func (UnimplementedTransactionServiceHandler) CommitTransaction(context.Context, *connect.Request[v1.CommitTransactionRequest]) (*connect.Response[v1.CommitTransactionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TransactionService.CommitTransaction is not implemented"))
+}
+
+func (UnimplementedTransactionServiceHandler) CompileIntent(context.Context, *connect.Request[v1.CompileIntentRequest]) (*connect.Response[v1.CompileIntentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TransactionService.CompileIntent is not implemented"))
 }

@@ -80,6 +80,107 @@ func (ActivityStatus) EnumDescriptor() ([]byte, []int) {
 	return file_ark_v1_activity_proto_rawDescGZIP(), []int{0}
 }
 
+type SnapshotDiffState int32
+
+const (
+	SnapshotDiffState_SNAPSHOT_DIFF_STATE_UNSPECIFIED    SnapshotDiffState = 0
+	SnapshotDiffState_SNAPSHOT_DIFF_STATE_UNCHANGED      SnapshotDiffState = 1
+	SnapshotDiffState_SNAPSHOT_DIFF_STATE_MODIFIED_SINCE SnapshotDiffState = 2
+	SnapshotDiffState_SNAPSHOT_DIFF_STATE_DELETED_SINCE  SnapshotDiffState = 3
+)
+
+// Enum value maps for SnapshotDiffState.
+var (
+	SnapshotDiffState_name = map[int32]string{
+		0: "SNAPSHOT_DIFF_STATE_UNSPECIFIED",
+		1: "SNAPSHOT_DIFF_STATE_UNCHANGED",
+		2: "SNAPSHOT_DIFF_STATE_MODIFIED_SINCE",
+		3: "SNAPSHOT_DIFF_STATE_DELETED_SINCE",
+	}
+	SnapshotDiffState_value = map[string]int32{
+		"SNAPSHOT_DIFF_STATE_UNSPECIFIED":    0,
+		"SNAPSHOT_DIFF_STATE_UNCHANGED":      1,
+		"SNAPSHOT_DIFF_STATE_MODIFIED_SINCE": 2,
+		"SNAPSHOT_DIFF_STATE_DELETED_SINCE":  3,
+	}
+)
+
+func (x SnapshotDiffState) Enum() *SnapshotDiffState {
+	p := new(SnapshotDiffState)
+	*p = x
+	return p
+}
+
+func (x SnapshotDiffState) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SnapshotDiffState) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_activity_proto_enumTypes[1].Descriptor()
+}
+
+func (SnapshotDiffState) Type() protoreflect.EnumType {
+	return &file_ark_v1_activity_proto_enumTypes[1]
+}
+
+func (x SnapshotDiffState) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SnapshotDiffState.Descriptor instead.
+func (SnapshotDiffState) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{1}
+}
+
+type CherryPickRestoreAction int32
+
+const (
+	CherryPickRestoreAction_CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED CherryPickRestoreAction = 0
+	CherryPickRestoreAction_CHERRY_PICK_RESTORE_ACTION_CREATE      CherryPickRestoreAction = 1
+	CherryPickRestoreAction_CHERRY_PICK_RESTORE_ACTION_UPDATE      CherryPickRestoreAction = 2
+)
+
+// Enum value maps for CherryPickRestoreAction.
+var (
+	CherryPickRestoreAction_name = map[int32]string{
+		0: "CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED",
+		1: "CHERRY_PICK_RESTORE_ACTION_CREATE",
+		2: "CHERRY_PICK_RESTORE_ACTION_UPDATE",
+	}
+	CherryPickRestoreAction_value = map[string]int32{
+		"CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED": 0,
+		"CHERRY_PICK_RESTORE_ACTION_CREATE":      1,
+		"CHERRY_PICK_RESTORE_ACTION_UPDATE":      2,
+	}
+)
+
+func (x CherryPickRestoreAction) Enum() *CherryPickRestoreAction {
+	p := new(CherryPickRestoreAction)
+	*p = x
+	return p
+}
+
+func (x CherryPickRestoreAction) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CherryPickRestoreAction) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_activity_proto_enumTypes[2].Descriptor()
+}
+
+func (CherryPickRestoreAction) Type() protoreflect.EnumType {
+	return &file_ark_v1_activity_proto_enumTypes[2]
+}
+
+func (x CherryPickRestoreAction) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CherryPickRestoreAction.Descriptor instead.
+func (CherryPickRestoreAction) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{2}
+}
+
 type FieldDelta struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Field         string                 `protobuf:"bytes,1,opt,name=field,proto3" json:"field,omitempty"`
@@ -987,6 +1088,9 @@ type ResourceStateEntry struct {
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	Relations     *ResourceRelations     `protobuf:"bytes,4,opt,name=relations,proto3" json:"relations,omitempty"`
 	Summary       string                 `protobuf:"bytes,5,opt,name=summary,proto3" json:"summary,omitempty"`
+	DiffVsHead    SnapshotDiffState      `protobuf:"varint,6,opt,name=diff_vs_head,json=diffVsHead,proto3,enum=ark.v1.SnapshotDiffState" json:"diff_vs_head,omitempty"`
+	Attributes    map[string]string      `protobuf:"bytes,7,rep,name=attributes,proto3" json:"attributes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DeltasVsHead  []*FieldDelta          `protobuf:"bytes,8,rep,name=deltas_vs_head,json=deltasVsHead,proto3" json:"deltas_vs_head,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1056,12 +1160,37 @@ func (x *ResourceStateEntry) GetSummary() string {
 	return ""
 }
 
+func (x *ResourceStateEntry) GetDiffVsHead() SnapshotDiffState {
+	if x != nil {
+		return x.DiffVsHead
+	}
+	return SnapshotDiffState_SNAPSHOT_DIFF_STATE_UNSPECIFIED
+}
+
+func (x *ResourceStateEntry) GetAttributes() map[string]string {
+	if x != nil {
+		return x.Attributes
+	}
+	return nil
+}
+
+func (x *ResourceStateEntry) GetDeltasVsHead() []*FieldDelta {
+	if x != nil {
+		return x.DeltasVsHead
+	}
+	return nil
+}
+
 type GetRevisionSnapshotResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RevisionId    string                 `protobuf:"bytes,1,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
-	Resources     []*ResourceStateEntry  `protobuf:"bytes,2,rep,name=resources,proto3" json:"resources,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	RevisionId     string                 `protobuf:"bytes,1,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	Resources      []*ResourceStateEntry  `protobuf:"bytes,2,rep,name=resources,proto3" json:"resources,omitempty"`
+	CommittedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=committed_at,json=committedAt,proto3" json:"committed_at,omitempty"`
+	Title          string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Actor          string                 `protobuf:"bytes,5,opt,name=actor,proto3" json:"actor,omitempty"`
+	HeadRevisionId string                 `protobuf:"bytes,6,opt,name=head_revision_id,json=headRevisionId,proto3" json:"head_revision_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetRevisionSnapshotResponse) Reset() {
@@ -1104,6 +1233,398 @@ func (x *GetRevisionSnapshotResponse) GetRevisionId() string {
 func (x *GetRevisionSnapshotResponse) GetResources() []*ResourceStateEntry {
 	if x != nil {
 		return x.Resources
+	}
+	return nil
+}
+
+func (x *GetRevisionSnapshotResponse) GetCommittedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CommittedAt
+	}
+	return nil
+}
+
+func (x *GetRevisionSnapshotResponse) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *GetRevisionSnapshotResponse) GetActor() string {
+	if x != nil {
+		return x.Actor
+	}
+	return ""
+}
+
+func (x *GetRevisionSnapshotResponse) GetHeadRevisionId() string {
+	if x != nil {
+		return x.HeadRevisionId
+	}
+	return ""
+}
+
+type CherryPickImpact struct {
+	state            protoimpl.MessageState  `protogen:"open.v1"`
+	SourceRevisionId string                  `protobuf:"bytes,1,opt,name=source_revision_id,json=sourceRevisionId,proto3" json:"source_revision_id,omitempty"`
+	HeadRevisionId   string                  `protobuf:"bytes,2,opt,name=head_revision_id,json=headRevisionId,proto3" json:"head_revision_id,omitempty"`
+	ResourceKind     string                  `protobuf:"bytes,3,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	TargetName       string                  `protobuf:"bytes,4,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	RestoreAction    CherryPickRestoreAction `protobuf:"varint,5,opt,name=restore_action,json=restoreAction,proto3,enum=ark.v1.CherryPickRestoreAction" json:"restore_action,omitempty"`
+	Deltas           []*FieldDelta           `protobuf:"bytes,6,rep,name=deltas,proto3" json:"deltas,omitempty"`
+	Effects          []string                `protobuf:"bytes,7,rep,name=effects,proto3" json:"effects,omitempty"`
+	SafeDryRunPassed bool                    `protobuf:"varint,8,opt,name=safe_dry_run_passed,json=safeDryRunPassed,proto3" json:"safe_dry_run_passed,omitempty"`
+	ConflictCode     string                  `protobuf:"bytes,9,opt,name=conflict_code,json=conflictCode,proto3" json:"conflict_code,omitempty"`
+	BlockerReason    string                  `protobuf:"bytes,10,opt,name=blocker_reason,json=blockerReason,proto3" json:"blocker_reason,omitempty"`
+	Timing           *ValidationTiming       `protobuf:"bytes,11,opt,name=timing,proto3" json:"timing,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CherryPickImpact) Reset() {
+	*x = CherryPickImpact{}
+	mi := &file_ark_v1_activity_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CherryPickImpact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CherryPickImpact) ProtoMessage() {}
+
+func (x *CherryPickImpact) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CherryPickImpact.ProtoReflect.Descriptor instead.
+func (*CherryPickImpact) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *CherryPickImpact) GetSourceRevisionId() string {
+	if x != nil {
+		return x.SourceRevisionId
+	}
+	return ""
+}
+
+func (x *CherryPickImpact) GetHeadRevisionId() string {
+	if x != nil {
+		return x.HeadRevisionId
+	}
+	return ""
+}
+
+func (x *CherryPickImpact) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *CherryPickImpact) GetTargetName() string {
+	if x != nil {
+		return x.TargetName
+	}
+	return ""
+}
+
+func (x *CherryPickImpact) GetRestoreAction() CherryPickRestoreAction {
+	if x != nil {
+		return x.RestoreAction
+	}
+	return CherryPickRestoreAction_CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED
+}
+
+func (x *CherryPickImpact) GetDeltas() []*FieldDelta {
+	if x != nil {
+		return x.Deltas
+	}
+	return nil
+}
+
+func (x *CherryPickImpact) GetEffects() []string {
+	if x != nil {
+		return x.Effects
+	}
+	return nil
+}
+
+func (x *CherryPickImpact) GetSafeDryRunPassed() bool {
+	if x != nil {
+		return x.SafeDryRunPassed
+	}
+	return false
+}
+
+func (x *CherryPickImpact) GetConflictCode() string {
+	if x != nil {
+		return x.ConflictCode
+	}
+	return ""
+}
+
+func (x *CherryPickImpact) GetBlockerReason() string {
+	if x != nil {
+		return x.BlockerReason
+	}
+	return ""
+}
+
+func (x *CherryPickImpact) GetTiming() *ValidationTiming {
+	if x != nil {
+		return x.Timing
+	}
+	return nil
+}
+
+type SimulateCherryPickRestoreRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TenantId         string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	SourceRevisionId string                 `protobuf:"bytes,2,opt,name=source_revision_id,json=sourceRevisionId,proto3" json:"source_revision_id,omitempty"`
+	ResourceKind     string                 `protobuf:"bytes,3,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	TargetName       string                 `protobuf:"bytes,4,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SimulateCherryPickRestoreRequest) Reset() {
+	*x = SimulateCherryPickRestoreRequest{}
+	mi := &file_ark_v1_activity_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SimulateCherryPickRestoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SimulateCherryPickRestoreRequest) ProtoMessage() {}
+
+func (x *SimulateCherryPickRestoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SimulateCherryPickRestoreRequest.ProtoReflect.Descriptor instead.
+func (*SimulateCherryPickRestoreRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *SimulateCherryPickRestoreRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *SimulateCherryPickRestoreRequest) GetSourceRevisionId() string {
+	if x != nil {
+		return x.SourceRevisionId
+	}
+	return ""
+}
+
+func (x *SimulateCherryPickRestoreRequest) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *SimulateCherryPickRestoreRequest) GetTargetName() string {
+	if x != nil {
+		return x.TargetName
+	}
+	return ""
+}
+
+type SimulateCherryPickRestoreResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Impact        *CherryPickImpact      `protobuf:"bytes,1,opt,name=impact,proto3" json:"impact,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SimulateCherryPickRestoreResponse) Reset() {
+	*x = SimulateCherryPickRestoreResponse{}
+	mi := &file_ark_v1_activity_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SimulateCherryPickRestoreResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SimulateCherryPickRestoreResponse) ProtoMessage() {}
+
+func (x *SimulateCherryPickRestoreResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SimulateCherryPickRestoreResponse.ProtoReflect.Descriptor instead.
+func (*SimulateCherryPickRestoreResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SimulateCherryPickRestoreResponse) GetImpact() *CherryPickImpact {
+	if x != nil {
+		return x.Impact
+	}
+	return nil
+}
+
+type ExecuteCherryPickRestoreRequest struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	TenantId               string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	SourceRevisionId       string                 `protobuf:"bytes,2,opt,name=source_revision_id,json=sourceRevisionId,proto3" json:"source_revision_id,omitempty"`
+	ExpectedHeadRevisionId string                 `protobuf:"bytes,3,opt,name=expected_head_revision_id,json=expectedHeadRevisionId,proto3" json:"expected_head_revision_id,omitempty"`
+	ResourceKind           string                 `protobuf:"bytes,4,opt,name=resource_kind,json=resourceKind,proto3" json:"resource_kind,omitempty"`
+	TargetName             string                 `protobuf:"bytes,5,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ExecuteCherryPickRestoreRequest) Reset() {
+	*x = ExecuteCherryPickRestoreRequest{}
+	mi := &file_ark_v1_activity_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteCherryPickRestoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteCherryPickRestoreRequest) ProtoMessage() {}
+
+func (x *ExecuteCherryPickRestoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteCherryPickRestoreRequest.ProtoReflect.Descriptor instead.
+func (*ExecuteCherryPickRestoreRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ExecuteCherryPickRestoreRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *ExecuteCherryPickRestoreRequest) GetSourceRevisionId() string {
+	if x != nil {
+		return x.SourceRevisionId
+	}
+	return ""
+}
+
+func (x *ExecuteCherryPickRestoreRequest) GetExpectedHeadRevisionId() string {
+	if x != nil {
+		return x.ExpectedHeadRevisionId
+	}
+	return ""
+}
+
+func (x *ExecuteCherryPickRestoreRequest) GetResourceKind() string {
+	if x != nil {
+		return x.ResourceKind
+	}
+	return ""
+}
+
+func (x *ExecuteCherryPickRestoreRequest) GetTargetName() string {
+	if x != nil {
+		return x.TargetName
+	}
+	return ""
+}
+
+type ExecuteCherryPickRestoreResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RestoreEvent  *ActivityEvent         `protobuf:"bytes,1,opt,name=restore_event,json=restoreEvent,proto3" json:"restore_event,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExecuteCherryPickRestoreResponse) Reset() {
+	*x = ExecuteCherryPickRestoreResponse{}
+	mi := &file_ark_v1_activity_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecuteCherryPickRestoreResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecuteCherryPickRestoreResponse) ProtoMessage() {}
+
+func (x *ExecuteCherryPickRestoreResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_activity_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecuteCherryPickRestoreResponse.ProtoReflect.Descriptor instead.
+func (*ExecuteCherryPickRestoreResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_activity_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ExecuteCherryPickRestoreResponse) GetRestoreEvent() *ActivityEvent {
+	if x != nil {
+		return x.RestoreEvent
+	}
+	return nil
+}
+
+func (x *ExecuteCherryPickRestoreResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
 	}
 	return nil
 }
@@ -1186,30 +1707,86 @@ const file_ark_v1_activity_proto_rawDesc = "" +
 	"\x1aGetRevisionSnapshotRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1f\n" +
 	"\vrevision_id\x18\x02 \x01(\tR\n" +
-	"revisionId\"\x9f\x01\n" +
+	"revisionId\"\xa1\x03\n" +
 	"\x12ResourceStateEntry\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x127\n" +
 	"\trelations\x18\x04 \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\x12\x18\n" +
-	"\asummary\x18\x05 \x01(\tR\asummary\"x\n" +
+	"\asummary\x18\x05 \x01(\tR\asummary\x12;\n" +
+	"\fdiff_vs_head\x18\x06 \x01(\x0e2\x19.ark.v1.SnapshotDiffStateR\n" +
+	"diffVsHead\x12J\n" +
+	"\n" +
+	"attributes\x18\a \x03(\v2*.ark.v1.ResourceStateEntry.AttributesEntryR\n" +
+	"attributes\x128\n" +
+	"\x0edeltas_vs_head\x18\b \x03(\v2\x12.ark.v1.FieldDeltaR\fdeltasVsHead\x1a=\n" +
+	"\x0fAttributesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x8d\x02\n" +
 	"\x1bGetRevisionSnapshotResponse\x12\x1f\n" +
 	"\vrevision_id\x18\x01 \x01(\tR\n" +
 	"revisionId\x128\n" +
-	"\tresources\x18\x02 \x03(\v2\x1a.ark.v1.ResourceStateEntryR\tresources*\xd1\x01\n" +
+	"\tresources\x18\x02 \x03(\v2\x1a.ark.v1.ResourceStateEntryR\tresources\x12=\n" +
+	"\fcommitted_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vcommittedAt\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12\x14\n" +
+	"\x05actor\x18\x05 \x01(\tR\x05actor\x12(\n" +
+	"\x10head_revision_id\x18\x06 \x01(\tR\x0eheadRevisionId\"\xeb\x03\n" +
+	"\x10CherryPickImpact\x12,\n" +
+	"\x12source_revision_id\x18\x01 \x01(\tR\x10sourceRevisionId\x12(\n" +
+	"\x10head_revision_id\x18\x02 \x01(\tR\x0eheadRevisionId\x12#\n" +
+	"\rresource_kind\x18\x03 \x01(\tR\fresourceKind\x12\x1f\n" +
+	"\vtarget_name\x18\x04 \x01(\tR\n" +
+	"targetName\x12F\n" +
+	"\x0erestore_action\x18\x05 \x01(\x0e2\x1f.ark.v1.CherryPickRestoreActionR\rrestoreAction\x12*\n" +
+	"\x06deltas\x18\x06 \x03(\v2\x12.ark.v1.FieldDeltaR\x06deltas\x12\x18\n" +
+	"\aeffects\x18\a \x03(\tR\aeffects\x12-\n" +
+	"\x13safe_dry_run_passed\x18\b \x01(\bR\x10safeDryRunPassed\x12#\n" +
+	"\rconflict_code\x18\t \x01(\tR\fconflictCode\x12%\n" +
+	"\x0eblocker_reason\x18\n" +
+	" \x01(\tR\rblockerReason\x120\n" +
+	"\x06timing\x18\v \x01(\v2\x18.ark.v1.ValidationTimingR\x06timing\"\xb3\x01\n" +
+	" SimulateCherryPickRestoreRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12,\n" +
+	"\x12source_revision_id\x18\x02 \x01(\tR\x10sourceRevisionId\x12#\n" +
+	"\rresource_kind\x18\x03 \x01(\tR\fresourceKind\x12\x1f\n" +
+	"\vtarget_name\x18\x04 \x01(\tR\n" +
+	"targetName\"U\n" +
+	"!SimulateCherryPickRestoreResponse\x120\n" +
+	"\x06impact\x18\x01 \x01(\v2\x18.ark.v1.CherryPickImpactR\x06impact\"\xed\x01\n" +
+	"\x1fExecuteCherryPickRestoreRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12,\n" +
+	"\x12source_revision_id\x18\x02 \x01(\tR\x10sourceRevisionId\x129\n" +
+	"\x19expected_head_revision_id\x18\x03 \x01(\tR\x16expectedHeadRevisionId\x12#\n" +
+	"\rresource_kind\x18\x04 \x01(\tR\fresourceKind\x12\x1f\n" +
+	"\vtarget_name\x18\x05 \x01(\tR\n" +
+	"targetName\"\x91\x01\n" +
+	" ExecuteCherryPickRestoreResponse\x12:\n" +
+	"\rrestore_event\x18\x01 \x01(\v2\x15.ark.v1.ActivityEventR\frestoreEvent\x121\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt*\xd1\x01\n" +
 	"\x0eActivityStatus\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17ACTIVITY_STATUS_APPLIED\x10\x01\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_RECONCILING\x10\x02\x12!\n" +
 	"\x1dACTIVITY_STATUS_AUTO_REVERTED\x10\x03\x12\x1f\n" +
 	"\x1bACTIVITY_STATUS_ROLLED_BACK\x10\x04\x12\x1c\n" +
-	"\x18ACTIVITY_STATUS_DEGRADED\x10\x052\x8b\x04\n" +
+	"\x18ACTIVITY_STATUS_DEGRADED\x10\x05*\xaa\x01\n" +
+	"\x11SnapshotDiffState\x12#\n" +
+	"\x1fSNAPSHOT_DIFF_STATE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dSNAPSHOT_DIFF_STATE_UNCHANGED\x10\x01\x12&\n" +
+	"\"SNAPSHOT_DIFF_STATE_MODIFIED_SINCE\x10\x02\x12%\n" +
+	"!SNAPSHOT_DIFF_STATE_DELETED_SINCE\x10\x03*\x93\x01\n" +
+	"\x17CherryPickRestoreAction\x12*\n" +
+	"&CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED\x10\x00\x12%\n" +
+	"!CHERRY_PICK_RESTORE_ACTION_CREATE\x10\x01\x12%\n" +
+	"!CHERRY_PICK_RESTORE_ACTION_UPDATE\x10\x022\xec\x05\n" +
 	"\x0fActivityService\x12O\n" +
 	"\x0eListActivities\x12\x1d.ark.v1.ListActivitiesRequest\x1a\x1e.ark.v1.ListActivitiesResponse\x12F\n" +
 	"\vGetActivity\x12\x1a.ark.v1.GetActivityRequest\x1a\x1b.ark.v1.GetActivityResponse\x12U\n" +
 	"\x10SimulateRollback\x12\x1f.ark.v1.SimulateRollbackRequest\x1a .ark.v1.SimulateRollbackResponse\x12R\n" +
 	"\x0fExecuteRollback\x12\x1e.ark.v1.ExecuteRollbackRequest\x1a\x1f.ark.v1.ExecuteRollbackResponse\x12^\n" +
-	"\x13GetRevisionSnapshot\x12\".ark.v1.GetRevisionSnapshotRequest\x1a#.ark.v1.GetRevisionSnapshotResponse\x12T\n" +
+	"\x13GetRevisionSnapshot\x12\".ark.v1.GetRevisionSnapshotRequest\x1a#.ark.v1.GetRevisionSnapshotResponse\x12p\n" +
+	"\x19SimulateCherryPickRestore\x12(.ark.v1.SimulateCherryPickRestoreRequest\x1a).ark.v1.SimulateCherryPickRestoreResponse\x12m\n" +
+	"\x18ExecuteCherryPickRestore\x12'.ark.v1.ExecuteCherryPickRestoreRequest\x1a(.ark.v1.ExecuteCherryPickRestoreResponse\x12T\n" +
 	"\x0fWatchActivities\x12\x1e.ark.v1.WatchActivitiesRequest\x1a\x1f.ark.v1.WatchActivitiesResponse0\x01B\x8b\x01\n" +
 	"\n" +
 	"com.ark.v1B\rActivityProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
@@ -1226,66 +1803,89 @@ func file_ark_v1_activity_proto_rawDescGZIP() []byte {
 	return file_ark_v1_activity_proto_rawDescData
 }
 
-var file_ark_v1_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_ark_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_ark_v1_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_ark_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_ark_v1_activity_proto_goTypes = []any{
-	(ActivityStatus)(0),                 // 0: ark.v1.ActivityStatus
-	(*FieldDelta)(nil),                  // 1: ark.v1.FieldDelta
-	(*ActionItem)(nil),                  // 2: ark.v1.ActionItem
-	(*ActivityEvent)(nil),               // 3: ark.v1.ActivityEvent
-	(*RollbackImpact)(nil),              // 4: ark.v1.RollbackImpact
-	(*ListActivitiesRequest)(nil),       // 5: ark.v1.ListActivitiesRequest
-	(*ListActivitiesResponse)(nil),      // 6: ark.v1.ListActivitiesResponse
-	(*GetActivityRequest)(nil),          // 7: ark.v1.GetActivityRequest
-	(*GetActivityResponse)(nil),         // 8: ark.v1.GetActivityResponse
-	(*SimulateRollbackRequest)(nil),     // 9: ark.v1.SimulateRollbackRequest
-	(*SimulateRollbackResponse)(nil),    // 10: ark.v1.SimulateRollbackResponse
-	(*ExecuteRollbackRequest)(nil),      // 11: ark.v1.ExecuteRollbackRequest
-	(*ExecuteRollbackResponse)(nil),     // 12: ark.v1.ExecuteRollbackResponse
-	(*WatchActivitiesRequest)(nil),      // 13: ark.v1.WatchActivitiesRequest
-	(*WatchActivitiesResponse)(nil),     // 14: ark.v1.WatchActivitiesResponse
-	(*GetRevisionSnapshotRequest)(nil),  // 15: ark.v1.GetRevisionSnapshotRequest
-	(*ResourceStateEntry)(nil),          // 16: ark.v1.ResourceStateEntry
-	(*GetRevisionSnapshotResponse)(nil), // 17: ark.v1.GetRevisionSnapshotResponse
-	(ActionType)(0),                     // 18: ark.v1.ActionType
-	(*ValidationTiming)(nil),            // 19: ark.v1.ValidationTiming
-	(*timestamppb.Timestamp)(nil),       // 20: google.protobuf.Timestamp
-	(*RevisionRef)(nil),                 // 21: ark.v1.RevisionRef
-	(*ResourceRelations)(nil),           // 22: ark.v1.ResourceRelations
+	(ActivityStatus)(0),                       // 0: ark.v1.ActivityStatus
+	(SnapshotDiffState)(0),                    // 1: ark.v1.SnapshotDiffState
+	(CherryPickRestoreAction)(0),              // 2: ark.v1.CherryPickRestoreAction
+	(*FieldDelta)(nil),                        // 3: ark.v1.FieldDelta
+	(*ActionItem)(nil),                        // 4: ark.v1.ActionItem
+	(*ActivityEvent)(nil),                     // 5: ark.v1.ActivityEvent
+	(*RollbackImpact)(nil),                    // 6: ark.v1.RollbackImpact
+	(*ListActivitiesRequest)(nil),             // 7: ark.v1.ListActivitiesRequest
+	(*ListActivitiesResponse)(nil),            // 8: ark.v1.ListActivitiesResponse
+	(*GetActivityRequest)(nil),                // 9: ark.v1.GetActivityRequest
+	(*GetActivityResponse)(nil),               // 10: ark.v1.GetActivityResponse
+	(*SimulateRollbackRequest)(nil),           // 11: ark.v1.SimulateRollbackRequest
+	(*SimulateRollbackResponse)(nil),          // 12: ark.v1.SimulateRollbackResponse
+	(*ExecuteRollbackRequest)(nil),            // 13: ark.v1.ExecuteRollbackRequest
+	(*ExecuteRollbackResponse)(nil),           // 14: ark.v1.ExecuteRollbackResponse
+	(*WatchActivitiesRequest)(nil),            // 15: ark.v1.WatchActivitiesRequest
+	(*WatchActivitiesResponse)(nil),           // 16: ark.v1.WatchActivitiesResponse
+	(*GetRevisionSnapshotRequest)(nil),        // 17: ark.v1.GetRevisionSnapshotRequest
+	(*ResourceStateEntry)(nil),                // 18: ark.v1.ResourceStateEntry
+	(*GetRevisionSnapshotResponse)(nil),       // 19: ark.v1.GetRevisionSnapshotResponse
+	(*CherryPickImpact)(nil),                  // 20: ark.v1.CherryPickImpact
+	(*SimulateCherryPickRestoreRequest)(nil),  // 21: ark.v1.SimulateCherryPickRestoreRequest
+	(*SimulateCherryPickRestoreResponse)(nil), // 22: ark.v1.SimulateCherryPickRestoreResponse
+	(*ExecuteCherryPickRestoreRequest)(nil),   // 23: ark.v1.ExecuteCherryPickRestoreRequest
+	(*ExecuteCherryPickRestoreResponse)(nil),  // 24: ark.v1.ExecuteCherryPickRestoreResponse
+	nil,                                       // 25: ark.v1.ResourceStateEntry.AttributesEntry
+	(ActionType)(0),                           // 26: ark.v1.ActionType
+	(*ValidationTiming)(nil),                  // 27: ark.v1.ValidationTiming
+	(*timestamppb.Timestamp)(nil),             // 28: google.protobuf.Timestamp
+	(*RevisionRef)(nil),                       // 29: ark.v1.RevisionRef
+	(*ResourceRelations)(nil),                 // 30: ark.v1.ResourceRelations
+	(*MutationReceipt)(nil),                   // 31: ark.v1.MutationReceipt
 }
 var file_ark_v1_activity_proto_depIdxs = []int32{
-	18, // 0: ark.v1.ActionItem.action_type:type_name -> ark.v1.ActionType
-	1,  // 1: ark.v1.ActionItem.deltas:type_name -> ark.v1.FieldDelta
+	26, // 0: ark.v1.ActionItem.action_type:type_name -> ark.v1.ActionType
+	3,  // 1: ark.v1.ActionItem.deltas:type_name -> ark.v1.FieldDelta
 	0,  // 2: ark.v1.ActivityEvent.status:type_name -> ark.v1.ActivityStatus
-	19, // 3: ark.v1.ActivityEvent.timing:type_name -> ark.v1.ValidationTiming
-	2,  // 4: ark.v1.ActivityEvent.actions:type_name -> ark.v1.ActionItem
-	20, // 5: ark.v1.ActivityEvent.occurred_at:type_name -> google.protobuf.Timestamp
-	18, // 6: ark.v1.ListActivitiesRequest.action_filter:type_name -> ark.v1.ActionType
-	3,  // 7: ark.v1.ListActivitiesResponse.events:type_name -> ark.v1.ActivityEvent
-	3,  // 8: ark.v1.GetActivityResponse.event:type_name -> ark.v1.ActivityEvent
-	4,  // 9: ark.v1.SimulateRollbackResponse.impact:type_name -> ark.v1.RollbackImpact
-	3,  // 10: ark.v1.ExecuteRollbackResponse.rollback_event:type_name -> ark.v1.ActivityEvent
-	21, // 11: ark.v1.ExecuteRollbackResponse.revision:type_name -> ark.v1.RevisionRef
-	3,  // 12: ark.v1.WatchActivitiesResponse.event:type_name -> ark.v1.ActivityEvent
-	22, // 13: ark.v1.ResourceStateEntry.relations:type_name -> ark.v1.ResourceRelations
-	16, // 14: ark.v1.GetRevisionSnapshotResponse.resources:type_name -> ark.v1.ResourceStateEntry
-	5,  // 15: ark.v1.ActivityService.ListActivities:input_type -> ark.v1.ListActivitiesRequest
-	7,  // 16: ark.v1.ActivityService.GetActivity:input_type -> ark.v1.GetActivityRequest
-	9,  // 17: ark.v1.ActivityService.SimulateRollback:input_type -> ark.v1.SimulateRollbackRequest
-	11, // 18: ark.v1.ActivityService.ExecuteRollback:input_type -> ark.v1.ExecuteRollbackRequest
-	15, // 19: ark.v1.ActivityService.GetRevisionSnapshot:input_type -> ark.v1.GetRevisionSnapshotRequest
-	13, // 20: ark.v1.ActivityService.WatchActivities:input_type -> ark.v1.WatchActivitiesRequest
-	6,  // 21: ark.v1.ActivityService.ListActivities:output_type -> ark.v1.ListActivitiesResponse
-	8,  // 22: ark.v1.ActivityService.GetActivity:output_type -> ark.v1.GetActivityResponse
-	10, // 23: ark.v1.ActivityService.SimulateRollback:output_type -> ark.v1.SimulateRollbackResponse
-	12, // 24: ark.v1.ActivityService.ExecuteRollback:output_type -> ark.v1.ExecuteRollbackResponse
-	17, // 25: ark.v1.ActivityService.GetRevisionSnapshot:output_type -> ark.v1.GetRevisionSnapshotResponse
-	14, // 26: ark.v1.ActivityService.WatchActivities:output_type -> ark.v1.WatchActivitiesResponse
-	21, // [21:27] is the sub-list for method output_type
-	15, // [15:21] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	27, // 3: ark.v1.ActivityEvent.timing:type_name -> ark.v1.ValidationTiming
+	4,  // 4: ark.v1.ActivityEvent.actions:type_name -> ark.v1.ActionItem
+	28, // 5: ark.v1.ActivityEvent.occurred_at:type_name -> google.protobuf.Timestamp
+	26, // 6: ark.v1.ListActivitiesRequest.action_filter:type_name -> ark.v1.ActionType
+	5,  // 7: ark.v1.ListActivitiesResponse.events:type_name -> ark.v1.ActivityEvent
+	5,  // 8: ark.v1.GetActivityResponse.event:type_name -> ark.v1.ActivityEvent
+	6,  // 9: ark.v1.SimulateRollbackResponse.impact:type_name -> ark.v1.RollbackImpact
+	5,  // 10: ark.v1.ExecuteRollbackResponse.rollback_event:type_name -> ark.v1.ActivityEvent
+	29, // 11: ark.v1.ExecuteRollbackResponse.revision:type_name -> ark.v1.RevisionRef
+	5,  // 12: ark.v1.WatchActivitiesResponse.event:type_name -> ark.v1.ActivityEvent
+	30, // 13: ark.v1.ResourceStateEntry.relations:type_name -> ark.v1.ResourceRelations
+	1,  // 14: ark.v1.ResourceStateEntry.diff_vs_head:type_name -> ark.v1.SnapshotDiffState
+	25, // 15: ark.v1.ResourceStateEntry.attributes:type_name -> ark.v1.ResourceStateEntry.AttributesEntry
+	3,  // 16: ark.v1.ResourceStateEntry.deltas_vs_head:type_name -> ark.v1.FieldDelta
+	18, // 17: ark.v1.GetRevisionSnapshotResponse.resources:type_name -> ark.v1.ResourceStateEntry
+	28, // 18: ark.v1.GetRevisionSnapshotResponse.committed_at:type_name -> google.protobuf.Timestamp
+	2,  // 19: ark.v1.CherryPickImpact.restore_action:type_name -> ark.v1.CherryPickRestoreAction
+	3,  // 20: ark.v1.CherryPickImpact.deltas:type_name -> ark.v1.FieldDelta
+	27, // 21: ark.v1.CherryPickImpact.timing:type_name -> ark.v1.ValidationTiming
+	20, // 22: ark.v1.SimulateCherryPickRestoreResponse.impact:type_name -> ark.v1.CherryPickImpact
+	5,  // 23: ark.v1.ExecuteCherryPickRestoreResponse.restore_event:type_name -> ark.v1.ActivityEvent
+	31, // 24: ark.v1.ExecuteCherryPickRestoreResponse.receipt:type_name -> ark.v1.MutationReceipt
+	7,  // 25: ark.v1.ActivityService.ListActivities:input_type -> ark.v1.ListActivitiesRequest
+	9,  // 26: ark.v1.ActivityService.GetActivity:input_type -> ark.v1.GetActivityRequest
+	11, // 27: ark.v1.ActivityService.SimulateRollback:input_type -> ark.v1.SimulateRollbackRequest
+	13, // 28: ark.v1.ActivityService.ExecuteRollback:input_type -> ark.v1.ExecuteRollbackRequest
+	17, // 29: ark.v1.ActivityService.GetRevisionSnapshot:input_type -> ark.v1.GetRevisionSnapshotRequest
+	21, // 30: ark.v1.ActivityService.SimulateCherryPickRestore:input_type -> ark.v1.SimulateCherryPickRestoreRequest
+	23, // 31: ark.v1.ActivityService.ExecuteCherryPickRestore:input_type -> ark.v1.ExecuteCherryPickRestoreRequest
+	15, // 32: ark.v1.ActivityService.WatchActivities:input_type -> ark.v1.WatchActivitiesRequest
+	8,  // 33: ark.v1.ActivityService.ListActivities:output_type -> ark.v1.ListActivitiesResponse
+	10, // 34: ark.v1.ActivityService.GetActivity:output_type -> ark.v1.GetActivityResponse
+	12, // 35: ark.v1.ActivityService.SimulateRollback:output_type -> ark.v1.SimulateRollbackResponse
+	14, // 36: ark.v1.ActivityService.ExecuteRollback:output_type -> ark.v1.ExecuteRollbackResponse
+	19, // 37: ark.v1.ActivityService.GetRevisionSnapshot:output_type -> ark.v1.GetRevisionSnapshotResponse
+	22, // 38: ark.v1.ActivityService.SimulateCherryPickRestore:output_type -> ark.v1.SimulateCherryPickRestoreResponse
+	24, // 39: ark.v1.ActivityService.ExecuteCherryPickRestore:output_type -> ark.v1.ExecuteCherryPickRestoreResponse
+	16, // 40: ark.v1.ActivityService.WatchActivities:output_type -> ark.v1.WatchActivitiesResponse
+	33, // [33:41] is the sub-list for method output_type
+	25, // [25:33] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_activity_proto_init() }
@@ -1299,8 +1899,8 @@ func file_ark_v1_activity_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_activity_proto_rawDesc), len(file_ark_v1_activity_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   17,
+			NumEnums:      3,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -3,6 +3,8 @@ syntax = "proto3";
 package ark.v1;
 
 import "ark/v1/common.proto";
+import "ark/v1/transaction.proto";
+import "ark/v1/workload.proto";
 
 enum RuleDirection {
   RULE_DIRECTION_UNSPECIFIED = 0;
@@ -62,6 +64,7 @@ message TopologyNode {
   string secondary_addr = 5;
   string status = 6;
   map<string, string> metadata = 7;
+  ResourceRelations relations = 8;
 }
 
 message TopologyEdge {
@@ -69,6 +72,8 @@ message TopologyEdge {
   string source_id = 2;
   string target_id = 3;
   string label = 4;
+  string nic_name = 5;
+  uint32 vlan_id = 6;
 }
 
 message NetworkTopology {
@@ -193,6 +198,75 @@ message WatchTopologyResponse {
   NetworkTopology topology = 1;
 }
 
+enum TraceVerdict {
+  TRACE_VERDICT_UNSPECIFIED = 0;
+  TRACE_VERDICT_ALLOW = 1;
+  TRACE_VERDICT_DROP = 2;
+  TRACE_VERDICT_REJECT = 3;
+  TRACE_VERDICT_REDIRECT_SNAT = 4;
+  TRACE_VERDICT_UNREACHABLE = 5;
+}
+
+enum TraceHopKind {
+  TRACE_HOP_KIND_UNSPECIFIED = 0;
+  TRACE_HOP_KIND_SOURCE_PORT = 1;
+  TRACE_HOP_KIND_LOGICAL_SWITCH = 2;
+  TRACE_HOP_KIND_ACL = 3;
+  TRACE_HOP_KIND_LOGICAL_ROUTER = 4;
+  TRACE_HOP_KIND_NAT_GATEWAY = 5;
+  TRACE_HOP_KIND_DESTINATION_PORT = 6;
+  TRACE_HOP_KIND_PHYSICAL_UPLINK = 7;
+}
+
+message TraceHop {
+  uint32 index = 1;
+  TraceHopKind kind = 2;
+  string datapath_name = 3;
+  string node_id = 4;
+  RuleDirection direction = 5;
+  string matched_rule_id = 6;
+  string matched_flow = 7;
+  TraceVerdict verdict = 8;
+  uint32 simulated_latency_us = 9;
+  string detail = 10;
+}
+
+message TracePacketRequest {
+  string tenant_id = 1;
+  string source_workload_id = 2;
+  string source_nic_name = 3;
+  string destination_workload_id = 4;
+  string destination_ip = 5;
+  string protocol = 6;
+  uint32 destination_port = 7;
+}
+
+message TracePacketResponse {
+  TraceVerdict final_verdict = 1;
+  string summary = 2;
+  repeated TraceHop hops = 3;
+  string engine_mode = 4;
+  uint32 duration_ms = 5;
+}
+
+message RewireWorkloadNicRequest {
+  string tenant_id = 1;
+  string workload_id = 2;
+  string nic_name = 3;
+  string target_subnet_id = 4;
+  string ip_address = 5;
+  TransactionMode mode = 6;
+  bool dry_run_only = 7;
+}
+
+message RewireWorkloadNicResponse {
+  Workload workload = 1;
+  string allocated_ip = 2;
+  TransactionOperation staged_operation = 3;
+  ValidateTransactionResponse validation = 4;
+  MutationReceipt receipt = 5;
+}
+
 service NetworkService {
   rpc ListVpcs(ListVpcsRequest) returns (ListVpcsResponse);
   rpc CreateVpc(CreateVpcRequest) returns (CreateVpcResponse);
@@ -205,4 +279,12 @@ service NetworkService {
   rpc ReleaseFloatingIp(ReleaseFloatingIpRequest) returns (ReleaseFloatingIpResponse);
   rpc GetTopology(GetTopologyRequest) returns (GetTopologyResponse);
   rpc WatchTopology(WatchTopologyRequest) returns (stream WatchTopologyResponse);
+}
+
+service NetworkDiagnosticsService {
+  rpc TracePacket(TracePacketRequest) returns (TracePacketResponse);
+}
+
+service PatchBayService {
+  rpc RewireWorkloadNic(RewireWorkloadNicRequest) returns (RewireWorkloadNicResponse);
 }

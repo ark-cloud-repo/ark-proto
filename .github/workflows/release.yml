@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       version:
@@ -20,6 +22,11 @@ jobs:
     steps:
       - name: Checkout ark-proto
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Buf
+        uses: bufbuild/buf-setup-action@v1
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -31,9 +38,17 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Lint and check breaking proto changes
+        run: |
+          buf lint
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch origin "${{ github.base_ref }}"
+            buf breaking --against ".git#branch=origin/${{ github.base_ref }}"
+          fi
+
       - name: Verify generated Go and TypeScript contracts
         run: |
-          cd gen/go && go build ./...
+          cd gen/go && go vet ./... && go test ./... && go build ./...
           cd ../..
           npm ci
           npx tsc -p gen/ts/tsconfig.json

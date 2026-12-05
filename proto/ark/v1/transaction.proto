@@ -44,6 +44,8 @@ message TransactionOperation {
   string tenant_id = 4;
   string target_name = 5;
   google.protobuf.Struct spec = 6;
+  string expected_resource_revision_id = 7;
+  bool partial_nic_rewire = 8;
 }
 
 message OperationValidationResult {
@@ -74,6 +76,8 @@ message CommitTransactionRequest {
   string comment = 2;
   repeated TransactionOperation operations = 3;
   string expected_head_revision_id = 4;
+  string ghost_draft_id = 5;
+  bool ghost_confirmed = 6;
 }
 
 message CommitTransactionResponse {
@@ -97,6 +101,9 @@ message GhostBlueprintPreview {
   string decision_summary = 4;
   repeated string reasoning_tags = 5;
   repeated GhostResourceDiff resource_diffs = 6;
+  string ghost_draft_id = 7;
+  string operations_digest = 8;
+  string head_revision_id = 9;
 }
 
 message CompileIntentRequest {

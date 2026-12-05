@@ -240,15 +240,17 @@ func (DecisionEngineSource) EnumDescriptor() ([]byte, []int) {
 }
 
 type TransactionOperation struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Action        OperationAction        `protobuf:"varint,2,opt,name=action,proto3,enum=ark.v1.OperationAction" json:"action,omitempty"`
-	Kind          ResourceKind           `protobuf:"varint,3,opt,name=kind,proto3,enum=ark.v1.ResourceKind" json:"kind,omitempty"`
-	TenantId      string                 `protobuf:"bytes,4,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	TargetName    string                 `protobuf:"bytes,5,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
-	Spec          *structpb.Struct       `protobuf:"bytes,6,opt,name=spec,proto3" json:"spec,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	OperationId                string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Action                     OperationAction        `protobuf:"varint,2,opt,name=action,proto3,enum=ark.v1.OperationAction" json:"action,omitempty"`
+	Kind                       ResourceKind           `protobuf:"varint,3,opt,name=kind,proto3,enum=ark.v1.ResourceKind" json:"kind,omitempty"`
+	TenantId                   string                 `protobuf:"bytes,4,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	TargetName                 string                 `protobuf:"bytes,5,opt,name=target_name,json=targetName,proto3" json:"target_name,omitempty"`
+	Spec                       *structpb.Struct       `protobuf:"bytes,6,opt,name=spec,proto3" json:"spec,omitempty"`
+	ExpectedResourceRevisionId string                 `protobuf:"bytes,7,opt,name=expected_resource_revision_id,json=expectedResourceRevisionId,proto3" json:"expected_resource_revision_id,omitempty"`
+	PartialNicRewire           bool                   `protobuf:"varint,8,opt,name=partial_nic_rewire,json=partialNicRewire,proto3" json:"partial_nic_rewire,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *TransactionOperation) Reset() {
@@ -321,6 +323,20 @@ func (x *TransactionOperation) GetSpec() *structpb.Struct {
 		return x.Spec
 	}
 	return nil
+}
+
+func (x *TransactionOperation) GetExpectedResourceRevisionId() string {
+	if x != nil {
+		return x.ExpectedResourceRevisionId
+	}
+	return ""
+}
+
+func (x *TransactionOperation) GetPartialNicRewire() bool {
+	if x != nil {
+		return x.PartialNicRewire
+	}
+	return false
 }
 
 type OperationValidationResult struct {
@@ -549,6 +565,8 @@ type CommitTransactionRequest struct {
 	Comment                string                  `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
 	Operations             []*TransactionOperation `protobuf:"bytes,3,rep,name=operations,proto3" json:"operations,omitempty"`
 	ExpectedHeadRevisionId string                  `protobuf:"bytes,4,opt,name=expected_head_revision_id,json=expectedHeadRevisionId,proto3" json:"expected_head_revision_id,omitempty"`
+	GhostDraftId           string                  `protobuf:"bytes,5,opt,name=ghost_draft_id,json=ghostDraftId,proto3" json:"ghost_draft_id,omitempty"`
+	GhostConfirmed         bool                    `protobuf:"varint,6,opt,name=ghost_confirmed,json=ghostConfirmed,proto3" json:"ghost_confirmed,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -609,6 +627,20 @@ func (x *CommitTransactionRequest) GetExpectedHeadRevisionId() string {
 		return x.ExpectedHeadRevisionId
 	}
 	return ""
+}
+
+func (x *CommitTransactionRequest) GetGhostDraftId() string {
+	if x != nil {
+		return x.GhostDraftId
+	}
+	return ""
+}
+
+func (x *CommitTransactionRequest) GetGhostConfirmed() bool {
+	if x != nil {
+		return x.GhostConfirmed
+	}
+	return false
 }
 
 type CommitTransactionResponse struct {
@@ -755,6 +787,9 @@ type GhostBlueprintPreview struct {
 	DecisionSummary      string                 `protobuf:"bytes,4,opt,name=decision_summary,json=decisionSummary,proto3" json:"decision_summary,omitempty"`
 	ReasoningTags        []string               `protobuf:"bytes,5,rep,name=reasoning_tags,json=reasoningTags,proto3" json:"reasoning_tags,omitempty"`
 	ResourceDiffs        []*GhostResourceDiff   `protobuf:"bytes,6,rep,name=resource_diffs,json=resourceDiffs,proto3" json:"resource_diffs,omitempty"`
+	GhostDraftId         string                 `protobuf:"bytes,7,opt,name=ghost_draft_id,json=ghostDraftId,proto3" json:"ghost_draft_id,omitempty"`
+	OperationsDigest     string                 `protobuf:"bytes,8,opt,name=operations_digest,json=operationsDigest,proto3" json:"operations_digest,omitempty"`
+	HeadRevisionId       string                 `protobuf:"bytes,9,opt,name=head_revision_id,json=headRevisionId,proto3" json:"head_revision_id,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -829,6 +864,27 @@ func (x *GhostBlueprintPreview) GetResourceDiffs() []*GhostResourceDiff {
 		return x.ResourceDiffs
 	}
 	return nil
+}
+
+func (x *GhostBlueprintPreview) GetGhostDraftId() string {
+	if x != nil {
+		return x.GhostDraftId
+	}
+	return ""
+}
+
+func (x *GhostBlueprintPreview) GetOperationsDigest() string {
+	if x != nil {
+		return x.OperationsDigest
+	}
+	return ""
+}
+
+func (x *GhostBlueprintPreview) GetHeadRevisionId() string {
+	if x != nil {
+		return x.HeadRevisionId
+	}
+	return ""
 }
 
 type CompileIntentRequest struct {
@@ -987,7 +1043,7 @@ var File_ark_v1_transaction_proto protoreflect.FileDescriptor
 
 const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\n" +
-	"\x18ark/v1/transaction.proto\x12\x06ark.v1\x1a\x15ark/v1/activity.proto\x1a\x13ark/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xff\x01\n" +
+	"\x18ark/v1/transaction.proto\x12\x06ark.v1\x1a\x15ark/v1/activity.proto\x1a\x13ark/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xf0\x02\n" +
 	"\x14TransactionOperation\x12!\n" +
 	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12/\n" +
 	"\x06action\x18\x02 \x01(\x0e2\x17.ark.v1.OperationActionR\x06action\x12(\n" +
@@ -995,7 +1051,9 @@ const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\ttenant_id\x18\x04 \x01(\tR\btenantId\x12\x1f\n" +
 	"\vtarget_name\x18\x05 \x01(\tR\n" +
 	"targetName\x12+\n" +
-	"\x04spec\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x04spec\"\xc6\x01\n" +
+	"\x04spec\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x04spec\x12A\n" +
+	"\x1dexpected_resource_revision_id\x18\a \x01(\tR\x1aexpectedResourceRevisionId\x12,\n" +
+	"\x12partial_nic_rewire\x18\b \x01(\bR\x10partialNicRewire\"\xc6\x01\n" +
 	"\x19OperationValidationResult\x12!\n" +
 	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12\x16\n" +
 	"\x06passed\x18\x02 \x01(\bR\x06passed\x12\x14\n" +
@@ -1015,14 +1073,16 @@ const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\x06timing\x18\x02 \x01(\v2\x18.ark.v1.ValidationTimingR\x06timing\x12;\n" +
 	"\aresults\x18\x03 \x03(\v2!.ark.v1.OperationValidationResultR\aresults\x12.\n" +
 	"\x13execution_order_ids\x18\x04 \x03(\tR\x11executionOrderIds\x12(\n" +
-	"\x10head_revision_id\x18\x05 \x01(\tR\x0eheadRevisionId\"\xda\x01\n" +
+	"\x10head_revision_id\x18\x05 \x01(\tR\x0eheadRevisionId\"\xa9\x02\n" +
 	"\x18CommitTransactionRequest\x12+\n" +
 	"\x04mode\x18\x01 \x01(\x0e2\x17.ark.v1.TransactionModeR\x04mode\x12\x18\n" +
 	"\acomment\x18\x02 \x01(\tR\acomment\x12<\n" +
 	"\n" +
 	"operations\x18\x03 \x03(\v2\x1c.ark.v1.TransactionOperationR\n" +
 	"operations\x129\n" +
-	"\x19expected_head_revision_id\x18\x04 \x01(\tR\x16expectedHeadRevisionId\"\x81\x01\n" +
+	"\x19expected_head_revision_id\x18\x04 \x01(\tR\x16expectedHeadRevisionId\x12$\n" +
+	"\x0eghost_draft_id\x18\x05 \x01(\tR\fghostDraftId\x12'\n" +
+	"\x0fghost_confirmed\x18\x06 \x01(\bR\x0eghostConfirmed\"\x81\x01\n" +
 	"\x19CommitTransactionResponse\x121\n" +
 	"\areceipt\x18\x01 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\x121\n" +
 	"\bactivity\x18\x02 \x01(\v2\x15.ark.v1.ActivityEventR\bactivity\"\x87\x02\n" +
@@ -1033,7 +1093,7 @@ const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\vtarget_name\x18\x04 \x01(\tR\n" +
 	"targetName\x12'\n" +
 	"\x0fpreview_summary\x18\x05 \x01(\tR\x0epreviewSummary\x12*\n" +
-	"\x06deltas\x18\x06 \x03(\v2\x12.ark.v1.FieldDeltaR\x06deltas\"\xa2\x02\n" +
+	"\x06deltas\x18\x06 \x03(\v2\x12.ark.v1.FieldDeltaR\x06deltas\"\x9f\x03\n" +
 	"\x15GhostBlueprintPreview\x12\x1f\n" +
 	"\vstaged_only\x18\x01 \x01(\bR\n" +
 	"stagedOnly\x12\x1f\n" +
@@ -1042,7 +1102,10 @@ const file_ark_v1_transaction_proto_rawDesc = "" +
 	"\x15requires_confirmation\x18\x03 \x01(\bR\x14requiresConfirmation\x12)\n" +
 	"\x10decision_summary\x18\x04 \x01(\tR\x0fdecisionSummary\x12%\n" +
 	"\x0ereasoning_tags\x18\x05 \x03(\tR\rreasoningTags\x12@\n" +
-	"\x0eresource_diffs\x18\x06 \x03(\v2\x19.ark.v1.GhostResourceDiffR\rresourceDiffs\"K\n" +
+	"\x0eresource_diffs\x18\x06 \x03(\v2\x19.ark.v1.GhostResourceDiffR\rresourceDiffs\x12$\n" +
+	"\x0eghost_draft_id\x18\a \x01(\tR\fghostDraftId\x12+\n" +
+	"\x11operations_digest\x18\b \x01(\tR\x10operationsDigest\x12(\n" +
+	"\x10head_revision_id\x18\t \x01(\tR\x0eheadRevisionId\"K\n" +
 	"\x14CompileIntentRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x16\n" +
 	"\x06prompt\x18\x02 \x01(\tR\x06prompt\"\xac\x03\n" +

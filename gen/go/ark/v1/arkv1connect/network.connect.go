@@ -23,6 +23,11 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// NetworkServiceName is the fully-qualified name of the NetworkService service.
 	NetworkServiceName = "ark.v1.NetworkService"
+	// NetworkDiagnosticsServiceName is the fully-qualified name of the NetworkDiagnosticsService
+	// service.
+	NetworkDiagnosticsServiceName = "ark.v1.NetworkDiagnosticsService"
+	// PatchBayServiceName is the fully-qualified name of the PatchBayService service.
+	PatchBayServiceName = "ark.v1.PatchBayService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -65,6 +70,12 @@ const (
 	// NetworkServiceWatchTopologyProcedure is the fully-qualified name of the NetworkService's
 	// WatchTopology RPC.
 	NetworkServiceWatchTopologyProcedure = "/ark.v1.NetworkService/WatchTopology"
+	// NetworkDiagnosticsServiceTracePacketProcedure is the fully-qualified name of the
+	// NetworkDiagnosticsService's TracePacket RPC.
+	NetworkDiagnosticsServiceTracePacketProcedure = "/ark.v1.NetworkDiagnosticsService/TracePacket"
+	// PatchBayServiceRewireWorkloadNicProcedure is the fully-qualified name of the PatchBayService's
+	// RewireWorkloadNic RPC.
+	PatchBayServiceRewireWorkloadNicProcedure = "/ark.v1.PatchBayService/RewireWorkloadNic"
 )
 
 // NetworkServiceClient is a client for the ark.v1.NetworkService service.
@@ -395,4 +406,145 @@ func (UnimplementedNetworkServiceHandler) GetTopology(context.Context, *connect.
 
 func (UnimplementedNetworkServiceHandler) WatchTopology(context.Context, *connect.Request[v1.WatchTopologyRequest], *connect.ServerStream[v1.WatchTopologyResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NetworkService.WatchTopology is not implemented"))
+}
+
+// NetworkDiagnosticsServiceClient is a client for the ark.v1.NetworkDiagnosticsService service.
+type NetworkDiagnosticsServiceClient interface {
+	TracePacket(context.Context, *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error)
+}
+
+// NewNetworkDiagnosticsServiceClient constructs a client for the ark.v1.NetworkDiagnosticsService
+// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
+// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
+// the connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewNetworkDiagnosticsServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) NetworkDiagnosticsServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	networkDiagnosticsServiceMethods := v1.File_ark_v1_network_proto.Services().ByName("NetworkDiagnosticsService").Methods()
+	return &networkDiagnosticsServiceClient{
+		tracePacket: connect.NewClient[v1.TracePacketRequest, v1.TracePacketResponse](
+			httpClient,
+			baseURL+NetworkDiagnosticsServiceTracePacketProcedure,
+			connect.WithSchema(networkDiagnosticsServiceMethods.ByName("TracePacket")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// networkDiagnosticsServiceClient implements NetworkDiagnosticsServiceClient.
+type networkDiagnosticsServiceClient struct {
+	tracePacket *connect.Client[v1.TracePacketRequest, v1.TracePacketResponse]
+}
+
+// TracePacket calls ark.v1.NetworkDiagnosticsService.TracePacket.
+func (c *networkDiagnosticsServiceClient) TracePacket(ctx context.Context, req *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error) {
+	return c.tracePacket.CallUnary(ctx, req)
+}
+
+// NetworkDiagnosticsServiceHandler is an implementation of the ark.v1.NetworkDiagnosticsService
+// service.
+type NetworkDiagnosticsServiceHandler interface {
+	TracePacket(context.Context, *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error)
+}
+
+// NewNetworkDiagnosticsServiceHandler builds an HTTP handler from the service implementation. It
+// returns the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewNetworkDiagnosticsServiceHandler(svc NetworkDiagnosticsServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	networkDiagnosticsServiceMethods := v1.File_ark_v1_network_proto.Services().ByName("NetworkDiagnosticsService").Methods()
+	networkDiagnosticsServiceTracePacketHandler := connect.NewUnaryHandler(
+		NetworkDiagnosticsServiceTracePacketProcedure,
+		svc.TracePacket,
+		connect.WithSchema(networkDiagnosticsServiceMethods.ByName("TracePacket")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.NetworkDiagnosticsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case NetworkDiagnosticsServiceTracePacketProcedure:
+			networkDiagnosticsServiceTracePacketHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedNetworkDiagnosticsServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedNetworkDiagnosticsServiceHandler struct{}
+
+func (UnimplementedNetworkDiagnosticsServiceHandler) TracePacket(context.Context, *connect.Request[v1.TracePacketRequest]) (*connect.Response[v1.TracePacketResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NetworkDiagnosticsService.TracePacket is not implemented"))
+}
+
+// PatchBayServiceClient is a client for the ark.v1.PatchBayService service.
+type PatchBayServiceClient interface {
+	RewireWorkloadNic(context.Context, *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error)
+}
+
+// NewPatchBayServiceClient constructs a client for the ark.v1.PatchBayService service. By default,
+// it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses, and
+// sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the connect.WithGRPC()
+// or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewPatchBayServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) PatchBayServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	patchBayServiceMethods := v1.File_ark_v1_network_proto.Services().ByName("PatchBayService").Methods()
+	return &patchBayServiceClient{
+		rewireWorkloadNic: connect.NewClient[v1.RewireWorkloadNicRequest, v1.RewireWorkloadNicResponse](
+			httpClient,
+			baseURL+PatchBayServiceRewireWorkloadNicProcedure,
+			connect.WithSchema(patchBayServiceMethods.ByName("RewireWorkloadNic")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// patchBayServiceClient implements PatchBayServiceClient.
+type patchBayServiceClient struct {
+	rewireWorkloadNic *connect.Client[v1.RewireWorkloadNicRequest, v1.RewireWorkloadNicResponse]
+}
+
+// RewireWorkloadNic calls ark.v1.PatchBayService.RewireWorkloadNic.
+func (c *patchBayServiceClient) RewireWorkloadNic(ctx context.Context, req *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error) {
+	return c.rewireWorkloadNic.CallUnary(ctx, req)
+}
+
+// PatchBayServiceHandler is an implementation of the ark.v1.PatchBayService service.
+type PatchBayServiceHandler interface {
+	RewireWorkloadNic(context.Context, *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error)
+}
+
+// NewPatchBayServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewPatchBayServiceHandler(svc PatchBayServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	patchBayServiceMethods := v1.File_ark_v1_network_proto.Services().ByName("PatchBayService").Methods()
+	patchBayServiceRewireWorkloadNicHandler := connect.NewUnaryHandler(
+		PatchBayServiceRewireWorkloadNicProcedure,
+		svc.RewireWorkloadNic,
+		connect.WithSchema(patchBayServiceMethods.ByName("RewireWorkloadNic")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.PatchBayService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case PatchBayServiceRewireWorkloadNicProcedure:
+			patchBayServiceRewireWorkloadNicHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedPatchBayServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedPatchBayServiceHandler struct{}
+
+func (UnimplementedPatchBayServiceHandler) RewireWorkloadNic(context.Context, *connect.Request[v1.RewireWorkloadNicRequest]) (*connect.Response[v1.RewireWorkloadNicResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.PatchBayService.RewireWorkloadNic is not implemented"))
 }

@@ -31,6 +31,12 @@ enum ResourceKind {
   RESOURCE_KIND_PLUGIN = 8;
 }
 
+enum DecisionEngineSource {
+  DECISION_ENGINE_SOURCE_UNSPECIFIED = 0;
+  DECISION_ENGINE_SOURCE_GEMINI = 1;
+  DECISION_ENGINE_SOURCE_DETERMINISTIC_FALLBACK = 2;
+}
+
 message TransactionOperation {
   string operation_id = 1;
   OperationAction action = 2;
@@ -38,6 +44,10 @@ message TransactionOperation {
   string tenant_id = 4;
   string target_name = 5;
   google.protobuf.Struct spec = 6;
+  string expected_resource_revision_id = 7;
+  bool partial_nic_rewire = 8;
+  string source_ghost_draft_id = 9;
+  bool patch_update = 10;
 }
 
 message OperationValidationResult {
@@ -53,18 +63,26 @@ message ValidateTransactionRequest {
   TransactionMode mode = 1;
   string comment = 2;
   repeated TransactionOperation operations = 3;
+  string ghost_draft_id = 4;
 }
 
 message ValidateTransactionResponse {
   bool valid = 1;
   ValidationTiming timing = 2;
   repeated OperationValidationResult results = 3;
+  repeated string execution_order_ids = 4;
+  string head_revision_id = 5;
+  string operations_digest = 6;
+  string ghost_draft_id = 7;
 }
 
 message CommitTransactionRequest {
   TransactionMode mode = 1;
   string comment = 2;
   repeated TransactionOperation operations = 3;
+  string expected_head_revision_id = 4;
+  string ghost_draft_id = 5;
+  bool ghost_confirmed = 6;
 }
 
 message CommitTransactionResponse {
@@ -72,7 +90,48 @@ message CommitTransactionResponse {
   ActivityEvent activity = 2;
 }
 
+message GhostResourceDiff {
+  string operation_id = 1;
+  OperationAction action = 2;
+  ResourceKind kind = 3;
+  string target_name = 4;
+  string preview_summary = 5;
+  repeated FieldDelta deltas = 6;
+}
+
+message GhostBlueprintPreview {
+  bool staged_only = 1;
+  bool auto_commit = 2;
+  bool requires_confirmation = 3;
+  string decision_summary = 4;
+  repeated string reasoning_tags = 5;
+  repeated GhostResourceDiff resource_diffs = 6;
+  string ghost_draft_id = 7;
+  string operations_digest = 8;
+  string head_revision_id = 9;
+}
+
+message CompileIntentRequest {
+  string tenant_id = 1;
+  string prompt = 2;
+}
+
+message CompileIntentResponse {
+  TransactionMode mode = 1;
+  string comment = 2;
+  repeated TransactionOperation operations = 3;
+  GhostBlueprintPreview ghost_preview = 4;
+  ValidateTransactionResponse validation = 5;
+  DecisionEngineSource engine_source = 6;
+  string model_id = 7;
+  string fallback_reason = 8;
+}
+
 service TransactionService {
   rpc ValidateTransaction(ValidateTransactionRequest) returns (ValidateTransactionResponse);
   rpc CommitTransaction(CommitTransactionRequest) returns (CommitTransactionResponse);
+}
+
+service IntentService {
+  rpc CompileIntent(CompileIntentRequest) returns (CompileIntentResponse);
 }

@@ -14,6 +14,19 @@ enum ActivityStatus {
   ACTIVITY_STATUS_DEGRADED = 5;
 }
 
+enum SnapshotDiffState {
+  SNAPSHOT_DIFF_STATE_UNSPECIFIED = 0;
+  SNAPSHOT_DIFF_STATE_UNCHANGED = 1;
+  SNAPSHOT_DIFF_STATE_MODIFIED_SINCE = 2;
+  SNAPSHOT_DIFF_STATE_DELETED_SINCE = 3;
+}
+
+enum CherryPickRestoreAction {
+  CHERRY_PICK_RESTORE_ACTION_UNSPECIFIED = 0;
+  CHERRY_PICK_RESTORE_ACTION_CREATE = 1;
+  CHERRY_PICK_RESTORE_ACTION_UPDATE = 2;
+}
+
 message FieldDelta {
   string field = 1;
   string before_value = 2;
@@ -110,11 +123,56 @@ message ResourceStateEntry {
   string name = 3;
   ResourceRelations relations = 4;
   string summary = 5;
+  SnapshotDiffState diff_vs_head = 6;
+  map<string, string> attributes = 7;
+  repeated FieldDelta deltas_vs_head = 8;
 }
 
 message GetRevisionSnapshotResponse {
   string revision_id = 1;
   repeated ResourceStateEntry resources = 2;
+  google.protobuf.Timestamp committed_at = 3;
+  string title = 4;
+  string actor = 5;
+  string head_revision_id = 6;
+}
+
+message CherryPickImpact {
+  string source_revision_id = 1;
+  string head_revision_id = 2;
+  string resource_kind = 3;
+  string target_name = 4;
+  CherryPickRestoreAction restore_action = 5;
+  repeated FieldDelta deltas = 6;
+  repeated string effects = 7;
+  bool safe_dry_run_passed = 8;
+  string conflict_code = 9;
+  string blocker_reason = 10;
+  ValidationTiming timing = 11;
+}
+
+message SimulateCherryPickRestoreRequest {
+  string tenant_id = 1;
+  string source_revision_id = 2;
+  string resource_kind = 3;
+  string target_name = 4;
+}
+
+message SimulateCherryPickRestoreResponse {
+  CherryPickImpact impact = 1;
+}
+
+message ExecuteCherryPickRestoreRequest {
+  string tenant_id = 1;
+  string source_revision_id = 2;
+  string expected_head_revision_id = 3;
+  string resource_kind = 4;
+  string target_name = 5;
+}
+
+message ExecuteCherryPickRestoreResponse {
+  ActivityEvent restore_event = 1;
+  MutationReceipt receipt = 2;
 }
 
 service ActivityService {
@@ -124,4 +182,9 @@ service ActivityService {
   rpc ExecuteRollback(ExecuteRollbackRequest) returns (ExecuteRollbackResponse);
   rpc GetRevisionSnapshot(GetRevisionSnapshotRequest) returns (GetRevisionSnapshotResponse);
   rpc WatchActivities(WatchActivitiesRequest) returns (stream WatchActivitiesResponse);
+}
+
+service TimeMachineService {
+  rpc SimulateCherryPickRestore(SimulateCherryPickRestoreRequest) returns (SimulateCherryPickRestoreResponse);
+  rpc ExecuteCherryPickRestore(ExecuteCherryPickRestoreRequest) returns (ExecuteCherryPickRestoreResponse);
 }

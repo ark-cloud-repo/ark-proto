@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// ActivityServiceName is the fully-qualified name of the ActivityService service.
 	ActivityServiceName = "ark.v1.ActivityService"
+	// TimeMachineServiceName is the fully-qualified name of the TimeMachineService service.
+	TimeMachineServiceName = "ark.v1.TimeMachineService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -51,6 +53,12 @@ const (
 	// ActivityServiceWatchActivitiesProcedure is the fully-qualified name of the ActivityService's
 	// WatchActivities RPC.
 	ActivityServiceWatchActivitiesProcedure = "/ark.v1.ActivityService/WatchActivities"
+	// TimeMachineServiceSimulateCherryPickRestoreProcedure is the fully-qualified name of the
+	// TimeMachineService's SimulateCherryPickRestore RPC.
+	TimeMachineServiceSimulateCherryPickRestoreProcedure = "/ark.v1.TimeMachineService/SimulateCherryPickRestore"
+	// TimeMachineServiceExecuteCherryPickRestoreProcedure is the fully-qualified name of the
+	// TimeMachineService's ExecuteCherryPickRestore RPC.
+	TimeMachineServiceExecuteCherryPickRestoreProcedure = "/ark.v1.TimeMachineService/ExecuteCherryPickRestore"
 )
 
 // ActivityServiceClient is a client for the ark.v1.ActivityService service.
@@ -251,4 +259,100 @@ func (UnimplementedActivityServiceHandler) GetRevisionSnapshot(context.Context, 
 
 func (UnimplementedActivityServiceHandler) WatchActivities(context.Context, *connect.Request[v1.WatchActivitiesRequest], *connect.ServerStream[v1.WatchActivitiesResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ActivityService.WatchActivities is not implemented"))
+}
+
+// TimeMachineServiceClient is a client for the ark.v1.TimeMachineService service.
+type TimeMachineServiceClient interface {
+	SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error)
+	ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error)
+}
+
+// NewTimeMachineServiceClient constructs a client for the ark.v1.TimeMachineService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewTimeMachineServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) TimeMachineServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	timeMachineServiceMethods := v1.File_ark_v1_activity_proto.Services().ByName("TimeMachineService").Methods()
+	return &timeMachineServiceClient{
+		simulateCherryPickRestore: connect.NewClient[v1.SimulateCherryPickRestoreRequest, v1.SimulateCherryPickRestoreResponse](
+			httpClient,
+			baseURL+TimeMachineServiceSimulateCherryPickRestoreProcedure,
+			connect.WithSchema(timeMachineServiceMethods.ByName("SimulateCherryPickRestore")),
+			connect.WithClientOptions(opts...),
+		),
+		executeCherryPickRestore: connect.NewClient[v1.ExecuteCherryPickRestoreRequest, v1.ExecuteCherryPickRestoreResponse](
+			httpClient,
+			baseURL+TimeMachineServiceExecuteCherryPickRestoreProcedure,
+			connect.WithSchema(timeMachineServiceMethods.ByName("ExecuteCherryPickRestore")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// timeMachineServiceClient implements TimeMachineServiceClient.
+type timeMachineServiceClient struct {
+	simulateCherryPickRestore *connect.Client[v1.SimulateCherryPickRestoreRequest, v1.SimulateCherryPickRestoreResponse]
+	executeCherryPickRestore  *connect.Client[v1.ExecuteCherryPickRestoreRequest, v1.ExecuteCherryPickRestoreResponse]
+}
+
+// SimulateCherryPickRestore calls ark.v1.TimeMachineService.SimulateCherryPickRestore.
+func (c *timeMachineServiceClient) SimulateCherryPickRestore(ctx context.Context, req *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error) {
+	return c.simulateCherryPickRestore.CallUnary(ctx, req)
+}
+
+// ExecuteCherryPickRestore calls ark.v1.TimeMachineService.ExecuteCherryPickRestore.
+func (c *timeMachineServiceClient) ExecuteCherryPickRestore(ctx context.Context, req *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error) {
+	return c.executeCherryPickRestore.CallUnary(ctx, req)
+}
+
+// TimeMachineServiceHandler is an implementation of the ark.v1.TimeMachineService service.
+type TimeMachineServiceHandler interface {
+	SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error)
+	ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error)
+}
+
+// NewTimeMachineServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewTimeMachineServiceHandler(svc TimeMachineServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	timeMachineServiceMethods := v1.File_ark_v1_activity_proto.Services().ByName("TimeMachineService").Methods()
+	timeMachineServiceSimulateCherryPickRestoreHandler := connect.NewUnaryHandler(
+		TimeMachineServiceSimulateCherryPickRestoreProcedure,
+		svc.SimulateCherryPickRestore,
+		connect.WithSchema(timeMachineServiceMethods.ByName("SimulateCherryPickRestore")),
+		connect.WithHandlerOptions(opts...),
+	)
+	timeMachineServiceExecuteCherryPickRestoreHandler := connect.NewUnaryHandler(
+		TimeMachineServiceExecuteCherryPickRestoreProcedure,
+		svc.ExecuteCherryPickRestore,
+		connect.WithSchema(timeMachineServiceMethods.ByName("ExecuteCherryPickRestore")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.TimeMachineService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case TimeMachineServiceSimulateCherryPickRestoreProcedure:
+			timeMachineServiceSimulateCherryPickRestoreHandler.ServeHTTP(w, r)
+		case TimeMachineServiceExecuteCherryPickRestoreProcedure:
+			timeMachineServiceExecuteCherryPickRestoreHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedTimeMachineServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedTimeMachineServiceHandler struct{}
+
+func (UnimplementedTimeMachineServiceHandler) SimulateCherryPickRestore(context.Context, *connect.Request[v1.SimulateCherryPickRestoreRequest]) (*connect.Response[v1.SimulateCherryPickRestoreResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TimeMachineService.SimulateCherryPickRestore is not implemented"))
+}
+
+func (UnimplementedTimeMachineServiceHandler) ExecuteCherryPickRestore(context.Context, *connect.Request[v1.ExecuteCherryPickRestoreRequest]) (*connect.Response[v1.ExecuteCherryPickRestoreResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.TimeMachineService.ExecuteCherryPickRestore is not implemented"))
 }

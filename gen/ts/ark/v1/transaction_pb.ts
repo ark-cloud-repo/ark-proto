@@ -4,7 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { ActivityEvent } from "./activity_pb";
+import type { ActivityEvent, FieldDelta } from "./activity_pb";
 import { file_ark_v1_activity } from "./activity_pb";
 import type { MutationReceipt, ValidationTiming } from "./common_pb";
 import { file_ark_v1_common } from "./common_pb";
@@ -15,7 +15,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
  * Describes the file ark/v1/transaction.proto.
  */
 export const file_ark_v1_transaction: GenFile = /*@__PURE__*/
-  fileDesc("ChhhcmsvdjEvdHJhbnNhY3Rpb24ucHJvdG8SBmFyay52MSLIAQoUVHJhbnNhY3Rpb25PcGVyYXRpb24SFAoMb3BlcmF0aW9uX2lkGAEgASgJEicKBmFjdGlvbhgCIAEoDjIXLmFyay52MS5PcGVyYXRpb25BY3Rpb24SIgoEa2luZBgDIAEoDjIULmFyay52MS5SZXNvdXJjZUtpbmQSEQoJdGVuYW50X2lkGAQgASgJEhMKC3RhcmdldF9uYW1lGAUgASgJEiUKBHNwZWMYBiABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0IooBChlPcGVyYXRpb25WYWxpZGF0aW9uUmVzdWx0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIOCgZwYXNzZWQYAiABKAgSDQoFc3RhZ2UYAyABKAkSDQoFZmllbGQYBCABKAkSEgoKZXJyb3JfY29kZRgFIAEoCRIVCg1lcnJvcl9tZXNzYWdlGAYgASgJIoYBChpWYWxpZGF0ZVRyYW5zYWN0aW9uUmVxdWVzdBIlCgRtb2RlGAEgASgOMhcuYXJrLnYxLlRyYW5zYWN0aW9uTW9kZRIPCgdjb21tZW50GAIgASgJEjAKCm9wZXJhdGlvbnMYAyADKAsyHC5hcmsudjEuVHJhbnNhY3Rpb25PcGVyYXRpb24iigEKG1ZhbGlkYXRlVHJhbnNhY3Rpb25SZXNwb25zZRINCgV2YWxpZBgBIAEoCBIoCgZ0aW1pbmcYAiABKAsyGC5hcmsudjEuVmFsaWRhdGlvblRpbWluZxIyCgdyZXN1bHRzGAMgAygLMiEuYXJrLnYxLk9wZXJhdGlvblZhbGlkYXRpb25SZXN1bHQihAEKGENvbW1pdFRyYW5zYWN0aW9uUmVxdWVzdBIlCgRtb2RlGAEgASgOMhcuYXJrLnYxLlRyYW5zYWN0aW9uTW9kZRIPCgdjb21tZW50GAIgASgJEjAKCm9wZXJhdGlvbnMYAyADKAsyHC5hcmsudjEuVHJhbnNhY3Rpb25PcGVyYXRpb24ibgoZQ29tbWl0VHJhbnNhY3Rpb25SZXNwb25zZRIoCgdyZWNlaXB0GAEgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdBInCghhY3Rpdml0eRgCIAEoCzIVLmFyay52MS5BY3Rpdml0eUV2ZW50KnAKD1RyYW5zYWN0aW9uTW9kZRIgChxUUkFOU0FDVElPTl9NT0RFX1VOU1BFQ0lGSUVEEAASHgoaVFJBTlNBQ1RJT05fTU9ERV9JTU1FRElBVEUQARIbChdUUkFOU0FDVElPTl9NT0RFX1NUQUdFRBACKooBCg9PcGVyYXRpb25BY3Rpb24SIAocT1BFUkFUSU9OX0FDVElPTl9VTlNQRUNJRklFRBAAEhsKF09QRVJBVElPTl9BQ1RJT05fQ1JFQVRFEAESGwoXT1BFUkFUSU9OX0FDVElPTl9VUERBVEUQAhIbChdPUEVSQVRJT05fQUNUSU9OX0RFTEVURRADKokCCgxSZXNvdXJjZUtpbmQSHQoZUkVTT1VSQ0VfS0lORF9VTlNQRUNJRklFRBAAEiEKHVJFU09VUkNFX0tJTkRfVklSVFVBTF9NQUNISU5FEAESFQoRUkVTT1VSQ0VfS0lORF9QT0QQAhIVChFSRVNPVVJDRV9LSU5EX1ZQQxADEhgKFFJFU09VUkNFX0tJTkRfU1VCTkVUEAQSHQoZUkVTT1VSQ0VfS0lORF9GTE9BVElOR19JUBAFEhgKFFJFU09VUkNFX0tJTkRfVk9MVU1FEAYSHAoYUkVTT1VSQ0VfS0lORF9OT0RFX1JPTEVTEAcSGAoUUkVTT1VSQ0VfS0lORF9QTFVHSU4QCDLOAQoSVHJhbnNhY3Rpb25TZXJ2aWNlEl4KE1ZhbGlkYXRlVHJhbnNhY3Rpb24SIi5hcmsudjEuVmFsaWRhdGVUcmFuc2FjdGlvblJlcXVlc3QaIy5hcmsudjEuVmFsaWRhdGVUcmFuc2FjdGlvblJlc3BvbnNlElgKEUNvbW1pdFRyYW5zYWN0aW9uEiAuYXJrLnYxLkNvbW1pdFRyYW5zYWN0aW9uUmVxdWVzdBohLmFyay52MS5Db21taXRUcmFuc2FjdGlvblJlc3BvbnNlQo4BCgpjb20uYXJrLnYxQhBUcmFuc2FjdGlvblByb3RvUAFaNWdpdGh1Yi5jb20vYXJrLWNsb3VkLW9zL2Fyay1wcm90by9nZW4vZ28vYXJrL3YxO2Fya3YxogIDQVhYqgIGQXJrLlYxygIGQXJrXFYx4gISQXJrXFYxXEdQQk1ldGFkYXRh6gIHQXJrOjpWMWIGcHJvdG8z", [file_ark_v1_activity, file_ark_v1_common, file_google_protobuf_struct]);
+  fileDesc("ChhhcmsvdjEvdHJhbnNhY3Rpb24ucHJvdG8SBmFyay52MSLAAgoUVHJhbnNhY3Rpb25PcGVyYXRpb24SFAoMb3BlcmF0aW9uX2lkGAEgASgJEicKBmFjdGlvbhgCIAEoDjIXLmFyay52MS5PcGVyYXRpb25BY3Rpb24SIgoEa2luZBgDIAEoDjIULmFyay52MS5SZXNvdXJjZUtpbmQSEQoJdGVuYW50X2lkGAQgASgJEhMKC3RhcmdldF9uYW1lGAUgASgJEiUKBHNwZWMYBiABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0EiUKHWV4cGVjdGVkX3Jlc291cmNlX3JldmlzaW9uX2lkGAcgASgJEhoKEnBhcnRpYWxfbmljX3Jld2lyZRgIIAEoCBIdChVzb3VyY2VfZ2hvc3RfZHJhZnRfaWQYCSABKAkSFAoMcGF0Y2hfdXBkYXRlGAogASgIIooBChlPcGVyYXRpb25WYWxpZGF0aW9uUmVzdWx0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIOCgZwYXNzZWQYAiABKAgSDQoFc3RhZ2UYAyABKAkSDQoFZmllbGQYBCABKAkSEgoKZXJyb3JfY29kZRgFIAEoCRIVCg1lcnJvcl9tZXNzYWdlGAYgASgJIp4BChpWYWxpZGF0ZVRyYW5zYWN0aW9uUmVxdWVzdBIlCgRtb2RlGAEgASgOMhcuYXJrLnYxLlRyYW5zYWN0aW9uTW9kZRIPCgdjb21tZW50GAIgASgJEjAKCm9wZXJhdGlvbnMYAyADKAsyHC5hcmsudjEuVHJhbnNhY3Rpb25PcGVyYXRpb24SFgoOZ2hvc3RfZHJhZnRfaWQYBCABKAki9AEKG1ZhbGlkYXRlVHJhbnNhY3Rpb25SZXNwb25zZRINCgV2YWxpZBgBIAEoCBIoCgZ0aW1pbmcYAiABKAsyGC5hcmsudjEuVmFsaWRhdGlvblRpbWluZxIyCgdyZXN1bHRzGAMgAygLMiEuYXJrLnYxLk9wZXJhdGlvblZhbGlkYXRpb25SZXN1bHQSGwoTZXhlY3V0aW9uX29yZGVyX2lkcxgEIAMoCRIYChBoZWFkX3JldmlzaW9uX2lkGAUgASgJEhkKEW9wZXJhdGlvbnNfZGlnZXN0GAYgASgJEhYKDmdob3N0X2RyYWZ0X2lkGAcgASgJItgBChhDb21taXRUcmFuc2FjdGlvblJlcXVlc3QSJQoEbW9kZRgBIAEoDjIXLmFyay52MS5UcmFuc2FjdGlvbk1vZGUSDwoHY29tbWVudBgCIAEoCRIwCgpvcGVyYXRpb25zGAMgAygLMhwuYXJrLnYxLlRyYW5zYWN0aW9uT3BlcmF0aW9uEiEKGWV4cGVjdGVkX2hlYWRfcmV2aXNpb25faWQYBCABKAkSFgoOZ2hvc3RfZHJhZnRfaWQYBSABKAkSFwoPZ2hvc3RfY29uZmlybWVkGAYgASgIIm4KGUNvbW1pdFRyYW5zYWN0aW9uUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQSJwoIYWN0aXZpdHkYAiABKAsyFS5hcmsudjEuQWN0aXZpdHlFdmVudCLIAQoRR2hvc3RSZXNvdXJjZURpZmYSFAoMb3BlcmF0aW9uX2lkGAEgASgJEicKBmFjdGlvbhgCIAEoDjIXLmFyay52MS5PcGVyYXRpb25BY3Rpb24SIgoEa2luZBgDIAEoDjIULmFyay52MS5SZXNvdXJjZUtpbmQSEwoLdGFyZ2V0X25hbWUYBCABKAkSFwoPcHJldmlld19zdW1tYXJ5GAUgASgJEiIKBmRlbHRhcxgGIAMoCzISLmFyay52MS5GaWVsZERlbHRhIpICChVHaG9zdEJsdWVwcmludFByZXZpZXcSEwoLc3RhZ2VkX29ubHkYASABKAgSEwoLYXV0b19jb21taXQYAiABKAgSHQoVcmVxdWlyZXNfY29uZmlybWF0aW9uGAMgASgIEhgKEGRlY2lzaW9uX3N1bW1hcnkYBCABKAkSFgoOcmVhc29uaW5nX3RhZ3MYBSADKAkSMQoOcmVzb3VyY2VfZGlmZnMYBiADKAsyGS5hcmsudjEuR2hvc3RSZXNvdXJjZURpZmYSFgoOZ2hvc3RfZHJhZnRfaWQYByABKAkSGQoRb3BlcmF0aW9uc19kaWdlc3QYCCABKAkSGAoQaGVhZF9yZXZpc2lvbl9pZBgJIAEoCSI5ChRDb21waWxlSW50ZW50UmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSDgoGcHJvbXB0GAIgASgJItACChVDb21waWxlSW50ZW50UmVzcG9uc2USJQoEbW9kZRgBIAEoDjIXLmFyay52MS5UcmFuc2FjdGlvbk1vZGUSDwoHY29tbWVudBgCIAEoCRIwCgpvcGVyYXRpb25zGAMgAygLMhwuYXJrLnYxLlRyYW5zYWN0aW9uT3BlcmF0aW9uEjQKDWdob3N0X3ByZXZpZXcYBCABKAsyHS5hcmsudjEuR2hvc3RCbHVlcHJpbnRQcmV2aWV3EjcKCnZhbGlkYXRpb24YBSABKAsyIy5hcmsudjEuVmFsaWRhdGVUcmFuc2FjdGlvblJlc3BvbnNlEjMKDWVuZ2luZV9zb3VyY2UYBiABKA4yHC5hcmsudjEuRGVjaXNpb25FbmdpbmVTb3VyY2USEAoIbW9kZWxfaWQYByABKAkSFwoPZmFsbGJhY2tfcmVhc29uGAggASgJKnAKD1RyYW5zYWN0aW9uTW9kZRIgChxUUkFOU0FDVElPTl9NT0RFX1VOU1BFQ0lGSUVEEAASHgoaVFJBTlNBQ1RJT05fTU9ERV9JTU1FRElBVEUQARIbChdUUkFOU0FDVElPTl9NT0RFX1NUQUdFRBACKooBCg9PcGVyYXRpb25BY3Rpb24SIAocT1BFUkFUSU9OX0FDVElPTl9VTlNQRUNJRklFRBAAEhsKF09QRVJBVElPTl9BQ1RJT05fQ1JFQVRFEAESGwoXT1BFUkFUSU9OX0FDVElPTl9VUERBVEUQAhIbChdPUEVSQVRJT05fQUNUSU9OX0RFTEVURRADKokCCgxSZXNvdXJjZUtpbmQSHQoZUkVTT1VSQ0VfS0lORF9VTlNQRUNJRklFRBAAEiEKHVJFU09VUkNFX0tJTkRfVklSVFVBTF9NQUNISU5FEAESFQoRUkVTT1VSQ0VfS0lORF9QT0QQAhIVChFSRVNPVVJDRV9LSU5EX1ZQQxADEhgKFFJFU09VUkNFX0tJTkRfU1VCTkVUEAQSHQoZUkVTT1VSQ0VfS0lORF9GTE9BVElOR19JUBAFEhgKFFJFU09VUkNFX0tJTkRfVk9MVU1FEAYSHAoYUkVTT1VSQ0VfS0lORF9OT0RFX1JPTEVTEAcSGAoUUkVTT1VSQ0VfS0lORF9QTFVHSU4QCCqUAQoURGVjaXNpb25FbmdpbmVTb3VyY2USJgoiREVDSVNJT05fRU5HSU5FX1NPVVJDRV9VTlNQRUNJRklFRBAAEiEKHURFQ0lTSU9OX0VOR0lORV9TT1VSQ0VfR0VNSU5JEAESMQotREVDSVNJT05fRU5HSU5FX1NPVVJDRV9ERVRFUk1JTklTVElDX0ZBTExCQUNLEAIyzgEKElRyYW5zYWN0aW9uU2VydmljZRJeChNWYWxpZGF0ZVRyYW5zYWN0aW9uEiIuYXJrLnYxLlZhbGlkYXRlVHJhbnNhY3Rpb25SZXF1ZXN0GiMuYXJrLnYxLlZhbGlkYXRlVHJhbnNhY3Rpb25SZXNwb25zZRJYChFDb21taXRUcmFuc2FjdGlvbhIgLmFyay52MS5Db21taXRUcmFuc2FjdGlvblJlcXVlc3QaIS5hcmsudjEuQ29tbWl0VHJhbnNhY3Rpb25SZXNwb25zZTJdCg1JbnRlbnRTZXJ2aWNlEkwKDUNvbXBpbGVJbnRlbnQSHC5hcmsudjEuQ29tcGlsZUludGVudFJlcXVlc3QaHS5hcmsudjEuQ29tcGlsZUludGVudFJlc3BvbnNlQo4BCgpjb20uYXJrLnYxQhBUcmFuc2FjdGlvblByb3RvUAFaNWdpdGh1Yi5jb20vYXJrLWNsb3VkLW9zL2Fyay1wcm90by9nZW4vZ28vYXJrL3YxO2Fya3YxogIDQVhYqgIGQXJrLlYxygIGQXJrXFYx4gISQXJrXFYxXEdQQk1ldGFkYXRh6gIHQXJrOjpWMWIGcHJvdG8z", [file_ark_v1_activity, file_ark_v1_common, file_google_protobuf_struct]);
 
 /**
  * @generated from message ark.v1.TransactionOperation
@@ -50,6 +50,26 @@ export type TransactionOperation = Message<"ark.v1.TransactionOperation"> & {
    * @generated from field: google.protobuf.Struct spec = 6;
    */
   spec?: JsonObject | undefined;
+
+  /**
+   * @generated from field: string expected_resource_revision_id = 7;
+   */
+  expectedResourceRevisionId: string;
+
+  /**
+   * @generated from field: bool partial_nic_rewire = 8;
+   */
+  partialNicRewire: boolean;
+
+  /**
+   * @generated from field: string source_ghost_draft_id = 9;
+   */
+  sourceGhostDraftId: string;
+
+  /**
+   * @generated from field: bool patch_update = 10;
+   */
+  patchUpdate: boolean;
 };
 
 /**
@@ -119,6 +139,11 @@ export type ValidateTransactionRequest = Message<"ark.v1.ValidateTransactionRequ
    * @generated from field: repeated ark.v1.TransactionOperation operations = 3;
    */
   operations: TransactionOperation[];
+
+  /**
+   * @generated from field: string ghost_draft_id = 4;
+   */
+  ghostDraftId: string;
 };
 
 /**
@@ -146,6 +171,26 @@ export type ValidateTransactionResponse = Message<"ark.v1.ValidateTransactionRes
    * @generated from field: repeated ark.v1.OperationValidationResult results = 3;
    */
   results: OperationValidationResult[];
+
+  /**
+   * @generated from field: repeated string execution_order_ids = 4;
+   */
+  executionOrderIds: string[];
+
+  /**
+   * @generated from field: string head_revision_id = 5;
+   */
+  headRevisionId: string;
+
+  /**
+   * @generated from field: string operations_digest = 6;
+   */
+  operationsDigest: string;
+
+  /**
+   * @generated from field: string ghost_draft_id = 7;
+   */
+  ghostDraftId: string;
 };
 
 /**
@@ -173,6 +218,21 @@ export type CommitTransactionRequest = Message<"ark.v1.CommitTransactionRequest"
    * @generated from field: repeated ark.v1.TransactionOperation operations = 3;
    */
   operations: TransactionOperation[];
+
+  /**
+   * @generated from field: string expected_head_revision_id = 4;
+   */
+  expectedHeadRevisionId: string;
+
+  /**
+   * @generated from field: string ghost_draft_id = 5;
+   */
+  ghostDraftId: string;
+
+  /**
+   * @generated from field: bool ghost_confirmed = 6;
+   */
+  ghostConfirmed: boolean;
 };
 
 /**
@@ -203,6 +263,179 @@ export type CommitTransactionResponse = Message<"ark.v1.CommitTransactionRespons
  */
 export const CommitTransactionResponseSchema: GenMessage<CommitTransactionResponse> = /*@__PURE__*/
   messageDesc(file_ark_v1_transaction, 5);
+
+/**
+ * @generated from message ark.v1.GhostResourceDiff
+ */
+export type GhostResourceDiff = Message<"ark.v1.GhostResourceDiff"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: ark.v1.OperationAction action = 2;
+   */
+  action: OperationAction;
+
+  /**
+   * @generated from field: ark.v1.ResourceKind kind = 3;
+   */
+  kind: ResourceKind;
+
+  /**
+   * @generated from field: string target_name = 4;
+   */
+  targetName: string;
+
+  /**
+   * @generated from field: string preview_summary = 5;
+   */
+  previewSummary: string;
+
+  /**
+   * @generated from field: repeated ark.v1.FieldDelta deltas = 6;
+   */
+  deltas: FieldDelta[];
+};
+
+/**
+ * Describes the message ark.v1.GhostResourceDiff.
+ * Use `create(GhostResourceDiffSchema)` to create a new message.
+ */
+export const GhostResourceDiffSchema: GenMessage<GhostResourceDiff> = /*@__PURE__*/
+  messageDesc(file_ark_v1_transaction, 6);
+
+/**
+ * @generated from message ark.v1.GhostBlueprintPreview
+ */
+export type GhostBlueprintPreview = Message<"ark.v1.GhostBlueprintPreview"> & {
+  /**
+   * @generated from field: bool staged_only = 1;
+   */
+  stagedOnly: boolean;
+
+  /**
+   * @generated from field: bool auto_commit = 2;
+   */
+  autoCommit: boolean;
+
+  /**
+   * @generated from field: bool requires_confirmation = 3;
+   */
+  requiresConfirmation: boolean;
+
+  /**
+   * @generated from field: string decision_summary = 4;
+   */
+  decisionSummary: string;
+
+  /**
+   * @generated from field: repeated string reasoning_tags = 5;
+   */
+  reasoningTags: string[];
+
+  /**
+   * @generated from field: repeated ark.v1.GhostResourceDiff resource_diffs = 6;
+   */
+  resourceDiffs: GhostResourceDiff[];
+
+  /**
+   * @generated from field: string ghost_draft_id = 7;
+   */
+  ghostDraftId: string;
+
+  /**
+   * @generated from field: string operations_digest = 8;
+   */
+  operationsDigest: string;
+
+  /**
+   * @generated from field: string head_revision_id = 9;
+   */
+  headRevisionId: string;
+};
+
+/**
+ * Describes the message ark.v1.GhostBlueprintPreview.
+ * Use `create(GhostBlueprintPreviewSchema)` to create a new message.
+ */
+export const GhostBlueprintPreviewSchema: GenMessage<GhostBlueprintPreview> = /*@__PURE__*/
+  messageDesc(file_ark_v1_transaction, 7);
+
+/**
+ * @generated from message ark.v1.CompileIntentRequest
+ */
+export type CompileIntentRequest = Message<"ark.v1.CompileIntentRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string prompt = 2;
+   */
+  prompt: string;
+};
+
+/**
+ * Describes the message ark.v1.CompileIntentRequest.
+ * Use `create(CompileIntentRequestSchema)` to create a new message.
+ */
+export const CompileIntentRequestSchema: GenMessage<CompileIntentRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_transaction, 8);
+
+/**
+ * @generated from message ark.v1.CompileIntentResponse
+ */
+export type CompileIntentResponse = Message<"ark.v1.CompileIntentResponse"> & {
+  /**
+   * @generated from field: ark.v1.TransactionMode mode = 1;
+   */
+  mode: TransactionMode;
+
+  /**
+   * @generated from field: string comment = 2;
+   */
+  comment: string;
+
+  /**
+   * @generated from field: repeated ark.v1.TransactionOperation operations = 3;
+   */
+  operations: TransactionOperation[];
+
+  /**
+   * @generated from field: ark.v1.GhostBlueprintPreview ghost_preview = 4;
+   */
+  ghostPreview?: GhostBlueprintPreview | undefined;
+
+  /**
+   * @generated from field: ark.v1.ValidateTransactionResponse validation = 5;
+   */
+  validation?: ValidateTransactionResponse | undefined;
+
+  /**
+   * @generated from field: ark.v1.DecisionEngineSource engine_source = 6;
+   */
+  engineSource: DecisionEngineSource;
+
+  /**
+   * @generated from field: string model_id = 7;
+   */
+  modelId: string;
+
+  /**
+   * @generated from field: string fallback_reason = 8;
+   */
+  fallbackReason: string;
+};
+
+/**
+ * Describes the message ark.v1.CompileIntentResponse.
+ * Use `create(CompileIntentResponseSchema)` to create a new message.
+ */
+export const CompileIntentResponseSchema: GenMessage<CompileIntentResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_transaction, 9);
 
 /**
  * @generated from enum ark.v1.TransactionMode
@@ -318,6 +551,32 @@ export const ResourceKindSchema: GenEnum<ResourceKind> = /*@__PURE__*/
   enumDesc(file_ark_v1_transaction, 2);
 
 /**
+ * @generated from enum ark.v1.DecisionEngineSource
+ */
+export enum DecisionEngineSource {
+  /**
+   * @generated from enum value: DECISION_ENGINE_SOURCE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: DECISION_ENGINE_SOURCE_GEMINI = 1;
+   */
+  GEMINI = 1,
+
+  /**
+   * @generated from enum value: DECISION_ENGINE_SOURCE_DETERMINISTIC_FALLBACK = 2;
+   */
+  DETERMINISTIC_FALLBACK = 2,
+}
+
+/**
+ * Describes the enum ark.v1.DecisionEngineSource.
+ */
+export const DecisionEngineSourceSchema: GenEnum<DecisionEngineSource> = /*@__PURE__*/
+  enumDesc(file_ark_v1_transaction, 3);
+
+/**
  * @generated from service ark.v1.TransactionService
  */
 export const TransactionService: GenService<{
@@ -339,4 +598,19 @@ export const TransactionService: GenService<{
   },
 }> = /*@__PURE__*/
   serviceDesc(file_ark_v1_transaction, 0);
+
+/**
+ * @generated from service ark.v1.IntentService
+ */
+export const IntentService: GenService<{
+  /**
+   * @generated from rpc ark.v1.IntentService.CompileIntent
+   */
+  compileIntent: {
+    methodKind: "unary";
+    input: typeof CompileIntentRequestSchema;
+    output: typeof CompileIntentResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_ark_v1_transaction, 1);
 

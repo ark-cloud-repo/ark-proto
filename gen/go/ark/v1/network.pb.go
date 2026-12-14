@@ -119,6 +119,128 @@ func (RuleVerdict) EnumDescriptor() ([]byte, []int) {
 	return file_ark_v1_network_proto_rawDescGZIP(), []int{1}
 }
 
+type TraceVerdict int32
+
+const (
+	TraceVerdict_TRACE_VERDICT_UNSPECIFIED   TraceVerdict = 0
+	TraceVerdict_TRACE_VERDICT_ALLOW         TraceVerdict = 1
+	TraceVerdict_TRACE_VERDICT_DROP          TraceVerdict = 2
+	TraceVerdict_TRACE_VERDICT_REJECT        TraceVerdict = 3
+	TraceVerdict_TRACE_VERDICT_REDIRECT_SNAT TraceVerdict = 4
+	TraceVerdict_TRACE_VERDICT_UNREACHABLE   TraceVerdict = 5
+)
+
+// Enum value maps for TraceVerdict.
+var (
+	TraceVerdict_name = map[int32]string{
+		0: "TRACE_VERDICT_UNSPECIFIED",
+		1: "TRACE_VERDICT_ALLOW",
+		2: "TRACE_VERDICT_DROP",
+		3: "TRACE_VERDICT_REJECT",
+		4: "TRACE_VERDICT_REDIRECT_SNAT",
+		5: "TRACE_VERDICT_UNREACHABLE",
+	}
+	TraceVerdict_value = map[string]int32{
+		"TRACE_VERDICT_UNSPECIFIED":   0,
+		"TRACE_VERDICT_ALLOW":         1,
+		"TRACE_VERDICT_DROP":          2,
+		"TRACE_VERDICT_REJECT":        3,
+		"TRACE_VERDICT_REDIRECT_SNAT": 4,
+		"TRACE_VERDICT_UNREACHABLE":   5,
+	}
+)
+
+func (x TraceVerdict) Enum() *TraceVerdict {
+	p := new(TraceVerdict)
+	*p = x
+	return p
+}
+
+func (x TraceVerdict) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TraceVerdict) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_network_proto_enumTypes[2].Descriptor()
+}
+
+func (TraceVerdict) Type() protoreflect.EnumType {
+	return &file_ark_v1_network_proto_enumTypes[2]
+}
+
+func (x TraceVerdict) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TraceVerdict.Descriptor instead.
+func (TraceVerdict) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{2}
+}
+
+type TraceHopKind int32
+
+const (
+	TraceHopKind_TRACE_HOP_KIND_UNSPECIFIED      TraceHopKind = 0
+	TraceHopKind_TRACE_HOP_KIND_SOURCE_PORT      TraceHopKind = 1
+	TraceHopKind_TRACE_HOP_KIND_LOGICAL_SWITCH   TraceHopKind = 2
+	TraceHopKind_TRACE_HOP_KIND_ACL              TraceHopKind = 3
+	TraceHopKind_TRACE_HOP_KIND_LOGICAL_ROUTER   TraceHopKind = 4
+	TraceHopKind_TRACE_HOP_KIND_NAT_GATEWAY      TraceHopKind = 5
+	TraceHopKind_TRACE_HOP_KIND_DESTINATION_PORT TraceHopKind = 6
+	TraceHopKind_TRACE_HOP_KIND_PHYSICAL_UPLINK  TraceHopKind = 7
+)
+
+// Enum value maps for TraceHopKind.
+var (
+	TraceHopKind_name = map[int32]string{
+		0: "TRACE_HOP_KIND_UNSPECIFIED",
+		1: "TRACE_HOP_KIND_SOURCE_PORT",
+		2: "TRACE_HOP_KIND_LOGICAL_SWITCH",
+		3: "TRACE_HOP_KIND_ACL",
+		4: "TRACE_HOP_KIND_LOGICAL_ROUTER",
+		5: "TRACE_HOP_KIND_NAT_GATEWAY",
+		6: "TRACE_HOP_KIND_DESTINATION_PORT",
+		7: "TRACE_HOP_KIND_PHYSICAL_UPLINK",
+	}
+	TraceHopKind_value = map[string]int32{
+		"TRACE_HOP_KIND_UNSPECIFIED":      0,
+		"TRACE_HOP_KIND_SOURCE_PORT":      1,
+		"TRACE_HOP_KIND_LOGICAL_SWITCH":   2,
+		"TRACE_HOP_KIND_ACL":              3,
+		"TRACE_HOP_KIND_LOGICAL_ROUTER":   4,
+		"TRACE_HOP_KIND_NAT_GATEWAY":      5,
+		"TRACE_HOP_KIND_DESTINATION_PORT": 6,
+		"TRACE_HOP_KIND_PHYSICAL_UPLINK":  7,
+	}
+)
+
+func (x TraceHopKind) Enum() *TraceHopKind {
+	p := new(TraceHopKind)
+	*p = x
+	return p
+}
+
+func (x TraceHopKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TraceHopKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_network_proto_enumTypes[3].Descriptor()
+}
+
+func (TraceHopKind) Type() protoreflect.EnumType {
+	return &file_ark_v1_network_proto_enumTypes[3]
+}
+
+func (x TraceHopKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TraceHopKind.Descriptor instead.
+func (TraceHopKind) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{3}
+}
+
 type SecurityRule struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -468,6 +590,7 @@ type TopologyNode struct {
 	SecondaryAddr string                 `protobuf:"bytes,5,opt,name=secondary_addr,json=secondaryAddr,proto3" json:"secondary_addr,omitempty"`
 	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
 	Metadata      map[string]string      `protobuf:"bytes,7,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Relations     *ResourceRelations     `protobuf:"bytes,8,opt,name=relations,proto3" json:"relations,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -551,12 +674,21 @@ func (x *TopologyNode) GetMetadata() map[string]string {
 	return nil
 }
 
+func (x *TopologyNode) GetRelations() *ResourceRelations {
+	if x != nil {
+		return x.Relations
+	}
+	return nil
+}
+
 type TopologyEdge struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	SourceId      string                 `protobuf:"bytes,2,opt,name=source_id,json=sourceId,proto3" json:"source_id,omitempty"`
 	TargetId      string                 `protobuf:"bytes,3,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
 	Label         string                 `protobuf:"bytes,4,opt,name=label,proto3" json:"label,omitempty"`
+	NicName       string                 `protobuf:"bytes,5,opt,name=nic_name,json=nicName,proto3" json:"nic_name,omitempty"`
+	VlanId        uint32                 `protobuf:"varint,6,opt,name=vlan_id,json=vlanId,proto3" json:"vlan_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -617,6 +749,20 @@ func (x *TopologyEdge) GetLabel() string {
 		return x.Label
 	}
 	return ""
+}
+
+func (x *TopologyEdge) GetNicName() string {
+	if x != nil {
+		return x.NicName
+	}
+	return ""
+}
+
+func (x *TopologyEdge) GetVlanId() uint32 {
+	if x != nil {
+		return x.VlanId
+	}
+	return 0
 }
 
 type NetworkTopology struct {
@@ -1871,11 +2017,463 @@ func (x *WatchTopologyResponse) GetTopology() *NetworkTopology {
 	return nil
 }
 
+type TraceHop struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Index              uint32                 `protobuf:"varint,1,opt,name=index,proto3" json:"index,omitempty"`
+	Kind               TraceHopKind           `protobuf:"varint,2,opt,name=kind,proto3,enum=ark.v1.TraceHopKind" json:"kind,omitempty"`
+	DatapathName       string                 `protobuf:"bytes,3,opt,name=datapath_name,json=datapathName,proto3" json:"datapath_name,omitempty"`
+	NodeId             string                 `protobuf:"bytes,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Direction          RuleDirection          `protobuf:"varint,5,opt,name=direction,proto3,enum=ark.v1.RuleDirection" json:"direction,omitempty"`
+	MatchedRuleId      string                 `protobuf:"bytes,6,opt,name=matched_rule_id,json=matchedRuleId,proto3" json:"matched_rule_id,omitempty"`
+	MatchedFlow        string                 `protobuf:"bytes,7,opt,name=matched_flow,json=matchedFlow,proto3" json:"matched_flow,omitempty"`
+	Verdict            TraceVerdict           `protobuf:"varint,8,opt,name=verdict,proto3,enum=ark.v1.TraceVerdict" json:"verdict,omitempty"`
+	SimulatedLatencyUs uint32                 `protobuf:"varint,9,opt,name=simulated_latency_us,json=simulatedLatencyUs,proto3" json:"simulated_latency_us,omitempty"`
+	Detail             string                 `protobuf:"bytes,10,opt,name=detail,proto3" json:"detail,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *TraceHop) Reset() {
+	*x = TraceHop{}
+	mi := &file_ark_v1_network_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TraceHop) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TraceHop) ProtoMessage() {}
+
+func (x *TraceHop) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_network_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TraceHop.ProtoReflect.Descriptor instead.
+func (*TraceHop) Descriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *TraceHop) GetIndex() uint32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *TraceHop) GetKind() TraceHopKind {
+	if x != nil {
+		return x.Kind
+	}
+	return TraceHopKind_TRACE_HOP_KIND_UNSPECIFIED
+}
+
+func (x *TraceHop) GetDatapathName() string {
+	if x != nil {
+		return x.DatapathName
+	}
+	return ""
+}
+
+func (x *TraceHop) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *TraceHop) GetDirection() RuleDirection {
+	if x != nil {
+		return x.Direction
+	}
+	return RuleDirection_RULE_DIRECTION_UNSPECIFIED
+}
+
+func (x *TraceHop) GetMatchedRuleId() string {
+	if x != nil {
+		return x.MatchedRuleId
+	}
+	return ""
+}
+
+func (x *TraceHop) GetMatchedFlow() string {
+	if x != nil {
+		return x.MatchedFlow
+	}
+	return ""
+}
+
+func (x *TraceHop) GetVerdict() TraceVerdict {
+	if x != nil {
+		return x.Verdict
+	}
+	return TraceVerdict_TRACE_VERDICT_UNSPECIFIED
+}
+
+func (x *TraceHop) GetSimulatedLatencyUs() uint32 {
+	if x != nil {
+		return x.SimulatedLatencyUs
+	}
+	return 0
+}
+
+func (x *TraceHop) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+type TracePacketRequest struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	TenantId              string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	SourceWorkloadId      string                 `protobuf:"bytes,2,opt,name=source_workload_id,json=sourceWorkloadId,proto3" json:"source_workload_id,omitempty"`
+	SourceNicName         string                 `protobuf:"bytes,3,opt,name=source_nic_name,json=sourceNicName,proto3" json:"source_nic_name,omitempty"`
+	DestinationWorkloadId string                 `protobuf:"bytes,4,opt,name=destination_workload_id,json=destinationWorkloadId,proto3" json:"destination_workload_id,omitempty"`
+	DestinationIp         string                 `protobuf:"bytes,5,opt,name=destination_ip,json=destinationIp,proto3" json:"destination_ip,omitempty"`
+	Protocol              string                 `protobuf:"bytes,6,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	DestinationPort       uint32                 `protobuf:"varint,7,opt,name=destination_port,json=destinationPort,proto3" json:"destination_port,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *TracePacketRequest) Reset() {
+	*x = TracePacketRequest{}
+	mi := &file_ark_v1_network_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TracePacketRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TracePacketRequest) ProtoMessage() {}
+
+func (x *TracePacketRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_network_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TracePacketRequest.ProtoReflect.Descriptor instead.
+func (*TracePacketRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *TracePacketRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *TracePacketRequest) GetSourceWorkloadId() string {
+	if x != nil {
+		return x.SourceWorkloadId
+	}
+	return ""
+}
+
+func (x *TracePacketRequest) GetSourceNicName() string {
+	if x != nil {
+		return x.SourceNicName
+	}
+	return ""
+}
+
+func (x *TracePacketRequest) GetDestinationWorkloadId() string {
+	if x != nil {
+		return x.DestinationWorkloadId
+	}
+	return ""
+}
+
+func (x *TracePacketRequest) GetDestinationIp() string {
+	if x != nil {
+		return x.DestinationIp
+	}
+	return ""
+}
+
+func (x *TracePacketRequest) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *TracePacketRequest) GetDestinationPort() uint32 {
+	if x != nil {
+		return x.DestinationPort
+	}
+	return 0
+}
+
+type TracePacketResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FinalVerdict  TraceVerdict           `protobuf:"varint,1,opt,name=final_verdict,json=finalVerdict,proto3,enum=ark.v1.TraceVerdict" json:"final_verdict,omitempty"`
+	Summary       string                 `protobuf:"bytes,2,opt,name=summary,proto3" json:"summary,omitempty"`
+	Hops          []*TraceHop            `protobuf:"bytes,3,rep,name=hops,proto3" json:"hops,omitempty"`
+	EngineMode    string                 `protobuf:"bytes,4,opt,name=engine_mode,json=engineMode,proto3" json:"engine_mode,omitempty"`
+	DurationMs    uint32                 `protobuf:"varint,5,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TracePacketResponse) Reset() {
+	*x = TracePacketResponse{}
+	mi := &file_ark_v1_network_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TracePacketResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TracePacketResponse) ProtoMessage() {}
+
+func (x *TracePacketResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_network_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TracePacketResponse.ProtoReflect.Descriptor instead.
+func (*TracePacketResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *TracePacketResponse) GetFinalVerdict() TraceVerdict {
+	if x != nil {
+		return x.FinalVerdict
+	}
+	return TraceVerdict_TRACE_VERDICT_UNSPECIFIED
+}
+
+func (x *TracePacketResponse) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *TracePacketResponse) GetHops() []*TraceHop {
+	if x != nil {
+		return x.Hops
+	}
+	return nil
+}
+
+func (x *TracePacketResponse) GetEngineMode() string {
+	if x != nil {
+		return x.EngineMode
+	}
+	return ""
+}
+
+func (x *TracePacketResponse) GetDurationMs() uint32 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+type RewireWorkloadNicRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantId       string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	WorkloadId     string                 `protobuf:"bytes,2,opt,name=workload_id,json=workloadId,proto3" json:"workload_id,omitempty"`
+	NicName        string                 `protobuf:"bytes,3,opt,name=nic_name,json=nicName,proto3" json:"nic_name,omitempty"`
+	TargetSubnetId string                 `protobuf:"bytes,4,opt,name=target_subnet_id,json=targetSubnetId,proto3" json:"target_subnet_id,omitempty"`
+	IpAddress      string                 `protobuf:"bytes,5,opt,name=ip_address,json=ipAddress,proto3" json:"ip_address,omitempty"`
+	Mode           TransactionMode        `protobuf:"varint,6,opt,name=mode,proto3,enum=ark.v1.TransactionMode" json:"mode,omitempty"`
+	DryRunOnly     bool                   `protobuf:"varint,7,opt,name=dry_run_only,json=dryRunOnly,proto3" json:"dry_run_only,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RewireWorkloadNicRequest) Reset() {
+	*x = RewireWorkloadNicRequest{}
+	mi := &file_ark_v1_network_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RewireWorkloadNicRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RewireWorkloadNicRequest) ProtoMessage() {}
+
+func (x *RewireWorkloadNicRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_network_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RewireWorkloadNicRequest.ProtoReflect.Descriptor instead.
+func (*RewireWorkloadNicRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *RewireWorkloadNicRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *RewireWorkloadNicRequest) GetWorkloadId() string {
+	if x != nil {
+		return x.WorkloadId
+	}
+	return ""
+}
+
+func (x *RewireWorkloadNicRequest) GetNicName() string {
+	if x != nil {
+		return x.NicName
+	}
+	return ""
+}
+
+func (x *RewireWorkloadNicRequest) GetTargetSubnetId() string {
+	if x != nil {
+		return x.TargetSubnetId
+	}
+	return ""
+}
+
+func (x *RewireWorkloadNicRequest) GetIpAddress() string {
+	if x != nil {
+		return x.IpAddress
+	}
+	return ""
+}
+
+func (x *RewireWorkloadNicRequest) GetMode() TransactionMode {
+	if x != nil {
+		return x.Mode
+	}
+	return TransactionMode_TRANSACTION_MODE_UNSPECIFIED
+}
+
+func (x *RewireWorkloadNicRequest) GetDryRunOnly() bool {
+	if x != nil {
+		return x.DryRunOnly
+	}
+	return false
+}
+
+type RewireWorkloadNicResponse struct {
+	state           protoimpl.MessageState       `protogen:"open.v1"`
+	Workload        *Workload                    `protobuf:"bytes,1,opt,name=workload,proto3" json:"workload,omitempty"`
+	AllocatedIp     string                       `protobuf:"bytes,2,opt,name=allocated_ip,json=allocatedIp,proto3" json:"allocated_ip,omitempty"`
+	StagedOperation *TransactionOperation        `protobuf:"bytes,3,opt,name=staged_operation,json=stagedOperation,proto3" json:"staged_operation,omitempty"`
+	Validation      *ValidateTransactionResponse `protobuf:"bytes,4,opt,name=validation,proto3" json:"validation,omitempty"`
+	Receipt         *MutationReceipt             `protobuf:"bytes,5,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *RewireWorkloadNicResponse) Reset() {
+	*x = RewireWorkloadNicResponse{}
+	mi := &file_ark_v1_network_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RewireWorkloadNicResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RewireWorkloadNicResponse) ProtoMessage() {}
+
+func (x *RewireWorkloadNicResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_network_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RewireWorkloadNicResponse.ProtoReflect.Descriptor instead.
+func (*RewireWorkloadNicResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_network_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *RewireWorkloadNicResponse) GetWorkload() *Workload {
+	if x != nil {
+		return x.Workload
+	}
+	return nil
+}
+
+func (x *RewireWorkloadNicResponse) GetAllocatedIp() string {
+	if x != nil {
+		return x.AllocatedIp
+	}
+	return ""
+}
+
+func (x *RewireWorkloadNicResponse) GetStagedOperation() *TransactionOperation {
+	if x != nil {
+		return x.StagedOperation
+	}
+	return nil
+}
+
+func (x *RewireWorkloadNicResponse) GetValidation() *ValidateTransactionResponse {
+	if x != nil {
+		return x.Validation
+	}
+	return nil
+}
+
+func (x *RewireWorkloadNicResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
 var File_ark_v1_network_proto protoreflect.FileDescriptor
 
 const file_ark_v1_network_proto_rawDesc = "" +
 	"\n" +
-	"\x14ark/v1/network.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\"\xf3\x01\n" +
+	"\x14ark/v1/network.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\x1a\x18ark/v1/transaction.proto\x1a\x15ark/v1/workload.proto\"\xf3\x01\n" +
 	"\fSecurityRule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x123\n" +
 	"\tdirection\x18\x02 \x01(\x0e2\x15.ark.v1.RuleDirectionR\tdirection\x12-\n" +
@@ -1913,7 +2511,7 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\ttotal_ips\x18\v \x01(\rR\btotalIps\x12;\n" +
 	"\x0esecurity_rules\x18\f \x03(\v2\x14.ark.v1.SecurityRuleR\rsecurityRules\x12\x16\n" +
 	"\x06synced\x18\r \x01(\bR\x06synced\x127\n" +
-	"\trelations\x18\x0e \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\"\xa7\x02\n" +
+	"\trelations\x18\x0e \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\"\xe0\x02\n" +
 	"\fTopologyNode\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04kind\x18\x02 \x01(\tR\x04kind\x12\x14\n" +
@@ -1921,15 +2519,18 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\fprimary_addr\x18\x04 \x01(\tR\vprimaryAddr\x12%\n" +
 	"\x0esecondary_addr\x18\x05 \x01(\tR\rsecondaryAddr\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x12>\n" +
-	"\bmetadata\x18\a \x03(\v2\".ark.v1.TopologyNode.MetadataEntryR\bmetadata\x1a;\n" +
+	"\bmetadata\x18\a \x03(\v2\".ark.v1.TopologyNode.MetadataEntryR\bmetadata\x127\n" +
+	"\trelations\x18\b \x01(\v2\x19.ark.v1.ResourceRelationsR\trelations\x1a;\n" +
 	"\rMetadataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"n\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xa2\x01\n" +
 	"\fTopologyEdge\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tsource_id\x18\x02 \x01(\tR\bsourceId\x12\x1b\n" +
 	"\ttarget_id\x18\x03 \x01(\tR\btargetId\x12\x14\n" +
-	"\x05label\x18\x04 \x01(\tR\x05label\"i\n" +
+	"\x05label\x18\x04 \x01(\tR\x05label\x12\x19\n" +
+	"\bnic_name\x18\x05 \x01(\tR\anicName\x12\x17\n" +
+	"\avlan_id\x18\x06 \x01(\rR\x06vlanId\"i\n" +
 	"\x0fNetworkTopology\x12*\n" +
 	"\x05nodes\x18\x01 \x03(\v2\x14.ark.v1.TopologyNodeR\x05nodes\x12*\n" +
 	"\x05edges\x18\x02 \x03(\v2\x14.ark.v1.TopologyEdgeR\x05edges\".\n" +
@@ -2013,7 +2614,54 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x15\n" +
 	"\x06vpc_id\x18\x02 \x01(\tR\x05vpcId\"L\n" +
 	"\x15WatchTopologyResponse\x123\n" +
-	"\btopology\x18\x01 \x01(\v2\x17.ark.v1.NetworkTopologyR\btopology*f\n" +
+	"\btopology\x18\x01 \x01(\v2\x17.ark.v1.NetworkTopologyR\btopology\"\x82\x03\n" +
+	"\bTraceHop\x12\x14\n" +
+	"\x05index\x18\x01 \x01(\rR\x05index\x12(\n" +
+	"\x04kind\x18\x02 \x01(\x0e2\x14.ark.v1.TraceHopKindR\x04kind\x12#\n" +
+	"\rdatapath_name\x18\x03 \x01(\tR\fdatapathName\x12\x17\n" +
+	"\anode_id\x18\x04 \x01(\tR\x06nodeId\x123\n" +
+	"\tdirection\x18\x05 \x01(\x0e2\x15.ark.v1.RuleDirectionR\tdirection\x12&\n" +
+	"\x0fmatched_rule_id\x18\x06 \x01(\tR\rmatchedRuleId\x12!\n" +
+	"\fmatched_flow\x18\a \x01(\tR\vmatchedFlow\x12.\n" +
+	"\averdict\x18\b \x01(\x0e2\x14.ark.v1.TraceVerdictR\averdict\x120\n" +
+	"\x14simulated_latency_us\x18\t \x01(\rR\x12simulatedLatencyUs\x12\x16\n" +
+	"\x06detail\x18\n" +
+	" \x01(\tR\x06detail\"\xad\x02\n" +
+	"\x12TracePacketRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12,\n" +
+	"\x12source_workload_id\x18\x02 \x01(\tR\x10sourceWorkloadId\x12&\n" +
+	"\x0fsource_nic_name\x18\x03 \x01(\tR\rsourceNicName\x126\n" +
+	"\x17destination_workload_id\x18\x04 \x01(\tR\x15destinationWorkloadId\x12%\n" +
+	"\x0edestination_ip\x18\x05 \x01(\tR\rdestinationIp\x12\x1a\n" +
+	"\bprotocol\x18\x06 \x01(\tR\bprotocol\x12)\n" +
+	"\x10destination_port\x18\a \x01(\rR\x0fdestinationPort\"\xd2\x01\n" +
+	"\x13TracePacketResponse\x129\n" +
+	"\rfinal_verdict\x18\x01 \x01(\x0e2\x14.ark.v1.TraceVerdictR\ffinalVerdict\x12\x18\n" +
+	"\asummary\x18\x02 \x01(\tR\asummary\x12$\n" +
+	"\x04hops\x18\x03 \x03(\v2\x10.ark.v1.TraceHopR\x04hops\x12\x1f\n" +
+	"\vengine_mode\x18\x04 \x01(\tR\n" +
+	"engineMode\x12\x1f\n" +
+	"\vduration_ms\x18\x05 \x01(\rR\n" +
+	"durationMs\"\x8b\x02\n" +
+	"\x18RewireWorkloadNicRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1f\n" +
+	"\vworkload_id\x18\x02 \x01(\tR\n" +
+	"workloadId\x12\x19\n" +
+	"\bnic_name\x18\x03 \x01(\tR\anicName\x12(\n" +
+	"\x10target_subnet_id\x18\x04 \x01(\tR\x0etargetSubnetId\x12\x1d\n" +
+	"\n" +
+	"ip_address\x18\x05 \x01(\tR\tipAddress\x12+\n" +
+	"\x04mode\x18\x06 \x01(\x0e2\x17.ark.v1.TransactionModeR\x04mode\x12 \n" +
+	"\fdry_run_only\x18\a \x01(\bR\n" +
+	"dryRunOnly\"\xad\x02\n" +
+	"\x19RewireWorkloadNicResponse\x12,\n" +
+	"\bworkload\x18\x01 \x01(\v2\x10.ark.v1.WorkloadR\bworkload\x12!\n" +
+	"\fallocated_ip\x18\x02 \x01(\tR\vallocatedIp\x12G\n" +
+	"\x10staged_operation\x18\x03 \x01(\v2\x1c.ark.v1.TransactionOperationR\x0fstagedOperation\x12C\n" +
+	"\n" +
+	"validation\x18\x04 \x01(\v2#.ark.v1.ValidateTransactionResponseR\n" +
+	"validation\x121\n" +
+	"\areceipt\x18\x05 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt*f\n" +
 	"\rRuleDirection\x12\x1e\n" +
 	"\x1aRULE_DIRECTION_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16RULE_DIRECTION_INGRESS\x10\x01\x12\x19\n" +
@@ -2021,7 +2669,23 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\vRuleVerdict\x12\x1c\n" +
 	"\x18RULE_VERDICT_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12RULE_VERDICT_ALLOW\x10\x01\x12\x15\n" +
-	"\x11RULE_VERDICT_DENY\x10\x022\xc5\x06\n" +
+	"\x11RULE_VERDICT_DENY\x10\x02*\xb8\x01\n" +
+	"\fTraceVerdict\x12\x1d\n" +
+	"\x19TRACE_VERDICT_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13TRACE_VERDICT_ALLOW\x10\x01\x12\x16\n" +
+	"\x12TRACE_VERDICT_DROP\x10\x02\x12\x18\n" +
+	"\x14TRACE_VERDICT_REJECT\x10\x03\x12\x1f\n" +
+	"\x1bTRACE_VERDICT_REDIRECT_SNAT\x10\x04\x12\x1d\n" +
+	"\x19TRACE_VERDICT_UNREACHABLE\x10\x05*\x95\x02\n" +
+	"\fTraceHopKind\x12\x1e\n" +
+	"\x1aTRACE_HOP_KIND_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x1aTRACE_HOP_KIND_SOURCE_PORT\x10\x01\x12!\n" +
+	"\x1dTRACE_HOP_KIND_LOGICAL_SWITCH\x10\x02\x12\x16\n" +
+	"\x12TRACE_HOP_KIND_ACL\x10\x03\x12!\n" +
+	"\x1dTRACE_HOP_KIND_LOGICAL_ROUTER\x10\x04\x12\x1e\n" +
+	"\x1aTRACE_HOP_KIND_NAT_GATEWAY\x10\x05\x12#\n" +
+	"\x1fTRACE_HOP_KIND_DESTINATION_PORT\x10\x06\x12\"\n" +
+	"\x1eTRACE_HOP_KIND_PHYSICAL_UPLINK\x10\a2\xc5\x06\n" +
 	"\x0eNetworkService\x12=\n" +
 	"\bListVpcs\x12\x17.ark.v1.ListVpcsRequest\x1a\x18.ark.v1.ListVpcsResponse\x12@\n" +
 	"\tCreateVpc\x12\x18.ark.v1.CreateVpcRequest\x1a\x19.ark.v1.CreateVpcResponse\x12@\n" +
@@ -2033,7 +2697,11 @@ const file_ark_v1_network_proto_rawDesc = "" +
 	"\x10AttachFloatingIp\x12\x1f.ark.v1.AttachFloatingIpRequest\x1a .ark.v1.AttachFloatingIpResponse\x12X\n" +
 	"\x11ReleaseFloatingIp\x12 .ark.v1.ReleaseFloatingIpRequest\x1a!.ark.v1.ReleaseFloatingIpResponse\x12F\n" +
 	"\vGetTopology\x12\x1a.ark.v1.GetTopologyRequest\x1a\x1b.ark.v1.GetTopologyResponse\x12N\n" +
-	"\rWatchTopology\x12\x1c.ark.v1.WatchTopologyRequest\x1a\x1d.ark.v1.WatchTopologyResponse0\x01B\x8a\x01\n" +
+	"\rWatchTopology\x12\x1c.ark.v1.WatchTopologyRequest\x1a\x1d.ark.v1.WatchTopologyResponse0\x012c\n" +
+	"\x19NetworkDiagnosticsService\x12F\n" +
+	"\vTracePacket\x12\x1a.ark.v1.TracePacketRequest\x1a\x1b.ark.v1.TracePacketResponse2k\n" +
+	"\x0fPatchBayService\x12X\n" +
+	"\x11RewireWorkloadNic\x12 .ark.v1.RewireWorkloadNicRequest\x1a!.ark.v1.RewireWorkloadNicResponseB\x8a\x01\n" +
 	"\n" +
 	"com.ark.v1B\fNetworkProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 
@@ -2049,94 +2717,120 @@ func file_ark_v1_network_proto_rawDescGZIP() []byte {
 	return file_ark_v1_network_proto_rawDescData
 }
 
-var file_ark_v1_network_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_ark_v1_network_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_ark_v1_network_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_ark_v1_network_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_ark_v1_network_proto_goTypes = []any{
-	(RuleDirection)(0),                // 0: ark.v1.RuleDirection
-	(RuleVerdict)(0),                  // 1: ark.v1.RuleVerdict
-	(*SecurityRule)(nil),              // 2: ark.v1.SecurityRule
-	(*Vpc)(nil),                       // 3: ark.v1.Vpc
-	(*Subnet)(nil),                    // 4: ark.v1.Subnet
-	(*TopologyNode)(nil),              // 5: ark.v1.TopologyNode
-	(*TopologyEdge)(nil),              // 6: ark.v1.TopologyEdge
-	(*NetworkTopology)(nil),           // 7: ark.v1.NetworkTopology
-	(*ListVpcsRequest)(nil),           // 8: ark.v1.ListVpcsRequest
-	(*ListVpcsResponse)(nil),          // 9: ark.v1.ListVpcsResponse
-	(*CreateVpcRequest)(nil),          // 10: ark.v1.CreateVpcRequest
-	(*CreateVpcResponse)(nil),         // 11: ark.v1.CreateVpcResponse
-	(*DeleteVpcRequest)(nil),          // 12: ark.v1.DeleteVpcRequest
-	(*DeleteVpcResponse)(nil),         // 13: ark.v1.DeleteVpcResponse
-	(*ListSubnetsRequest)(nil),        // 14: ark.v1.ListSubnetsRequest
-	(*ListSubnetsResponse)(nil),       // 15: ark.v1.ListSubnetsResponse
-	(*CreateSubnetRequest)(nil),       // 16: ark.v1.CreateSubnetRequest
-	(*CreateSubnetResponse)(nil),      // 17: ark.v1.CreateSubnetResponse
-	(*UpdateSubnetRequest)(nil),       // 18: ark.v1.UpdateSubnetRequest
-	(*UpdateSubnetResponse)(nil),      // 19: ark.v1.UpdateSubnetResponse
-	(*DeleteSubnetRequest)(nil),       // 20: ark.v1.DeleteSubnetRequest
-	(*DeleteSubnetResponse)(nil),      // 21: ark.v1.DeleteSubnetResponse
-	(*AttachFloatingIpRequest)(nil),   // 22: ark.v1.AttachFloatingIpRequest
-	(*AttachFloatingIpResponse)(nil),  // 23: ark.v1.AttachFloatingIpResponse
-	(*ReleaseFloatingIpRequest)(nil),  // 24: ark.v1.ReleaseFloatingIpRequest
-	(*ReleaseFloatingIpResponse)(nil), // 25: ark.v1.ReleaseFloatingIpResponse
-	(*GetTopologyRequest)(nil),        // 26: ark.v1.GetTopologyRequest
-	(*GetTopologyResponse)(nil),       // 27: ark.v1.GetTopologyResponse
-	(*WatchTopologyRequest)(nil),      // 28: ark.v1.WatchTopologyRequest
-	(*WatchTopologyResponse)(nil),     // 29: ark.v1.WatchTopologyResponse
-	nil,                               // 30: ark.v1.TopologyNode.MetadataEntry
-	(*ResourceRelations)(nil),         // 31: ark.v1.ResourceRelations
-	(*MutationReceipt)(nil),           // 32: ark.v1.MutationReceipt
+	(RuleDirection)(0),                  // 0: ark.v1.RuleDirection
+	(RuleVerdict)(0),                    // 1: ark.v1.RuleVerdict
+	(TraceVerdict)(0),                   // 2: ark.v1.TraceVerdict
+	(TraceHopKind)(0),                   // 3: ark.v1.TraceHopKind
+	(*SecurityRule)(nil),                // 4: ark.v1.SecurityRule
+	(*Vpc)(nil),                         // 5: ark.v1.Vpc
+	(*Subnet)(nil),                      // 6: ark.v1.Subnet
+	(*TopologyNode)(nil),                // 7: ark.v1.TopologyNode
+	(*TopologyEdge)(nil),                // 8: ark.v1.TopologyEdge
+	(*NetworkTopology)(nil),             // 9: ark.v1.NetworkTopology
+	(*ListVpcsRequest)(nil),             // 10: ark.v1.ListVpcsRequest
+	(*ListVpcsResponse)(nil),            // 11: ark.v1.ListVpcsResponse
+	(*CreateVpcRequest)(nil),            // 12: ark.v1.CreateVpcRequest
+	(*CreateVpcResponse)(nil),           // 13: ark.v1.CreateVpcResponse
+	(*DeleteVpcRequest)(nil),            // 14: ark.v1.DeleteVpcRequest
+	(*DeleteVpcResponse)(nil),           // 15: ark.v1.DeleteVpcResponse
+	(*ListSubnetsRequest)(nil),          // 16: ark.v1.ListSubnetsRequest
+	(*ListSubnetsResponse)(nil),         // 17: ark.v1.ListSubnetsResponse
+	(*CreateSubnetRequest)(nil),         // 18: ark.v1.CreateSubnetRequest
+	(*CreateSubnetResponse)(nil),        // 19: ark.v1.CreateSubnetResponse
+	(*UpdateSubnetRequest)(nil),         // 20: ark.v1.UpdateSubnetRequest
+	(*UpdateSubnetResponse)(nil),        // 21: ark.v1.UpdateSubnetResponse
+	(*DeleteSubnetRequest)(nil),         // 22: ark.v1.DeleteSubnetRequest
+	(*DeleteSubnetResponse)(nil),        // 23: ark.v1.DeleteSubnetResponse
+	(*AttachFloatingIpRequest)(nil),     // 24: ark.v1.AttachFloatingIpRequest
+	(*AttachFloatingIpResponse)(nil),    // 25: ark.v1.AttachFloatingIpResponse
+	(*ReleaseFloatingIpRequest)(nil),    // 26: ark.v1.ReleaseFloatingIpRequest
+	(*ReleaseFloatingIpResponse)(nil),   // 27: ark.v1.ReleaseFloatingIpResponse
+	(*GetTopologyRequest)(nil),          // 28: ark.v1.GetTopologyRequest
+	(*GetTopologyResponse)(nil),         // 29: ark.v1.GetTopologyResponse
+	(*WatchTopologyRequest)(nil),        // 30: ark.v1.WatchTopologyRequest
+	(*WatchTopologyResponse)(nil),       // 31: ark.v1.WatchTopologyResponse
+	(*TraceHop)(nil),                    // 32: ark.v1.TraceHop
+	(*TracePacketRequest)(nil),          // 33: ark.v1.TracePacketRequest
+	(*TracePacketResponse)(nil),         // 34: ark.v1.TracePacketResponse
+	(*RewireWorkloadNicRequest)(nil),    // 35: ark.v1.RewireWorkloadNicRequest
+	(*RewireWorkloadNicResponse)(nil),   // 36: ark.v1.RewireWorkloadNicResponse
+	nil,                                 // 37: ark.v1.TopologyNode.MetadataEntry
+	(*ResourceRelations)(nil),           // 38: ark.v1.ResourceRelations
+	(*MutationReceipt)(nil),             // 39: ark.v1.MutationReceipt
+	(TransactionMode)(0),                // 40: ark.v1.TransactionMode
+	(*Workload)(nil),                    // 41: ark.v1.Workload
+	(*TransactionOperation)(nil),        // 42: ark.v1.TransactionOperation
+	(*ValidateTransactionResponse)(nil), // 43: ark.v1.ValidateTransactionResponse
 }
 var file_ark_v1_network_proto_depIdxs = []int32{
 	0,  // 0: ark.v1.SecurityRule.direction:type_name -> ark.v1.RuleDirection
 	1,  // 1: ark.v1.SecurityRule.verdict:type_name -> ark.v1.RuleVerdict
-	2,  // 2: ark.v1.Subnet.security_rules:type_name -> ark.v1.SecurityRule
-	31, // 3: ark.v1.Subnet.relations:type_name -> ark.v1.ResourceRelations
-	30, // 4: ark.v1.TopologyNode.metadata:type_name -> ark.v1.TopologyNode.MetadataEntry
-	5,  // 5: ark.v1.NetworkTopology.nodes:type_name -> ark.v1.TopologyNode
-	6,  // 6: ark.v1.NetworkTopology.edges:type_name -> ark.v1.TopologyEdge
-	3,  // 7: ark.v1.ListVpcsResponse.vpcs:type_name -> ark.v1.Vpc
-	3,  // 8: ark.v1.CreateVpcResponse.vpc:type_name -> ark.v1.Vpc
-	32, // 9: ark.v1.CreateVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
-	32, // 10: ark.v1.DeleteVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
-	4,  // 11: ark.v1.ListSubnetsResponse.subnets:type_name -> ark.v1.Subnet
-	2,  // 12: ark.v1.CreateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
-	4,  // 13: ark.v1.CreateSubnetResponse.subnet:type_name -> ark.v1.Subnet
-	32, // 14: ark.v1.CreateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
-	2,  // 15: ark.v1.UpdateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
-	4,  // 16: ark.v1.UpdateSubnetResponse.subnet:type_name -> ark.v1.Subnet
-	32, // 17: ark.v1.UpdateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
-	32, // 18: ark.v1.DeleteSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
-	32, // 19: ark.v1.AttachFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
-	32, // 20: ark.v1.ReleaseFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
-	7,  // 21: ark.v1.GetTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
-	7,  // 22: ark.v1.WatchTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
-	8,  // 23: ark.v1.NetworkService.ListVpcs:input_type -> ark.v1.ListVpcsRequest
-	10, // 24: ark.v1.NetworkService.CreateVpc:input_type -> ark.v1.CreateVpcRequest
-	12, // 25: ark.v1.NetworkService.DeleteVpc:input_type -> ark.v1.DeleteVpcRequest
-	14, // 26: ark.v1.NetworkService.ListSubnets:input_type -> ark.v1.ListSubnetsRequest
-	16, // 27: ark.v1.NetworkService.CreateSubnet:input_type -> ark.v1.CreateSubnetRequest
-	18, // 28: ark.v1.NetworkService.UpdateSubnet:input_type -> ark.v1.UpdateSubnetRequest
-	20, // 29: ark.v1.NetworkService.DeleteSubnet:input_type -> ark.v1.DeleteSubnetRequest
-	22, // 30: ark.v1.NetworkService.AttachFloatingIp:input_type -> ark.v1.AttachFloatingIpRequest
-	24, // 31: ark.v1.NetworkService.ReleaseFloatingIp:input_type -> ark.v1.ReleaseFloatingIpRequest
-	26, // 32: ark.v1.NetworkService.GetTopology:input_type -> ark.v1.GetTopologyRequest
-	28, // 33: ark.v1.NetworkService.WatchTopology:input_type -> ark.v1.WatchTopologyRequest
-	9,  // 34: ark.v1.NetworkService.ListVpcs:output_type -> ark.v1.ListVpcsResponse
-	11, // 35: ark.v1.NetworkService.CreateVpc:output_type -> ark.v1.CreateVpcResponse
-	13, // 36: ark.v1.NetworkService.DeleteVpc:output_type -> ark.v1.DeleteVpcResponse
-	15, // 37: ark.v1.NetworkService.ListSubnets:output_type -> ark.v1.ListSubnetsResponse
-	17, // 38: ark.v1.NetworkService.CreateSubnet:output_type -> ark.v1.CreateSubnetResponse
-	19, // 39: ark.v1.NetworkService.UpdateSubnet:output_type -> ark.v1.UpdateSubnetResponse
-	21, // 40: ark.v1.NetworkService.DeleteSubnet:output_type -> ark.v1.DeleteSubnetResponse
-	23, // 41: ark.v1.NetworkService.AttachFloatingIp:output_type -> ark.v1.AttachFloatingIpResponse
-	25, // 42: ark.v1.NetworkService.ReleaseFloatingIp:output_type -> ark.v1.ReleaseFloatingIpResponse
-	27, // 43: ark.v1.NetworkService.GetTopology:output_type -> ark.v1.GetTopologyResponse
-	29, // 44: ark.v1.NetworkService.WatchTopology:output_type -> ark.v1.WatchTopologyResponse
-	34, // [34:45] is the sub-list for method output_type
-	23, // [23:34] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	4,  // 2: ark.v1.Subnet.security_rules:type_name -> ark.v1.SecurityRule
+	38, // 3: ark.v1.Subnet.relations:type_name -> ark.v1.ResourceRelations
+	37, // 4: ark.v1.TopologyNode.metadata:type_name -> ark.v1.TopologyNode.MetadataEntry
+	38, // 5: ark.v1.TopologyNode.relations:type_name -> ark.v1.ResourceRelations
+	7,  // 6: ark.v1.NetworkTopology.nodes:type_name -> ark.v1.TopologyNode
+	8,  // 7: ark.v1.NetworkTopology.edges:type_name -> ark.v1.TopologyEdge
+	5,  // 8: ark.v1.ListVpcsResponse.vpcs:type_name -> ark.v1.Vpc
+	5,  // 9: ark.v1.CreateVpcResponse.vpc:type_name -> ark.v1.Vpc
+	39, // 10: ark.v1.CreateVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
+	39, // 11: ark.v1.DeleteVpcResponse.receipt:type_name -> ark.v1.MutationReceipt
+	6,  // 12: ark.v1.ListSubnetsResponse.subnets:type_name -> ark.v1.Subnet
+	4,  // 13: ark.v1.CreateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
+	6,  // 14: ark.v1.CreateSubnetResponse.subnet:type_name -> ark.v1.Subnet
+	39, // 15: ark.v1.CreateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
+	4,  // 16: ark.v1.UpdateSubnetRequest.security_rules:type_name -> ark.v1.SecurityRule
+	6,  // 17: ark.v1.UpdateSubnetResponse.subnet:type_name -> ark.v1.Subnet
+	39, // 18: ark.v1.UpdateSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
+	39, // 19: ark.v1.DeleteSubnetResponse.receipt:type_name -> ark.v1.MutationReceipt
+	39, // 20: ark.v1.AttachFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
+	39, // 21: ark.v1.ReleaseFloatingIpResponse.receipt:type_name -> ark.v1.MutationReceipt
+	9,  // 22: ark.v1.GetTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
+	9,  // 23: ark.v1.WatchTopologyResponse.topology:type_name -> ark.v1.NetworkTopology
+	3,  // 24: ark.v1.TraceHop.kind:type_name -> ark.v1.TraceHopKind
+	0,  // 25: ark.v1.TraceHop.direction:type_name -> ark.v1.RuleDirection
+	2,  // 26: ark.v1.TraceHop.verdict:type_name -> ark.v1.TraceVerdict
+	2,  // 27: ark.v1.TracePacketResponse.final_verdict:type_name -> ark.v1.TraceVerdict
+	32, // 28: ark.v1.TracePacketResponse.hops:type_name -> ark.v1.TraceHop
+	40, // 29: ark.v1.RewireWorkloadNicRequest.mode:type_name -> ark.v1.TransactionMode
+	41, // 30: ark.v1.RewireWorkloadNicResponse.workload:type_name -> ark.v1.Workload
+	42, // 31: ark.v1.RewireWorkloadNicResponse.staged_operation:type_name -> ark.v1.TransactionOperation
+	43, // 32: ark.v1.RewireWorkloadNicResponse.validation:type_name -> ark.v1.ValidateTransactionResponse
+	39, // 33: ark.v1.RewireWorkloadNicResponse.receipt:type_name -> ark.v1.MutationReceipt
+	10, // 34: ark.v1.NetworkService.ListVpcs:input_type -> ark.v1.ListVpcsRequest
+	12, // 35: ark.v1.NetworkService.CreateVpc:input_type -> ark.v1.CreateVpcRequest
+	14, // 36: ark.v1.NetworkService.DeleteVpc:input_type -> ark.v1.DeleteVpcRequest
+	16, // 37: ark.v1.NetworkService.ListSubnets:input_type -> ark.v1.ListSubnetsRequest
+	18, // 38: ark.v1.NetworkService.CreateSubnet:input_type -> ark.v1.CreateSubnetRequest
+	20, // 39: ark.v1.NetworkService.UpdateSubnet:input_type -> ark.v1.UpdateSubnetRequest
+	22, // 40: ark.v1.NetworkService.DeleteSubnet:input_type -> ark.v1.DeleteSubnetRequest
+	24, // 41: ark.v1.NetworkService.AttachFloatingIp:input_type -> ark.v1.AttachFloatingIpRequest
+	26, // 42: ark.v1.NetworkService.ReleaseFloatingIp:input_type -> ark.v1.ReleaseFloatingIpRequest
+	28, // 43: ark.v1.NetworkService.GetTopology:input_type -> ark.v1.GetTopologyRequest
+	30, // 44: ark.v1.NetworkService.WatchTopology:input_type -> ark.v1.WatchTopologyRequest
+	33, // 45: ark.v1.NetworkDiagnosticsService.TracePacket:input_type -> ark.v1.TracePacketRequest
+	35, // 46: ark.v1.PatchBayService.RewireWorkloadNic:input_type -> ark.v1.RewireWorkloadNicRequest
+	11, // 47: ark.v1.NetworkService.ListVpcs:output_type -> ark.v1.ListVpcsResponse
+	13, // 48: ark.v1.NetworkService.CreateVpc:output_type -> ark.v1.CreateVpcResponse
+	15, // 49: ark.v1.NetworkService.DeleteVpc:output_type -> ark.v1.DeleteVpcResponse
+	17, // 50: ark.v1.NetworkService.ListSubnets:output_type -> ark.v1.ListSubnetsResponse
+	19, // 51: ark.v1.NetworkService.CreateSubnet:output_type -> ark.v1.CreateSubnetResponse
+	21, // 52: ark.v1.NetworkService.UpdateSubnet:output_type -> ark.v1.UpdateSubnetResponse
+	23, // 53: ark.v1.NetworkService.DeleteSubnet:output_type -> ark.v1.DeleteSubnetResponse
+	25, // 54: ark.v1.NetworkService.AttachFloatingIp:output_type -> ark.v1.AttachFloatingIpResponse
+	27, // 55: ark.v1.NetworkService.ReleaseFloatingIp:output_type -> ark.v1.ReleaseFloatingIpResponse
+	29, // 56: ark.v1.NetworkService.GetTopology:output_type -> ark.v1.GetTopologyResponse
+	31, // 57: ark.v1.NetworkService.WatchTopology:output_type -> ark.v1.WatchTopologyResponse
+	34, // 58: ark.v1.NetworkDiagnosticsService.TracePacket:output_type -> ark.v1.TracePacketResponse
+	36, // 59: ark.v1.PatchBayService.RewireWorkloadNic:output_type -> ark.v1.RewireWorkloadNicResponse
+	47, // [47:60] is the sub-list for method output_type
+	34, // [34:47] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_network_proto_init() }
@@ -2145,15 +2839,17 @@ func file_ark_v1_network_proto_init() {
 		return
 	}
 	file_ark_v1_common_proto_init()
+	file_ark_v1_transaction_proto_init()
+	file_ark_v1_workload_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_network_proto_rawDesc), len(file_ark_v1_network_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   29,
+			NumEnums:      4,
+			NumMessages:   34,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   3,
 		},
 		GoTypes:           file_ark_v1_network_proto_goTypes,
 		DependencyIndexes: file_ark_v1_network_proto_depIdxs,

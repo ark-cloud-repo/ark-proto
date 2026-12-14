@@ -162,6 +162,9 @@ const (
 	ActionType_ACTION_TYPE_UPGRADE_NODE          ActionType = 15
 	ActionType_ACTION_TYPE_AUTO_REVERT           ActionType = 16
 	ActionType_ACTION_TYPE_MANUAL_ROLLBACK       ActionType = 17
+	ActionType_ACTION_TYPE_CHERRY_PICK_RESTORE   ActionType = 18
+	ActionType_ACTION_TYPE_REWIRE_NIC            ActionType = 19
+	ActionType_ACTION_TYPE_STAGED_BATCH_COMMIT   ActionType = 20
 )
 
 // Enum value maps for ActionType.
@@ -185,6 +188,9 @@ var (
 		15: "ACTION_TYPE_UPGRADE_NODE",
 		16: "ACTION_TYPE_AUTO_REVERT",
 		17: "ACTION_TYPE_MANUAL_ROLLBACK",
+		18: "ACTION_TYPE_CHERRY_PICK_RESTORE",
+		19: "ACTION_TYPE_REWIRE_NIC",
+		20: "ACTION_TYPE_STAGED_BATCH_COMMIT",
 	}
 	ActionType_value = map[string]int32{
 		"ACTION_TYPE_UNSPECIFIED":           0,
@@ -205,6 +211,9 @@ var (
 		"ACTION_TYPE_UPGRADE_NODE":          15,
 		"ACTION_TYPE_AUTO_REVERT":           16,
 		"ACTION_TYPE_MANUAL_ROLLBACK":       17,
+		"ACTION_TYPE_CHERRY_PICK_RESTORE":   18,
+		"ACTION_TYPE_REWIRE_NIC":            19,
+		"ACTION_TYPE_STAGED_BATCH_COMMIT":   20,
 	}
 )
 
@@ -568,7 +577,7 @@ const file_ark_v1_common_proto_rawDesc = "" +
 	"\x1cWATCH_EVENT_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19WATCH_EVENT_TYPE_SNAPSHOT\x10\x01\x12\x1b\n" +
 	"\x17WATCH_EVENT_TYPE_UPSERT\x10\x02\x12\x1b\n" +
-	"\x17WATCH_EVENT_TYPE_DELETE\x10\x03*\xb8\x04\n" +
+	"\x17WATCH_EVENT_TYPE_DELETE\x10\x03*\x9e\x05\n" +
 	"\n" +
 	"ActionType\x12\x1b\n" +
 	"\x17ACTION_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
@@ -589,7 +598,10 @@ const file_ark_v1_common_proto_rawDesc = "" +
 	"!ACTION_TYPE_UPDATE_SECURITY_GROUP\x10\x0e\x12\x1c\n" +
 	"\x18ACTION_TYPE_UPGRADE_NODE\x10\x0f\x12\x1b\n" +
 	"\x17ACTION_TYPE_AUTO_REVERT\x10\x10\x12\x1f\n" +
-	"\x1bACTION_TYPE_MANUAL_ROLLBACK\x10\x11B\x89\x01\n" +
+	"\x1bACTION_TYPE_MANUAL_ROLLBACK\x10\x11\x12#\n" +
+	"\x1fACTION_TYPE_CHERRY_PICK_RESTORE\x10\x12\x12\x1a\n" +
+	"\x16ACTION_TYPE_REWIRE_NIC\x10\x13\x12#\n" +
+	"\x1fACTION_TYPE_STAGED_BATCH_COMMIT\x10\x14B\x89\x01\n" +
 	"\n" +
 	"com.ark.v1B\vCommonProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 

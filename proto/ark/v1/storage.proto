@@ -26,6 +26,11 @@ message StoragePool {
   uint64 used_bytes = 4;
   bool supports_rwx = 5;
   bool default_pool = 6;
+  string backend_id = 7;
+  uint32 bound_pvc_count = 8;
+  string reclaim_policy = 9;
+  string volume_binding_mode = 10;
+  map<string, string> parameters = 11;
 }
 
 message Volume {

@@ -45,6 +45,13 @@ message VolumeAttachment {
   bool bootable = 5;
 }
 
+message CloudInitConfig {
+  string username = 1;
+  string password = 2;
+  repeated string ssh_authorized_keys = 3;
+  string secret_name = 4;
+}
+
 message WorkloadSpec {
   uint32 vcpu = 1;
   uint64 memory_mib = 2;
@@ -53,6 +60,10 @@ message WorkloadSpec {
   repeated NetworkAttachment nics = 5;
   repeated VolumeAttachment volumes = 6;
   map<string, string> labels = 7;
+  string image_id = 8;
+  uint64 boot_disk_gib = 9;
+  string boot_storage_pool = 10;
+  CloudInitConfig cloud_init = 11;
 }
 
 message WorkloadTelemetry {

@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file ark/v1/workload.proto.
  */
 export const file_ark_v1_workload: GenFile = /*@__PURE__*/
-  fileDesc("ChVhcmsvdjEvd29ya2xvYWQucHJvdG8SBmFyay52MSKHAQoRTmV0d29ya0F0dGFjaG1lbnQSEAoIbmljX25hbWUYASABKAkSEQoJc3VibmV0X2lkGAIgASgJEhIKCmlwX2FkZHJlc3MYAyABKAkSEwoLbWFjX2FkZHJlc3MYBCABKAkSEwoLZmxvYXRpbmdfaXAYBSABKAkSDwoHdmxhbl9pZBgGIAEoDSJzChBWb2x1bWVBdHRhY2htZW50EhEKCXZvbHVtZV9pZBgBIAEoCRIUCgxzdG9yYWdlX3Bvb2wYAiABKAkSEAoIc2l6ZV9naWIYAyABKAQSEgoKbW91bnRfcGF0aBgEIAEoCRIQCghib290YWJsZRgFIAEoCCKNAgoMV29ya2xvYWRTcGVjEgwKBHZjcHUYASABKA0SEgoKbWVtb3J5X21pYhgCIAEoBBIRCglpbWFnZV9yZWYYAyABKAkSEwoLZ3B1X3Byb2ZpbGUYBCABKAkSJwoEbmljcxgFIAMoCzIZLmFyay52MS5OZXR3b3JrQXR0YWNobWVudBIpCgd2b2x1bWVzGAYgAygLMhguYXJrLnYxLlZvbHVtZUF0dGFjaG1lbnQSMAoGbGFiZWxzGAcgAygLMiAuYXJrLnYxLldvcmtsb2FkU3BlYy5MYWJlbHNFbnRyeRotCgtMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBInwKEVdvcmtsb2FkVGVsZW1ldHJ5EhMKC2NwdV9wZXJjZW50GAEgASgBEhcKD21lbW9yeV91c2VkX21pYhgCIAEoBBIRCglkaXNrX2lvcHMYAyABKAQSEgoKbmV0X3J4X2JwcxgEIAEoBBISCgpuZXRfdHhfYnBzGAUgASgEIoQDCghXb3JrbG9hZBIKCgJpZBgBIAEoCRIRCgl0ZW5hbnRfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIiCgRraW5kGAQgASgOMhQuYXJrLnYxLldvcmtsb2FkS2luZBImCgZzdGF0dXMYBSABKA4yFi5hcmsudjEuV29ya2xvYWRTdGF0dXMSFQoNc3RhdHVzX2RldGFpbBgGIAEoCRIRCglub2RlX25hbWUYByABKAkSIgoEc3BlYxgIIAEoCzIULmFyay52MS5Xb3JrbG9hZFNwZWMSLAoJdGVsZW1ldHJ5GAkgASgLMhkuYXJrLnYxLldvcmtsb2FkVGVsZW1ldHJ5EiUKCHJldmlzaW9uGAogASgLMhMuYXJrLnYxLlJldmlzaW9uUmVmEi4KCmNyZWF0ZWRfYXQYCyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEiwKCXJlbGF0aW9ucxgMIAEoCzIZLmFyay52MS5SZXNvdXJjZVJlbGF0aW9ucyJjChRMaXN0V29ya2xvYWRzUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSKQoLa2luZF9maWx0ZXIYAiABKA4yFC5hcmsudjEuV29ya2xvYWRLaW5kEg0KBXF1ZXJ5GAMgASgJIjwKFUxpc3RXb3JrbG9hZHNSZXNwb25zZRIjCgl3b3JrbG9hZHMYASADKAsyEC5hcmsudjEuV29ya2xvYWQiMwoSR2V0V29ya2xvYWRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIKCgJpZBgCIAEoCSI5ChNHZXRXb3JrbG9hZFJlc3BvbnNlEiIKCHdvcmtsb2FkGAEgASgLMhAuYXJrLnYxLldvcmtsb2FkIpUBChVDcmVhdGVXb3JrbG9hZFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgwKBG5hbWUYAiABKAkSIgoEa2luZBgDIAEoDjIULmFyay52MS5Xb3JrbG9hZEtpbmQSIgoEc3BlYxgEIAEoCzIULmFyay52MS5Xb3JrbG9hZFNwZWMSEwoLdGFyZ2V0X25vZGUYBSABKAkiZgoWQ3JlYXRlV29ya2xvYWRSZXNwb25zZRIiCgh3b3JrbG9hZBgBIAEoCzIQLmFyay52MS5Xb3JrbG9hZBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJaChVVcGRhdGVXb3JrbG9hZFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJEiIKBHNwZWMYAyABKAsyFC5hcmsudjEuV29ya2xvYWRTcGVjImYKFlVwZGF0ZVdvcmtsb2FkUmVzcG9uc2USIgoId29ya2xvYWQYASABKAsyEC5hcmsudjEuV29ya2xvYWQSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiTgoVRGVsZXRlV29ya2xvYWRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIKCgJpZBgCIAEoCRIWCg5kZWxldGVfdm9sdW1lcxgDIAEoCCJCChZEZWxldGVXb3JrbG9hZFJlc3BvbnNlEigKB3JlY2VpcHQYASABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0ImAKGlBvd2VyQWN0aW9uV29ya2xvYWRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIKCgJpZBgCIAEoCRIjCgZhY3Rpb24YAyABKA4yEy5hcmsudjEuUG93ZXJBY3Rpb24iawobUG93ZXJBY3Rpb25Xb3JrbG9hZFJlc3BvbnNlEiIKCHdvcmtsb2FkGAEgASgLMhAuYXJrLnYxLldvcmtsb2FkEigKB3JlY2VpcHQYAiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IlAKGkxpdmVNaWdyYXRlV29ya2xvYWRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIKCgJpZBgCIAEoCRITCgt0YXJnZXRfbm9kZRgDIAEoCSJrChtMaXZlTWlncmF0ZVdvcmtsb2FkUmVzcG9uc2USIgoId29ya2xvYWQYASABKAsyEC5hcmsudjEuV29ya2xvYWQSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQifQoYT3BlbkNvbnNvbGVUaWNrZXRSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRITCgt3b3JrbG9hZF9pZBgCIAEoCRIhCgRraW5kGAMgASgOMhMuYXJrLnYxLkNvbnNvbGVLaW5kEhYKDmNvbnRhaW5lcl9uYW1lGAQgASgJImwKGU9wZW5Db25zb2xlVGlja2V0UmVzcG9uc2USDgoGdGlja2V0GAEgASgJEg8KB3dzX3BhdGgYAiABKAkSLgoKZXhwaXJlc19hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiKgoVV2F0Y2hXb3JrbG9hZHNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCSJ8ChZXYXRjaFdvcmtsb2Fkc1Jlc3BvbnNlEioKCmV2ZW50X3R5cGUYASABKA4yFi5hcmsudjEuV2F0Y2hFdmVudFR5cGUSIgoId29ya2xvYWQYAiABKAsyEC5hcmsudjEuV29ya2xvYWQSEgoKZGVsZXRlZF9pZBgDIAEoCSpaCgxXb3JrbG9hZEtpbmQSHQoZV09SS0xPQURfS0lORF9VTlNQRUNJRklFRBAAEhQKEFdPUktMT0FEX0tJTkRfVk0QARIVChFXT1JLTE9BRF9LSU5EX1BPRBACKsIBCgtQb3dlckFjdGlvbhIcChhQT1dFUl9BQ1RJT05fVU5TUEVDSUZJRUQQABIWChJQT1dFUl9BQ1RJT05fU1RBUlQQARIVChFQT1dFUl9BQ1RJT05fU1RPUBACEhsKF1BPV0VSX0FDVElPTl9GT1JDRV9TVE9QEAMSGAoUUE9XRVJfQUNUSU9OX1JFU1RBUlQQBBIWChJQT1dFUl9BQ1RJT05fUEFVU0UQBRIXChNQT1dFUl9BQ1RJT05fUkVTVU1FEAYqdQoLQ29uc29sZUtpbmQSHAoYQ09OU09MRV9LSU5EX1VOU1BFQ0lGSUVEEAASFAoQQ09OU09MRV9LSU5EX1ZOQxABEhcKE0NPTlNPTEVfS0lORF9TRVJJQUwQAhIZChVDT05TT0xFX0tJTkRfUE9EX0VYRUMQAzKHBgoPV29ya2xvYWRTZXJ2aWNlEkwKDUxpc3RXb3JrbG9hZHMSHC5hcmsudjEuTGlzdFdvcmtsb2Fkc1JlcXVlc3QaHS5hcmsudjEuTGlzdFdvcmtsb2Fkc1Jlc3BvbnNlEkYKC0dldFdvcmtsb2FkEhouYXJrLnYxLkdldFdvcmtsb2FkUmVxdWVzdBobLmFyay52MS5HZXRXb3JrbG9hZFJlc3BvbnNlEk8KDkNyZWF0ZVdvcmtsb2FkEh0uYXJrLnYxLkNyZWF0ZVdvcmtsb2FkUmVxdWVzdBoeLmFyay52MS5DcmVhdGVXb3JrbG9hZFJlc3BvbnNlEk8KDlVwZGF0ZVdvcmtsb2FkEh0uYXJrLnYxLlVwZGF0ZVdvcmtsb2FkUmVxdWVzdBoeLmFyay52MS5VcGRhdGVXb3JrbG9hZFJlc3BvbnNlEk8KDkRlbGV0ZVdvcmtsb2FkEh0uYXJrLnYxLkRlbGV0ZVdvcmtsb2FkUmVxdWVzdBoeLmFyay52MS5EZWxldGVXb3JrbG9hZFJlc3BvbnNlEl4KE1Bvd2VyQWN0aW9uV29ya2xvYWQSIi5hcmsudjEuUG93ZXJBY3Rpb25Xb3JrbG9hZFJlcXVlc3QaIy5hcmsudjEuUG93ZXJBY3Rpb25Xb3JrbG9hZFJlc3BvbnNlEl4KE0xpdmVNaWdyYXRlV29ya2xvYWQSIi5hcmsudjEuTGl2ZU1pZ3JhdGVXb3JrbG9hZFJlcXVlc3QaIy5hcmsudjEuTGl2ZU1pZ3JhdGVXb3JrbG9hZFJlc3BvbnNlElgKEU9wZW5Db25zb2xlVGlja2V0EiAuYXJrLnYxLk9wZW5Db25zb2xlVGlja2V0UmVxdWVzdBohLmFyay52MS5PcGVuQ29uc29sZVRpY2tldFJlc3BvbnNlElEKDldhdGNoV29ya2xvYWRzEh0uYXJrLnYxLldhdGNoV29ya2xvYWRzUmVxdWVzdBoeLmFyay52MS5XYXRjaFdvcmtsb2Fkc1Jlc3BvbnNlMAFCiwEKCmNvbS5hcmsudjFCDVdvcmtsb2FkUHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_google_protobuf_timestamp]);
+  fileDesc("ChVhcmsvdjEvd29ya2xvYWQucHJvdG8SBmFyay52MSKHAQoRTmV0d29ya0F0dGFjaG1lbnQSEAoIbmljX25hbWUYASABKAkSEQoJc3VibmV0X2lkGAIgASgJEhIKCmlwX2FkZHJlc3MYAyABKAkSEwoLbWFjX2FkZHJlc3MYBCABKAkSEwoLZmxvYXRpbmdfaXAYBSABKAkSDwoHdmxhbl9pZBgGIAEoDSJzChBWb2x1bWVBdHRhY2htZW50EhEKCXZvbHVtZV9pZBgBIAEoCRIUCgxzdG9yYWdlX3Bvb2wYAiABKAkSEAoIc2l6ZV9naWIYAyABKAQSEgoKbW91bnRfcGF0aBgEIAEoCRIQCghib290YWJsZRgFIAEoCCJnCg9DbG91ZEluaXRDb25maWcSEAoIdXNlcm5hbWUYASABKAkSEAoIcGFzc3dvcmQYAiABKAkSGwoTc3NoX2F1dGhvcml6ZWRfa2V5cxgDIAMoCRITCgtzZWNyZXRfbmFtZRgEIAEoCSL+AgoMV29ya2xvYWRTcGVjEgwKBHZjcHUYASABKA0SEgoKbWVtb3J5X21pYhgCIAEoBBIRCglpbWFnZV9yZWYYAyABKAkSEwoLZ3B1X3Byb2ZpbGUYBCABKAkSJwoEbmljcxgFIAMoCzIZLmFyay52MS5OZXR3b3JrQXR0YWNobWVudBIpCgd2b2x1bWVzGAYgAygLMhguYXJrLnYxLlZvbHVtZUF0dGFjaG1lbnQSMAoGbGFiZWxzGAcgAygLMiAuYXJrLnYxLldvcmtsb2FkU3BlYy5MYWJlbHNFbnRyeRIQCghpbWFnZV9pZBgIIAEoCRIVCg1ib290X2Rpc2tfZ2liGAkgASgEEhkKEWJvb3Rfc3RvcmFnZV9wb29sGAogASgJEisKCmNsb3VkX2luaXQYCyABKAsyFy5hcmsudjEuQ2xvdWRJbml0Q29uZmlnGi0KC0xhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEifAoRV29ya2xvYWRUZWxlbWV0cnkSEwoLY3B1X3BlcmNlbnQYASABKAESFwoPbWVtb3J5X3VzZWRfbWliGAIgASgEEhEKCWRpc2tfaW9wcxgDIAEoBBISCgpuZXRfcnhfYnBzGAQgASgEEhIKCm5ldF90eF9icHMYBSABKAQihAMKCFdvcmtsb2FkEgoKAmlkGAEgASgJEhEKCXRlbmFudF9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEiIKBGtpbmQYBCABKA4yFC5hcmsudjEuV29ya2xvYWRLaW5kEiYKBnN0YXR1cxgFIAEoDjIWLmFyay52MS5Xb3JrbG9hZFN0YXR1cxIVCg1zdGF0dXNfZGV0YWlsGAYgASgJEhEKCW5vZGVfbmFtZRgHIAEoCRIiCgRzcGVjGAggASgLMhQuYXJrLnYxLldvcmtsb2FkU3BlYxIsCgl0ZWxlbWV0cnkYCSABKAsyGS5hcmsudjEuV29ya2xvYWRUZWxlbWV0cnkSJQoIcmV2aXNpb24YCiABKAsyEy5hcmsudjEuUmV2aXNpb25SZWYSLgoKY3JlYXRlZF9hdBgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLAoJcmVsYXRpb25zGAwgASgLMhkuYXJrLnYxLlJlc291cmNlUmVsYXRpb25zImMKFExpc3RXb3JrbG9hZHNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIpCgtraW5kX2ZpbHRlchgCIAEoDjIULmFyay52MS5Xb3JrbG9hZEtpbmQSDQoFcXVlcnkYAyABKAkiPAoVTGlzdFdvcmtsb2Fkc1Jlc3BvbnNlEiMKCXdvcmtsb2FkcxgBIAMoCzIQLmFyay52MS5Xb3JrbG9hZCIzChJHZXRXb3JrbG9hZFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJIjkKE0dldFdvcmtsb2FkUmVzcG9uc2USIgoId29ya2xvYWQYASABKAsyEC5hcmsudjEuV29ya2xvYWQilQEKFUNyZWF0ZVdvcmtsb2FkUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIiCgRraW5kGAMgASgOMhQuYXJrLnYxLldvcmtsb2FkS2luZBIiCgRzcGVjGAQgASgLMhQuYXJrLnYxLldvcmtsb2FkU3BlYxITCgt0YXJnZXRfbm9kZRgFIAEoCSJmChZDcmVhdGVXb3JrbG9hZFJlc3BvbnNlEiIKCHdvcmtsb2FkGAEgASgLMhAuYXJrLnYxLldvcmtsb2FkEigKB3JlY2VpcHQYAiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IloKFVVwZGF0ZVdvcmtsb2FkUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSCgoCaWQYAiABKAkSIgoEc3BlYxgDIAEoCzIULmFyay52MS5Xb3JrbG9hZFNwZWMiZgoWVXBkYXRlV29ya2xvYWRSZXNwb25zZRIiCgh3b3JrbG9hZBgBIAEoCzIQLmFyay52MS5Xb3JrbG9hZBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJOChVEZWxldGVXb3JrbG9hZFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJEhYKDmRlbGV0ZV92b2x1bWVzGAMgASgIIkIKFkRlbGV0ZVdvcmtsb2FkUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiYAoaUG93ZXJBY3Rpb25Xb3JrbG9hZFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJEiMKBmFjdGlvbhgDIAEoDjITLmFyay52MS5Qb3dlckFjdGlvbiJrChtQb3dlckFjdGlvbldvcmtsb2FkUmVzcG9uc2USIgoId29ya2xvYWQYASABKAsyEC5hcmsudjEuV29ya2xvYWQSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiUAoaTGl2ZU1pZ3JhdGVXb3JrbG9hZFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEgoKAmlkGAIgASgJEhMKC3RhcmdldF9ub2RlGAMgASgJImsKG0xpdmVNaWdyYXRlV29ya2xvYWRSZXNwb25zZRIiCgh3b3JrbG9hZBgBIAEoCzIQLmFyay52MS5Xb3JrbG9hZBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCJ9ChhPcGVuQ29uc29sZVRpY2tldFJlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJEhMKC3dvcmtsb2FkX2lkGAIgASgJEiEKBGtpbmQYAyABKA4yEy5hcmsudjEuQ29uc29sZUtpbmQSFgoOY29udGFpbmVyX25hbWUYBCABKAkibAoZT3BlbkNvbnNvbGVUaWNrZXRSZXNwb25zZRIOCgZ0aWNrZXQYASABKAkSDwoHd3NfcGF0aBgCIAEoCRIuCgpleHBpcmVzX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCIqChVXYXRjaFdvcmtsb2Fkc1JlcXVlc3QSEQoJdGVuYW50X2lkGAEgASgJInwKFldhdGNoV29ya2xvYWRzUmVzcG9uc2USKgoKZXZlbnRfdHlwZRgBIAEoDjIWLmFyay52MS5XYXRjaEV2ZW50VHlwZRIiCgh3b3JrbG9hZBgCIAEoCzIQLmFyay52MS5Xb3JrbG9hZBISCgpkZWxldGVkX2lkGAMgASgJKloKDFdvcmtsb2FkS2luZBIdChlXT1JLTE9BRF9LSU5EX1VOU1BFQ0lGSUVEEAASFAoQV09SS0xPQURfS0lORF9WTRABEhUKEVdPUktMT0FEX0tJTkRfUE9EEAIqwgEKC1Bvd2VyQWN0aW9uEhwKGFBPV0VSX0FDVElPTl9VTlNQRUNJRklFRBAAEhYKElBPV0VSX0FDVElPTl9TVEFSVBABEhUKEVBPV0VSX0FDVElPTl9TVE9QEAISGwoXUE9XRVJfQUNUSU9OX0ZPUkNFX1NUT1AQAxIYChRQT1dFUl9BQ1RJT05fUkVTVEFSVBAEEhYKElBPV0VSX0FDVElPTl9QQVVTRRAFEhcKE1BPV0VSX0FDVElPTl9SRVNVTUUQBip1CgtDb25zb2xlS2luZBIcChhDT05TT0xFX0tJTkRfVU5TUEVDSUZJRUQQABIUChBDT05TT0xFX0tJTkRfVk5DEAESFwoTQ09OU09MRV9LSU5EX1NFUklBTBACEhkKFUNPTlNPTEVfS0lORF9QT0RfRVhFQxADMocGCg9Xb3JrbG9hZFNlcnZpY2USTAoNTGlzdFdvcmtsb2FkcxIcLmFyay52MS5MaXN0V29ya2xvYWRzUmVxdWVzdBodLmFyay52MS5MaXN0V29ya2xvYWRzUmVzcG9uc2USRgoLR2V0V29ya2xvYWQSGi5hcmsudjEuR2V0V29ya2xvYWRSZXF1ZXN0GhsuYXJrLnYxLkdldFdvcmtsb2FkUmVzcG9uc2USTwoOQ3JlYXRlV29ya2xvYWQSHS5hcmsudjEuQ3JlYXRlV29ya2xvYWRSZXF1ZXN0Gh4uYXJrLnYxLkNyZWF0ZVdvcmtsb2FkUmVzcG9uc2USTwoOVXBkYXRlV29ya2xvYWQSHS5hcmsudjEuVXBkYXRlV29ya2xvYWRSZXF1ZXN0Gh4uYXJrLnYxLlVwZGF0ZVdvcmtsb2FkUmVzcG9uc2USTwoORGVsZXRlV29ya2xvYWQSHS5hcmsudjEuRGVsZXRlV29ya2xvYWRSZXF1ZXN0Gh4uYXJrLnYxLkRlbGV0ZVdvcmtsb2FkUmVzcG9uc2USXgoTUG93ZXJBY3Rpb25Xb3JrbG9hZBIiLmFyay52MS5Qb3dlckFjdGlvbldvcmtsb2FkUmVxdWVzdBojLmFyay52MS5Qb3dlckFjdGlvbldvcmtsb2FkUmVzcG9uc2USXgoTTGl2ZU1pZ3JhdGVXb3JrbG9hZBIiLmFyay52MS5MaXZlTWlncmF0ZVdvcmtsb2FkUmVxdWVzdBojLmFyay52MS5MaXZlTWlncmF0ZVdvcmtsb2FkUmVzcG9uc2USWAoRT3BlbkNvbnNvbGVUaWNrZXQSIC5hcmsudjEuT3BlbkNvbnNvbGVUaWNrZXRSZXF1ZXN0GiEuYXJrLnYxLk9wZW5Db25zb2xlVGlja2V0UmVzcG9uc2USUQoOV2F0Y2hXb3JrbG9hZHMSHS5hcmsudjEuV2F0Y2hXb3JrbG9hZHNSZXF1ZXN0Gh4uYXJrLnYxLldhdGNoV29ya2xvYWRzUmVzcG9uc2UwAUKLAQoKY29tLmFyay52MUINV29ya2xvYWRQcm90b1ABWjVnaXRodWIuY29tL2Fyay1jbG91ZC1vcy9hcmstcHJvdG8vZ2VuL2dvL2Fyay92MTthcmt2MaICA0FYWKoCBkFyay5WMcoCBkFya1xWMeICEkFya1xWMVxHUEJNZXRhZGF0YeoCB0Fyazo6VjFiBnByb3RvMw", [file_ark_v1_common, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message ark.v1.NetworkAttachment
@@ -96,6 +96,38 @@ export const VolumeAttachmentSchema: GenMessage<VolumeAttachment> = /*@__PURE__*
   messageDesc(file_ark_v1_workload, 1);
 
 /**
+ * @generated from message ark.v1.CloudInitConfig
+ */
+export type CloudInitConfig = Message<"ark.v1.CloudInitConfig"> & {
+  /**
+   * @generated from field: string username = 1;
+   */
+  username: string;
+
+  /**
+   * @generated from field: string password = 2;
+   */
+  password: string;
+
+  /**
+   * @generated from field: repeated string ssh_authorized_keys = 3;
+   */
+  sshAuthorizedKeys: string[];
+
+  /**
+   * @generated from field: string secret_name = 4;
+   */
+  secretName: string;
+};
+
+/**
+ * Describes the message ark.v1.CloudInitConfig.
+ * Use `create(CloudInitConfigSchema)` to create a new message.
+ */
+export const CloudInitConfigSchema: GenMessage<CloudInitConfig> = /*@__PURE__*/
+  messageDesc(file_ark_v1_workload, 2);
+
+/**
  * @generated from message ark.v1.WorkloadSpec
  */
 export type WorkloadSpec = Message<"ark.v1.WorkloadSpec"> & {
@@ -133,6 +165,26 @@ export type WorkloadSpec = Message<"ark.v1.WorkloadSpec"> & {
    * @generated from field: map<string, string> labels = 7;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: string image_id = 8;
+   */
+  imageId: string;
+
+  /**
+   * @generated from field: uint64 boot_disk_gib = 9;
+   */
+  bootDiskGib: bigint;
+
+  /**
+   * @generated from field: string boot_storage_pool = 10;
+   */
+  bootStoragePool: string;
+
+  /**
+   * @generated from field: ark.v1.CloudInitConfig cloud_init = 11;
+   */
+  cloudInit?: CloudInitConfig | undefined;
 };
 
 /**
@@ -140,7 +192,7 @@ export type WorkloadSpec = Message<"ark.v1.WorkloadSpec"> & {
  * Use `create(WorkloadSpecSchema)` to create a new message.
  */
 export const WorkloadSpecSchema: GenMessage<WorkloadSpec> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 2);
+  messageDesc(file_ark_v1_workload, 3);
 
 /**
  * @generated from message ark.v1.WorkloadTelemetry
@@ -177,7 +229,7 @@ export type WorkloadTelemetry = Message<"ark.v1.WorkloadTelemetry"> & {
  * Use `create(WorkloadTelemetrySchema)` to create a new message.
  */
 export const WorkloadTelemetrySchema: GenMessage<WorkloadTelemetry> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 3);
+  messageDesc(file_ark_v1_workload, 4);
 
 /**
  * @generated from message ark.v1.Workload
@@ -249,7 +301,7 @@ export type Workload = Message<"ark.v1.Workload"> & {
  * Use `create(WorkloadSchema)` to create a new message.
  */
 export const WorkloadSchema: GenMessage<Workload> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 4);
+  messageDesc(file_ark_v1_workload, 5);
 
 /**
  * @generated from message ark.v1.ListWorkloadsRequest
@@ -276,7 +328,7 @@ export type ListWorkloadsRequest = Message<"ark.v1.ListWorkloadsRequest"> & {
  * Use `create(ListWorkloadsRequestSchema)` to create a new message.
  */
 export const ListWorkloadsRequestSchema: GenMessage<ListWorkloadsRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 5);
+  messageDesc(file_ark_v1_workload, 6);
 
 /**
  * @generated from message ark.v1.ListWorkloadsResponse
@@ -293,7 +345,7 @@ export type ListWorkloadsResponse = Message<"ark.v1.ListWorkloadsResponse"> & {
  * Use `create(ListWorkloadsResponseSchema)` to create a new message.
  */
 export const ListWorkloadsResponseSchema: GenMessage<ListWorkloadsResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 6);
+  messageDesc(file_ark_v1_workload, 7);
 
 /**
  * @generated from message ark.v1.GetWorkloadRequest
@@ -315,7 +367,7 @@ export type GetWorkloadRequest = Message<"ark.v1.GetWorkloadRequest"> & {
  * Use `create(GetWorkloadRequestSchema)` to create a new message.
  */
 export const GetWorkloadRequestSchema: GenMessage<GetWorkloadRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 7);
+  messageDesc(file_ark_v1_workload, 8);
 
 /**
  * @generated from message ark.v1.GetWorkloadResponse
@@ -332,7 +384,7 @@ export type GetWorkloadResponse = Message<"ark.v1.GetWorkloadResponse"> & {
  * Use `create(GetWorkloadResponseSchema)` to create a new message.
  */
 export const GetWorkloadResponseSchema: GenMessage<GetWorkloadResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 8);
+  messageDesc(file_ark_v1_workload, 9);
 
 /**
  * @generated from message ark.v1.CreateWorkloadRequest
@@ -369,7 +421,7 @@ export type CreateWorkloadRequest = Message<"ark.v1.CreateWorkloadRequest"> & {
  * Use `create(CreateWorkloadRequestSchema)` to create a new message.
  */
 export const CreateWorkloadRequestSchema: GenMessage<CreateWorkloadRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 9);
+  messageDesc(file_ark_v1_workload, 10);
 
 /**
  * @generated from message ark.v1.CreateWorkloadResponse
@@ -391,7 +443,7 @@ export type CreateWorkloadResponse = Message<"ark.v1.CreateWorkloadResponse"> & 
  * Use `create(CreateWorkloadResponseSchema)` to create a new message.
  */
 export const CreateWorkloadResponseSchema: GenMessage<CreateWorkloadResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 10);
+  messageDesc(file_ark_v1_workload, 11);
 
 /**
  * @generated from message ark.v1.UpdateWorkloadRequest
@@ -418,7 +470,7 @@ export type UpdateWorkloadRequest = Message<"ark.v1.UpdateWorkloadRequest"> & {
  * Use `create(UpdateWorkloadRequestSchema)` to create a new message.
  */
 export const UpdateWorkloadRequestSchema: GenMessage<UpdateWorkloadRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 11);
+  messageDesc(file_ark_v1_workload, 12);
 
 /**
  * @generated from message ark.v1.UpdateWorkloadResponse
@@ -440,7 +492,7 @@ export type UpdateWorkloadResponse = Message<"ark.v1.UpdateWorkloadResponse"> & 
  * Use `create(UpdateWorkloadResponseSchema)` to create a new message.
  */
 export const UpdateWorkloadResponseSchema: GenMessage<UpdateWorkloadResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 12);
+  messageDesc(file_ark_v1_workload, 13);
 
 /**
  * @generated from message ark.v1.DeleteWorkloadRequest
@@ -467,7 +519,7 @@ export type DeleteWorkloadRequest = Message<"ark.v1.DeleteWorkloadRequest"> & {
  * Use `create(DeleteWorkloadRequestSchema)` to create a new message.
  */
 export const DeleteWorkloadRequestSchema: GenMessage<DeleteWorkloadRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 13);
+  messageDesc(file_ark_v1_workload, 14);
 
 /**
  * @generated from message ark.v1.DeleteWorkloadResponse
@@ -484,7 +536,7 @@ export type DeleteWorkloadResponse = Message<"ark.v1.DeleteWorkloadResponse"> & 
  * Use `create(DeleteWorkloadResponseSchema)` to create a new message.
  */
 export const DeleteWorkloadResponseSchema: GenMessage<DeleteWorkloadResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 14);
+  messageDesc(file_ark_v1_workload, 15);
 
 /**
  * @generated from message ark.v1.PowerActionWorkloadRequest
@@ -511,7 +563,7 @@ export type PowerActionWorkloadRequest = Message<"ark.v1.PowerActionWorkloadRequ
  * Use `create(PowerActionWorkloadRequestSchema)` to create a new message.
  */
 export const PowerActionWorkloadRequestSchema: GenMessage<PowerActionWorkloadRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 15);
+  messageDesc(file_ark_v1_workload, 16);
 
 /**
  * @generated from message ark.v1.PowerActionWorkloadResponse
@@ -533,7 +585,7 @@ export type PowerActionWorkloadResponse = Message<"ark.v1.PowerActionWorkloadRes
  * Use `create(PowerActionWorkloadResponseSchema)` to create a new message.
  */
 export const PowerActionWorkloadResponseSchema: GenMessage<PowerActionWorkloadResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 16);
+  messageDesc(file_ark_v1_workload, 17);
 
 /**
  * @generated from message ark.v1.LiveMigrateWorkloadRequest
@@ -560,7 +612,7 @@ export type LiveMigrateWorkloadRequest = Message<"ark.v1.LiveMigrateWorkloadRequ
  * Use `create(LiveMigrateWorkloadRequestSchema)` to create a new message.
  */
 export const LiveMigrateWorkloadRequestSchema: GenMessage<LiveMigrateWorkloadRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 17);
+  messageDesc(file_ark_v1_workload, 18);
 
 /**
  * @generated from message ark.v1.LiveMigrateWorkloadResponse
@@ -582,7 +634,7 @@ export type LiveMigrateWorkloadResponse = Message<"ark.v1.LiveMigrateWorkloadRes
  * Use `create(LiveMigrateWorkloadResponseSchema)` to create a new message.
  */
 export const LiveMigrateWorkloadResponseSchema: GenMessage<LiveMigrateWorkloadResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 18);
+  messageDesc(file_ark_v1_workload, 19);
 
 /**
  * @generated from message ark.v1.OpenConsoleTicketRequest
@@ -614,7 +666,7 @@ export type OpenConsoleTicketRequest = Message<"ark.v1.OpenConsoleTicketRequest"
  * Use `create(OpenConsoleTicketRequestSchema)` to create a new message.
  */
 export const OpenConsoleTicketRequestSchema: GenMessage<OpenConsoleTicketRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 19);
+  messageDesc(file_ark_v1_workload, 20);
 
 /**
  * @generated from message ark.v1.OpenConsoleTicketResponse
@@ -641,7 +693,7 @@ export type OpenConsoleTicketResponse = Message<"ark.v1.OpenConsoleTicketRespons
  * Use `create(OpenConsoleTicketResponseSchema)` to create a new message.
  */
 export const OpenConsoleTicketResponseSchema: GenMessage<OpenConsoleTicketResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 20);
+  messageDesc(file_ark_v1_workload, 21);
 
 /**
  * @generated from message ark.v1.WatchWorkloadsRequest
@@ -658,7 +710,7 @@ export type WatchWorkloadsRequest = Message<"ark.v1.WatchWorkloadsRequest"> & {
  * Use `create(WatchWorkloadsRequestSchema)` to create a new message.
  */
 export const WatchWorkloadsRequestSchema: GenMessage<WatchWorkloadsRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 21);
+  messageDesc(file_ark_v1_workload, 22);
 
 /**
  * @generated from message ark.v1.WatchWorkloadsResponse
@@ -685,7 +737,7 @@ export type WatchWorkloadsResponse = Message<"ark.v1.WatchWorkloadsResponse"> & 
  * Use `create(WatchWorkloadsResponseSchema)` to create a new message.
  */
 export const WatchWorkloadsResponseSchema: GenMessage<WatchWorkloadsResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_workload, 22);
+  messageDesc(file_ark_v1_workload, 23);
 
 /**
  * @generated from enum ark.v1.WorkloadKind

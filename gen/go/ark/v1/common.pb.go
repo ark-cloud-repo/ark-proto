@@ -144,27 +144,36 @@ func (WatchEventType) EnumDescriptor() ([]byte, []int) {
 type ActionType int32
 
 const (
-	ActionType_ACTION_TYPE_UNSPECIFIED           ActionType = 0
-	ActionType_ACTION_TYPE_CREATE_VM             ActionType = 1
-	ActionType_ACTION_TYPE_UPDATE_VM             ActionType = 2
-	ActionType_ACTION_TYPE_DELETE_VM             ActionType = 3
-	ActionType_ACTION_TYPE_ADD_NIC               ActionType = 4
-	ActionType_ACTION_TYPE_REMOVE_NIC            ActionType = 5
-	ActionType_ACTION_TYPE_CREATE_NETWORK        ActionType = 6
-	ActionType_ACTION_TYPE_UPDATE_NETWORK        ActionType = 7
-	ActionType_ACTION_TYPE_DELETE_NETWORK        ActionType = 8
-	ActionType_ACTION_TYPE_ATTACH_FLOATING_IP    ActionType = 9
-	ActionType_ACTION_TYPE_RELEASE_FLOATING_IP   ActionType = 10
-	ActionType_ACTION_TYPE_CREATE_VOLUME         ActionType = 11
-	ActionType_ACTION_TYPE_ATTACH_VOLUME         ActionType = 12
-	ActionType_ACTION_TYPE_DETACH_VOLUME         ActionType = 13
-	ActionType_ACTION_TYPE_UPDATE_SECURITY_GROUP ActionType = 14
-	ActionType_ACTION_TYPE_UPGRADE_NODE          ActionType = 15
-	ActionType_ACTION_TYPE_AUTO_REVERT           ActionType = 16
-	ActionType_ACTION_TYPE_MANUAL_ROLLBACK       ActionType = 17
-	ActionType_ACTION_TYPE_CHERRY_PICK_RESTORE   ActionType = 18
-	ActionType_ACTION_TYPE_REWIRE_NIC            ActionType = 19
-	ActionType_ACTION_TYPE_STAGED_BATCH_COMMIT   ActionType = 20
+	ActionType_ACTION_TYPE_UNSPECIFIED              ActionType = 0
+	ActionType_ACTION_TYPE_CREATE_VM                ActionType = 1
+	ActionType_ACTION_TYPE_UPDATE_VM                ActionType = 2
+	ActionType_ACTION_TYPE_DELETE_VM                ActionType = 3
+	ActionType_ACTION_TYPE_ADD_NIC                  ActionType = 4
+	ActionType_ACTION_TYPE_REMOVE_NIC               ActionType = 5
+	ActionType_ACTION_TYPE_CREATE_NETWORK           ActionType = 6
+	ActionType_ACTION_TYPE_UPDATE_NETWORK           ActionType = 7
+	ActionType_ACTION_TYPE_DELETE_NETWORK           ActionType = 8
+	ActionType_ACTION_TYPE_ATTACH_FLOATING_IP       ActionType = 9
+	ActionType_ACTION_TYPE_RELEASE_FLOATING_IP      ActionType = 10
+	ActionType_ACTION_TYPE_CREATE_VOLUME            ActionType = 11
+	ActionType_ACTION_TYPE_ATTACH_VOLUME            ActionType = 12
+	ActionType_ACTION_TYPE_DETACH_VOLUME            ActionType = 13
+	ActionType_ACTION_TYPE_UPDATE_SECURITY_GROUP    ActionType = 14
+	ActionType_ACTION_TYPE_UPGRADE_NODE             ActionType = 15
+	ActionType_ACTION_TYPE_AUTO_REVERT              ActionType = 16
+	ActionType_ACTION_TYPE_MANUAL_ROLLBACK          ActionType = 17
+	ActionType_ACTION_TYPE_CHERRY_PICK_RESTORE      ActionType = 18
+	ActionType_ACTION_TYPE_REWIRE_NIC               ActionType = 19
+	ActionType_ACTION_TYPE_STAGED_BATCH_COMMIT      ActionType = 20
+	ActionType_ACTION_TYPE_CREATE_IMAGE             ActionType = 21
+	ActionType_ACTION_TYPE_DELETE_IMAGE             ActionType = 22
+	ActionType_ACTION_TYPE_ENABLE_STORAGE_BACKEND   ActionType = 23
+	ActionType_ACTION_TYPE_DISABLE_STORAGE_BACKEND  ActionType = 24
+	ActionType_ACTION_TYPE_CREATE_STORAGE_POOL      ActionType = 25
+	ActionType_ACTION_TYPE_UPDATE_STORAGE_POOL      ActionType = 26
+	ActionType_ACTION_TYPE_DELETE_STORAGE_POOL      ActionType = 27
+	ActionType_ACTION_TYPE_SET_DEFAULT_STORAGE_POOL ActionType = 28
+	ActionType_ACTION_TYPE_PROVISION_NODE_DISK      ActionType = 29
 )
 
 // Enum value maps for ActionType.
@@ -191,29 +200,47 @@ var (
 		18: "ACTION_TYPE_CHERRY_PICK_RESTORE",
 		19: "ACTION_TYPE_REWIRE_NIC",
 		20: "ACTION_TYPE_STAGED_BATCH_COMMIT",
+		21: "ACTION_TYPE_CREATE_IMAGE",
+		22: "ACTION_TYPE_DELETE_IMAGE",
+		23: "ACTION_TYPE_ENABLE_STORAGE_BACKEND",
+		24: "ACTION_TYPE_DISABLE_STORAGE_BACKEND",
+		25: "ACTION_TYPE_CREATE_STORAGE_POOL",
+		26: "ACTION_TYPE_UPDATE_STORAGE_POOL",
+		27: "ACTION_TYPE_DELETE_STORAGE_POOL",
+		28: "ACTION_TYPE_SET_DEFAULT_STORAGE_POOL",
+		29: "ACTION_TYPE_PROVISION_NODE_DISK",
 	}
 	ActionType_value = map[string]int32{
-		"ACTION_TYPE_UNSPECIFIED":           0,
-		"ACTION_TYPE_CREATE_VM":             1,
-		"ACTION_TYPE_UPDATE_VM":             2,
-		"ACTION_TYPE_DELETE_VM":             3,
-		"ACTION_TYPE_ADD_NIC":               4,
-		"ACTION_TYPE_REMOVE_NIC":            5,
-		"ACTION_TYPE_CREATE_NETWORK":        6,
-		"ACTION_TYPE_UPDATE_NETWORK":        7,
-		"ACTION_TYPE_DELETE_NETWORK":        8,
-		"ACTION_TYPE_ATTACH_FLOATING_IP":    9,
-		"ACTION_TYPE_RELEASE_FLOATING_IP":   10,
-		"ACTION_TYPE_CREATE_VOLUME":         11,
-		"ACTION_TYPE_ATTACH_VOLUME":         12,
-		"ACTION_TYPE_DETACH_VOLUME":         13,
-		"ACTION_TYPE_UPDATE_SECURITY_GROUP": 14,
-		"ACTION_TYPE_UPGRADE_NODE":          15,
-		"ACTION_TYPE_AUTO_REVERT":           16,
-		"ACTION_TYPE_MANUAL_ROLLBACK":       17,
-		"ACTION_TYPE_CHERRY_PICK_RESTORE":   18,
-		"ACTION_TYPE_REWIRE_NIC":            19,
-		"ACTION_TYPE_STAGED_BATCH_COMMIT":   20,
+		"ACTION_TYPE_UNSPECIFIED":              0,
+		"ACTION_TYPE_CREATE_VM":                1,
+		"ACTION_TYPE_UPDATE_VM":                2,
+		"ACTION_TYPE_DELETE_VM":                3,
+		"ACTION_TYPE_ADD_NIC":                  4,
+		"ACTION_TYPE_REMOVE_NIC":               5,
+		"ACTION_TYPE_CREATE_NETWORK":           6,
+		"ACTION_TYPE_UPDATE_NETWORK":           7,
+		"ACTION_TYPE_DELETE_NETWORK":           8,
+		"ACTION_TYPE_ATTACH_FLOATING_IP":       9,
+		"ACTION_TYPE_RELEASE_FLOATING_IP":      10,
+		"ACTION_TYPE_CREATE_VOLUME":            11,
+		"ACTION_TYPE_ATTACH_VOLUME":            12,
+		"ACTION_TYPE_DETACH_VOLUME":            13,
+		"ACTION_TYPE_UPDATE_SECURITY_GROUP":    14,
+		"ACTION_TYPE_UPGRADE_NODE":             15,
+		"ACTION_TYPE_AUTO_REVERT":              16,
+		"ACTION_TYPE_MANUAL_ROLLBACK":          17,
+		"ACTION_TYPE_CHERRY_PICK_RESTORE":      18,
+		"ACTION_TYPE_REWIRE_NIC":               19,
+		"ACTION_TYPE_STAGED_BATCH_COMMIT":      20,
+		"ACTION_TYPE_CREATE_IMAGE":             21,
+		"ACTION_TYPE_DELETE_IMAGE":             22,
+		"ACTION_TYPE_ENABLE_STORAGE_BACKEND":   23,
+		"ACTION_TYPE_DISABLE_STORAGE_BACKEND":  24,
+		"ACTION_TYPE_CREATE_STORAGE_POOL":      25,
+		"ACTION_TYPE_UPDATE_STORAGE_POOL":      26,
+		"ACTION_TYPE_DELETE_STORAGE_POOL":      27,
+		"ACTION_TYPE_SET_DEFAULT_STORAGE_POOL": 28,
+		"ACTION_TYPE_PROVISION_NODE_DISK":      29,
 	}
 )
 
@@ -577,7 +604,7 @@ const file_ark_v1_common_proto_rawDesc = "" +
 	"\x1cWATCH_EVENT_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19WATCH_EVENT_TYPE_SNAPSHOT\x10\x01\x12\x1b\n" +
 	"\x17WATCH_EVENT_TYPE_UPSERT\x10\x02\x12\x1b\n" +
-	"\x17WATCH_EVENT_TYPE_DELETE\x10\x03*\x9e\x05\n" +
+	"\x17WATCH_EVENT_TYPE_DELETE\x10\x03*\xe9\a\n" +
 	"\n" +
 	"ActionType\x12\x1b\n" +
 	"\x17ACTION_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
@@ -601,7 +628,16 @@ const file_ark_v1_common_proto_rawDesc = "" +
 	"\x1bACTION_TYPE_MANUAL_ROLLBACK\x10\x11\x12#\n" +
 	"\x1fACTION_TYPE_CHERRY_PICK_RESTORE\x10\x12\x12\x1a\n" +
 	"\x16ACTION_TYPE_REWIRE_NIC\x10\x13\x12#\n" +
-	"\x1fACTION_TYPE_STAGED_BATCH_COMMIT\x10\x14B\x89\x01\n" +
+	"\x1fACTION_TYPE_STAGED_BATCH_COMMIT\x10\x14\x12\x1c\n" +
+	"\x18ACTION_TYPE_CREATE_IMAGE\x10\x15\x12\x1c\n" +
+	"\x18ACTION_TYPE_DELETE_IMAGE\x10\x16\x12&\n" +
+	"\"ACTION_TYPE_ENABLE_STORAGE_BACKEND\x10\x17\x12'\n" +
+	"#ACTION_TYPE_DISABLE_STORAGE_BACKEND\x10\x18\x12#\n" +
+	"\x1fACTION_TYPE_CREATE_STORAGE_POOL\x10\x19\x12#\n" +
+	"\x1fACTION_TYPE_UPDATE_STORAGE_POOL\x10\x1a\x12#\n" +
+	"\x1fACTION_TYPE_DELETE_STORAGE_POOL\x10\x1b\x12(\n" +
+	"$ACTION_TYPE_SET_DEFAULT_STORAGE_POOL\x10\x1c\x12#\n" +
+	"\x1fACTION_TYPE_PROVISION_NODE_DISK\x10\x1dB\x89\x01\n" +
 	"\n" +
 	"com.ark.v1B\vCommonProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 

@@ -45,6 +45,19 @@ message VolumeAttachment {
   bool bootable = 5;
 }
 
+message CloudInitReference {
+  string username = 1;
+  repeated string ssh_authorized_keys = 2;
+  string secret_name = 3;
+  bool password_configured = 4;
+}
+
+message CloudInitInput {
+  string username = 1;
+  string password = 2;
+  repeated string ssh_authorized_keys = 3;
+}
+
 message WorkloadSpec {
   uint32 vcpu = 1;
   uint64 memory_mib = 2;
@@ -53,6 +66,10 @@ message WorkloadSpec {
   repeated NetworkAttachment nics = 5;
   repeated VolumeAttachment volumes = 6;
   map<string, string> labels = 7;
+  string image_id = 8;
+  uint64 boot_disk_gib = 9;
+  string boot_storage_pool = 10;
+  CloudInitReference cloud_init = 11;
 }
 
 message WorkloadTelemetry {
@@ -103,6 +120,7 @@ message CreateWorkloadRequest {
   WorkloadKind kind = 3;
   WorkloadSpec spec = 4;
   string target_node = 5;
+  CloudInitInput cloud_init_input = 6;
 }
 
 message CreateWorkloadResponse {
@@ -114,6 +132,7 @@ message UpdateWorkloadRequest {
   string tenant_id = 1;
   string id = 2;
   WorkloadSpec spec = 3;
+  CloudInitInput cloud_init_input = 4;
 }
 
 message UpdateWorkloadResponse {

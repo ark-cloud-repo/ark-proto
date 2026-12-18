@@ -1,0 +1,290 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+import "ark/v1/storage.proto";
+import "google/protobuf/timestamp.proto";
+
+enum StorageBackendKind {
+  STORAGE_BACKEND_KIND_UNSPECIFIED = 0;
+  STORAGE_BACKEND_KIND_LOCAL_PATH = 1;
+  STORAGE_BACKEND_KIND_NFS = 2;
+  STORAGE_BACKEND_KIND_ISCSI = 3;
+  STORAGE_BACKEND_KIND_LONGHORN = 4;
+  STORAGE_BACKEND_KIND_ROOK_CEPH = 5;
+}
+
+enum StorageBackendStatus {
+  STORAGE_BACKEND_STATUS_UNSPECIFIED = 0;
+  STORAGE_BACKEND_STATUS_STANDBY = 1;
+  STORAGE_BACKEND_STATUS_ACTIVATING = 2;
+  STORAGE_BACKEND_STATUS_READY = 3;
+  STORAGE_BACKEND_STATUS_SUSPENDING = 4;
+  STORAGE_BACKEND_STATUS_DEGRADED = 5;
+}
+
+enum DiskClassification {
+  DISK_CLASSIFICATION_UNSPECIFIED = 0;
+  DISK_CLASSIFICATION_OS_PROTECTED = 1;
+  DISK_CLASSIFICATION_IN_USE = 2;
+  DISK_CLASSIFICATION_MOUNTED_ARK = 3;
+  DISK_CLASSIFICATION_FREE_RAW = 4;
+}
+
+enum DiskTransport {
+  DISK_TRANSPORT_UNSPECIFIED = 0;
+  DISK_TRANSPORT_NVME = 1;
+  DISK_TRANSPORT_SSD = 2;
+  DISK_TRANSPORT_HDD = 3;
+  DISK_TRANSPORT_VIRTIO = 4;
+  DISK_TRANSPORT_SCSI = 5;
+}
+
+enum HciProvisionTarget {
+  HCI_PROVISION_TARGET_UNSPECIFIED = 0;
+  HCI_PROVISION_TARGET_LOCAL_PATH = 1;
+  HCI_PROVISION_TARGET_LONGHORN = 2;
+  HCI_PROVISION_TARGET_ROOK_CEPH = 3;
+}
+
+enum DiskClaimPhase {
+  DISK_CLAIM_PHASE_UNSPECIFIED = 0;
+  DISK_CLAIM_PHASE_UNCLAIMED = 1;
+  DISK_CLAIM_PHASE_AWAITING_TALOS_MOUNT = 2;
+  DISK_CLAIM_PHASE_PROVISIONING = 3;
+  DISK_CLAIM_PHASE_READY = 4;
+  DISK_CLAIM_PHASE_DEGRADED = 5;
+}
+
+message LocalPathNodeEntry {
+  string node = 1;
+  repeated string paths = 2;
+}
+
+message StorageBackend {
+  string id = 1;
+  string display_name = 2;
+  StorageBackendKind kind = 3;
+  string csi_driver = 4;
+  string namespace = 5;
+  bool enabled = 6;
+  bool system_protected = 7;
+  bool supports_rwx = 8;
+  StorageBackendStatus status = 9;
+  string status_detail = 10;
+  uint32 ready_pods = 11;
+  uint32 desired_pods = 12;
+  uint32 pool_count = 13;
+  uint32 bound_pvc_count = 14;
+  repeated LocalPathNodeEntry local_path_map = 15;
+}
+
+message NfsPoolConfig {
+  string server = 1;
+  string share = 2;
+  repeated string mount_options = 3;
+}
+
+message IscsiPoolConfig {
+  string driver_type = 1;
+  string portal = 2;
+  string iqn = 3;
+  string fs_type = 4;
+  string chap_username = 5;
+  string chap_password = 6;
+  string driver_config_yaml = 7;
+}
+
+message LocalPathPoolConfig {
+  repeated LocalPathNodeEntry node_path_map = 1;
+}
+
+message LonghornPoolConfig {
+  uint32 number_of_replicas = 1;
+  bool migratable = 2;
+  string disk_selector = 3;
+}
+
+message RookCephPoolConfig {
+  uint32 replica_size = 1;
+  bool enable_cephfs_rwx = 2;
+}
+
+message NodeDisk {
+  string node_name = 1;
+  string dev_path = 2;
+  string stable_id = 3;
+  string wwn = 4;
+  string serial = 5;
+  string model = 6;
+  uint64 size_bytes = 7;
+  bool rotational = 8;
+  DiskTransport transport = 9;
+  uint32 partition_count = 10;
+  string filesystem = 11;
+  string mountpoint = 12;
+  DiskClassification classification = 13;
+  string claimed_by = 14;
+  DiskClaimPhase claim_phase = 15;
+  string bus_path = 16;
+  google.protobuf.Timestamp observed_at = 17;
+  uint64 report_generation = 18;
+}
+
+message ListStorageBackendsRequest {}
+
+message ListStorageBackendsResponse {
+  repeated StorageBackend backends = 1;
+  repeated StoragePool pools = 2;
+  bool talos_in_cluster_api_available = 3;
+  bool single_node_cluster = 4;
+}
+
+message SetStorageBackendEnabledRequest {
+  string backend_id = 1;
+  bool enabled = 2;
+}
+
+message SetStorageBackendEnabledResponse {
+  StorageBackend backend = 1;
+  MutationReceipt receipt = 2;
+}
+
+message CreateStoragePoolRequest {
+  string name = 1;
+  StorageBackendKind backend_kind = 2;
+  string reclaim_policy = 3;
+  bool set_default = 4;
+  NfsPoolConfig nfs = 5;
+  IscsiPoolConfig iscsi = 6;
+  LocalPathPoolConfig local_path = 7;
+  LonghornPoolConfig longhorn = 8;
+  RookCephPoolConfig rook_ceph = 9;
+}
+
+message CreateStoragePoolResponse {
+  StoragePool pool = 1;
+  StorageBackend backend = 2;
+  MutationReceipt receipt = 3;
+}
+
+message UpdateStoragePoolRequest {
+  string name = 1;
+  LocalPathPoolConfig local_path = 2;
+  NfsPoolConfig nfs = 3;
+}
+
+message UpdateStoragePoolResponse {
+  StoragePool pool = 1;
+  StorageBackend backend = 2;
+  MutationReceipt receipt = 3;
+}
+
+message DeleteStoragePoolRequest {
+  string name = 1;
+  reserved 2;
+  reserved "force";
+}
+
+message DeleteStoragePoolResponse {
+  MutationReceipt receipt = 1;
+}
+
+message SetDefaultStoragePoolRequest {
+  string name = 1;
+}
+
+message SetDefaultStoragePoolResponse {
+  StoragePool default_pool = 1;
+  MutationReceipt receipt = 2;
+}
+
+message WatchStorageBackendsRequest {}
+
+message WatchStorageBackendsResponse {
+  WatchEventType event_type = 1;
+  StorageBackend backend = 2;
+  StoragePool pool = 3;
+  string deleted_pool_name = 4;
+}
+
+message ListNodeDisksRequest {
+  string node_name = 1;
+}
+
+message ListNodeDisksResponse {
+  repeated NodeDisk disks = 1;
+  bool talos_in_cluster_api_available = 2;
+  bool single_node_cluster = 3;
+}
+
+message ProvisionNodeDiskRequest {
+  string node_name = 1;
+  string dev_path = 2;
+  string stable_id = 3;
+  HciProvisionTarget target = 4;
+  string pool_name = 5;
+  bool set_default = 6;
+  uint64 expected_size_bytes = 7;
+}
+
+message WatchNodeDisksRequest {
+  string node_name = 1;
+}
+
+message WatchNodeDisksResponse {
+  WatchEventType event_type = 1;
+  string node_name = 2;
+  string stable_id = 3;
+  NodeDisk disk = 4;
+}
+
+message ProvisionNodeDiskResponse {
+  NodeDisk disk = 1;
+  StorageBackend backend = 2;
+  StoragePool pool = 3;
+  bool talos_patch_applied = 4;
+  string guided_talos_patch_yaml = 5;
+  string guided_talosctl_command = 6;
+  MutationReceipt receipt = 7;
+}
+
+service StorageAdminService {
+  rpc ListStorageBackends(ListStorageBackendsRequest) returns (ListStorageBackendsResponse);
+  rpc SetStorageBackendEnabled(SetStorageBackendEnabledRequest) returns (SetStorageBackendEnabledResponse);
+  rpc CreateStoragePool(CreateStoragePoolRequest) returns (CreateStoragePoolResponse);
+  rpc UpdateStoragePool(UpdateStoragePoolRequest) returns (UpdateStoragePoolResponse);
+  rpc DeleteStoragePool(DeleteStoragePoolRequest) returns (DeleteStoragePoolResponse);
+  rpc SetDefaultStoragePool(SetDefaultStoragePoolRequest) returns (SetDefaultStoragePoolResponse);
+  rpc WatchStorageBackends(WatchStorageBackendsRequest) returns (stream WatchStorageBackendsResponse);
+  rpc ListNodeDisks(ListNodeDisksRequest) returns (ListNodeDisksResponse);
+  rpc WatchNodeDisks(WatchNodeDisksRequest) returns (stream WatchNodeDisksResponse);
+  rpc ProvisionNodeDisk(ProvisionNodeDiskRequest) returns (ProvisionNodeDiskResponse);
+}
+
+message ReportNodeDisksRequest {
+  string node_name = 1;
+  uint64 report_generation = 2;
+  google.protobuf.Timestamp observed_at = 3;
+  repeated NodeDisk disks = 4;
+}
+
+message ReportNodeDisksResponse {
+  bool accepted = 1;
+  uint64 accepted_generation = 2;
+}
+
+message ProbeNodeDisksRequest {}
+
+message ProbeNodeDisksResponse {
+  string node_name = 1;
+  uint64 report_generation = 2;
+  google.protobuf.Timestamp observed_at = 3;
+  repeated NodeDisk disks = 4;
+}
+
+service NodeDiskProbeService {
+  rpc ReportNodeDisks(ReportNodeDisksRequest) returns (ReportNodeDisksResponse);
+  rpc ProbeNodeDisks(ProbeNodeDisksRequest) returns (ProbeNodeDisksResponse);
+}

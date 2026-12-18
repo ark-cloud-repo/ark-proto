@@ -1,0 +1,178 @@
+syntax = "proto3";
+
+package ark.v1;
+
+import "ark/v1/common.proto";
+import "google/protobuf/timestamp.proto";
+
+enum ImageFormat {
+  IMAGE_FORMAT_UNSPECIFIED = 0;
+  IMAGE_FORMAT_QCOW2 = 1;
+  IMAGE_FORMAT_RAW = 2;
+  IMAGE_FORMAT_IMG = 3;
+  IMAGE_FORMAT_ISO = 4;
+  IMAGE_FORMAT_OCI = 5;
+}
+
+enum ImageSourceType {
+  IMAGE_SOURCE_TYPE_UNSPECIFIED = 0;
+  IMAGE_SOURCE_TYPE_UPLOAD = 1;
+  IMAGE_SOURCE_TYPE_URL = 2;
+  IMAGE_SOURCE_TYPE_OCI = 3;
+}
+
+enum ImageStatus {
+  IMAGE_STATUS_UNSPECIFIED = 0;
+  IMAGE_STATUS_PENDING_UPLOAD = 1;
+  IMAGE_STATUS_UPLOADING = 2;
+  IMAGE_STATUS_IMPORTING = 3;
+  IMAGE_STATUS_READY = 4;
+  IMAGE_STATUS_FAILED = 5;
+  IMAGE_STATUS_DELETING = 6;
+}
+
+message CatalogImage {
+  string id = 1;
+  string name = 2;
+  string os_family = 3;
+  string arch = 4;
+  ImageFormat format = 5;
+  ImageSourceType source_type = 6;
+  string source_ref = 7;
+  string storage_pool = 8;
+  uint64 size_bytes = 9;
+  uint64 virtual_disk_gib = 10;
+  uint64 min_disk_gib = 11;
+  ImageStatus status = 12;
+  uint32 progress_pct = 13;
+  string status_message = 14;
+  string sha256_checksum = 15;
+  uint32 active_clones = 16;
+  google.protobuf.Timestamp created_at = 17;
+}
+
+message ListImagesRequest {
+  ImageStatus status_filter = 1;
+  ImageFormat format_filter = 2;
+  string query = 3;
+}
+
+message ListImagesResponse {
+  repeated CatalogImage images = 1;
+}
+
+message CreateImageFromUrlRequest {
+  string name = 1;
+  string os_family = 2;
+  string arch = 3;
+  ImageFormat format = 4;
+  string source_url = 5;
+  string storage_pool = 6;
+  uint64 virtual_disk_gib = 7;
+  string sha256_checksum = 8;
+}
+
+message CreateImageFromUrlResponse {
+  CatalogImage image = 1;
+  MutationReceipt receipt = 2;
+}
+
+message InitImageUploadRequest {
+  string name = 1;
+  string os_family = 2;
+  string arch = 3;
+  ImageFormat format = 4;
+  string storage_pool = 5;
+  uint64 expected_size_bytes = 6;
+  uint64 virtual_disk_gib = 7;
+  string sha256_checksum = 8;
+}
+
+message InitImageUploadResponse {
+  CatalogImage image = 1;
+  reserved 2;
+  reserved "upload_path";
+  string upload_session_token = 3;
+  uint64 max_upload_bytes = 4;
+  google.protobuf.Timestamp expires_at = 5;
+  uint32 max_chunk_bytes = 6;
+}
+
+message UploadImageChunkRequest {
+  string image_id = 1;
+  string upload_session_token = 2;
+  uint64 sequence_number = 3;
+  uint64 byte_offset = 4;
+  bytes data = 5;
+}
+
+message UploadImageChunkResponse {
+  uint64 bytes_received = 1;
+  uint64 next_sequence_number = 2;
+  uint32 progress_pct = 3;
+}
+
+message CompleteImageUploadRequest {
+  string image_id = 1;
+  string upload_session_token = 2;
+  uint64 total_chunks = 3;
+  uint64 total_bytes = 4;
+  string sha256_checksum = 5;
+}
+
+message CompleteImageUploadResponse {
+  CatalogImage image = 1;
+  MutationReceipt receipt = 2;
+}
+
+message AbortImageUploadRequest {
+  string image_id = 1;
+  string upload_session_token = 2;
+  string reason = 3;
+}
+
+message AbortImageUploadResponse {
+  CatalogImage image = 1;
+  MutationReceipt receipt = 2;
+}
+
+message RegisterOciImageRequest {
+  string name = 1;
+  string os_family = 2;
+  string arch = 3;
+  string oci_ref = 4;
+  uint64 min_disk_gib = 5;
+}
+
+message RegisterOciImageResponse {
+  CatalogImage image = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DeleteImageRequest {
+  string id = 1;
+}
+
+message DeleteImageResponse {
+  MutationReceipt receipt = 1;
+}
+
+message WatchImagesRequest {}
+
+message WatchImagesResponse {
+  WatchEventType event_type = 1;
+  CatalogImage image = 2;
+  string deleted_id = 3;
+}
+
+service ImageService {
+  rpc ListImages(ListImagesRequest) returns (ListImagesResponse);
+  rpc CreateImageFromUrl(CreateImageFromUrlRequest) returns (CreateImageFromUrlResponse);
+  rpc InitImageUpload(InitImageUploadRequest) returns (InitImageUploadResponse);
+  rpc UploadImageChunk(UploadImageChunkRequest) returns (UploadImageChunkResponse);
+  rpc CompleteImageUpload(CompleteImageUploadRequest) returns (CompleteImageUploadResponse);
+  rpc AbortImageUpload(AbortImageUploadRequest) returns (AbortImageUploadResponse);
+  rpc RegisterOciImage(RegisterOciImageRequest) returns (RegisterOciImageResponse);
+  rpc DeleteImage(DeleteImageRequest) returns (DeleteImageResponse);
+  rpc WatchImages(WatchImagesRequest) returns (stream WatchImagesResponse);
+}

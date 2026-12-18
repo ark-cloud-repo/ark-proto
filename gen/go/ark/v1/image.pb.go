@@ -724,10 +724,10 @@ func (x *InitImageUploadRequest) GetSha256Checksum() string {
 type InitImageUploadResponse struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	Image              *CatalogImage          `protobuf:"bytes,1,opt,name=image,proto3" json:"image,omitempty"`
-	UploadPath         string                 `protobuf:"bytes,2,opt,name=upload_path,json=uploadPath,proto3" json:"upload_path,omitempty"`
 	UploadSessionToken string                 `protobuf:"bytes,3,opt,name=upload_session_token,json=uploadSessionToken,proto3" json:"upload_session_token,omitempty"`
 	MaxUploadBytes     uint64                 `protobuf:"varint,4,opt,name=max_upload_bytes,json=maxUploadBytes,proto3" json:"max_upload_bytes,omitempty"`
 	ExpiresAt          *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	MaxChunkBytes      uint32                 `protobuf:"varint,6,opt,name=max_chunk_bytes,json=maxChunkBytes,proto3" json:"max_chunk_bytes,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -769,13 +769,6 @@ func (x *InitImageUploadResponse) GetImage() *CatalogImage {
 	return nil
 }
 
-func (x *InitImageUploadResponse) GetUploadPath() string {
-	if x != nil {
-		return x.UploadPath
-	}
-	return ""
-}
-
 func (x *InitImageUploadResponse) GetUploadSessionToken() string {
 	if x != nil {
 		return x.UploadSessionToken
@@ -797,6 +790,389 @@ func (x *InitImageUploadResponse) GetExpiresAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *InitImageUploadResponse) GetMaxChunkBytes() uint32 {
+	if x != nil {
+		return x.MaxChunkBytes
+	}
+	return 0
+}
+
+type UploadImageChunkRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ImageId            string                 `protobuf:"bytes,1,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`
+	UploadSessionToken string                 `protobuf:"bytes,2,opt,name=upload_session_token,json=uploadSessionToken,proto3" json:"upload_session_token,omitempty"`
+	SequenceNumber     uint64                 `protobuf:"varint,3,opt,name=sequence_number,json=sequenceNumber,proto3" json:"sequence_number,omitempty"`
+	ByteOffset         uint64                 `protobuf:"varint,4,opt,name=byte_offset,json=byteOffset,proto3" json:"byte_offset,omitempty"`
+	Data               []byte                 `protobuf:"bytes,5,opt,name=data,proto3" json:"data,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UploadImageChunkRequest) Reset() {
+	*x = UploadImageChunkRequest{}
+	mi := &file_ark_v1_image_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadImageChunkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadImageChunkRequest) ProtoMessage() {}
+
+func (x *UploadImageChunkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_image_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadImageChunkRequest.ProtoReflect.Descriptor instead.
+func (*UploadImageChunkRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *UploadImageChunkRequest) GetImageId() string {
+	if x != nil {
+		return x.ImageId
+	}
+	return ""
+}
+
+func (x *UploadImageChunkRequest) GetUploadSessionToken() string {
+	if x != nil {
+		return x.UploadSessionToken
+	}
+	return ""
+}
+
+func (x *UploadImageChunkRequest) GetSequenceNumber() uint64 {
+	if x != nil {
+		return x.SequenceNumber
+	}
+	return 0
+}
+
+func (x *UploadImageChunkRequest) GetByteOffset() uint64 {
+	if x != nil {
+		return x.ByteOffset
+	}
+	return 0
+}
+
+func (x *UploadImageChunkRequest) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type UploadImageChunkResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	BytesReceived      uint64                 `protobuf:"varint,1,opt,name=bytes_received,json=bytesReceived,proto3" json:"bytes_received,omitempty"`
+	NextSequenceNumber uint64                 `protobuf:"varint,2,opt,name=next_sequence_number,json=nextSequenceNumber,proto3" json:"next_sequence_number,omitempty"`
+	ProgressPct        uint32                 `protobuf:"varint,3,opt,name=progress_pct,json=progressPct,proto3" json:"progress_pct,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UploadImageChunkResponse) Reset() {
+	*x = UploadImageChunkResponse{}
+	mi := &file_ark_v1_image_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadImageChunkResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadImageChunkResponse) ProtoMessage() {}
+
+func (x *UploadImageChunkResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_image_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadImageChunkResponse.ProtoReflect.Descriptor instead.
+func (*UploadImageChunkResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *UploadImageChunkResponse) GetBytesReceived() uint64 {
+	if x != nil {
+		return x.BytesReceived
+	}
+	return 0
+}
+
+func (x *UploadImageChunkResponse) GetNextSequenceNumber() uint64 {
+	if x != nil {
+		return x.NextSequenceNumber
+	}
+	return 0
+}
+
+func (x *UploadImageChunkResponse) GetProgressPct() uint32 {
+	if x != nil {
+		return x.ProgressPct
+	}
+	return 0
+}
+
+type CompleteImageUploadRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ImageId            string                 `protobuf:"bytes,1,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`
+	UploadSessionToken string                 `protobuf:"bytes,2,opt,name=upload_session_token,json=uploadSessionToken,proto3" json:"upload_session_token,omitempty"`
+	TotalChunks        uint64                 `protobuf:"varint,3,opt,name=total_chunks,json=totalChunks,proto3" json:"total_chunks,omitempty"`
+	TotalBytes         uint64                 `protobuf:"varint,4,opt,name=total_bytes,json=totalBytes,proto3" json:"total_bytes,omitempty"`
+	Sha256Checksum     string                 `protobuf:"bytes,5,opt,name=sha256_checksum,json=sha256Checksum,proto3" json:"sha256_checksum,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *CompleteImageUploadRequest) Reset() {
+	*x = CompleteImageUploadRequest{}
+	mi := &file_ark_v1_image_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteImageUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteImageUploadRequest) ProtoMessage() {}
+
+func (x *CompleteImageUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_image_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteImageUploadRequest.ProtoReflect.Descriptor instead.
+func (*CompleteImageUploadRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CompleteImageUploadRequest) GetImageId() string {
+	if x != nil {
+		return x.ImageId
+	}
+	return ""
+}
+
+func (x *CompleteImageUploadRequest) GetUploadSessionToken() string {
+	if x != nil {
+		return x.UploadSessionToken
+	}
+	return ""
+}
+
+func (x *CompleteImageUploadRequest) GetTotalChunks() uint64 {
+	if x != nil {
+		return x.TotalChunks
+	}
+	return 0
+}
+
+func (x *CompleteImageUploadRequest) GetTotalBytes() uint64 {
+	if x != nil {
+		return x.TotalBytes
+	}
+	return 0
+}
+
+func (x *CompleteImageUploadRequest) GetSha256Checksum() string {
+	if x != nil {
+		return x.Sha256Checksum
+	}
+	return ""
+}
+
+type CompleteImageUploadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Image         *CatalogImage          `protobuf:"bytes,1,opt,name=image,proto3" json:"image,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteImageUploadResponse) Reset() {
+	*x = CompleteImageUploadResponse{}
+	mi := &file_ark_v1_image_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteImageUploadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteImageUploadResponse) ProtoMessage() {}
+
+func (x *CompleteImageUploadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_image_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteImageUploadResponse.ProtoReflect.Descriptor instead.
+func (*CompleteImageUploadResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CompleteImageUploadResponse) GetImage() *CatalogImage {
+	if x != nil {
+		return x.Image
+	}
+	return nil
+}
+
+func (x *CompleteImageUploadResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+type AbortImageUploadRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ImageId            string                 `protobuf:"bytes,1,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`
+	UploadSessionToken string                 `protobuf:"bytes,2,opt,name=upload_session_token,json=uploadSessionToken,proto3" json:"upload_session_token,omitempty"`
+	Reason             string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *AbortImageUploadRequest) Reset() {
+	*x = AbortImageUploadRequest{}
+	mi := &file_ark_v1_image_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AbortImageUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AbortImageUploadRequest) ProtoMessage() {}
+
+func (x *AbortImageUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_image_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AbortImageUploadRequest.ProtoReflect.Descriptor instead.
+func (*AbortImageUploadRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *AbortImageUploadRequest) GetImageId() string {
+	if x != nil {
+		return x.ImageId
+	}
+	return ""
+}
+
+func (x *AbortImageUploadRequest) GetUploadSessionToken() string {
+	if x != nil {
+		return x.UploadSessionToken
+	}
+	return ""
+}
+
+func (x *AbortImageUploadRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type AbortImageUploadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Image         *CatalogImage          `protobuf:"bytes,1,opt,name=image,proto3" json:"image,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AbortImageUploadResponse) Reset() {
+	*x = AbortImageUploadResponse{}
+	mi := &file_ark_v1_image_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AbortImageUploadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AbortImageUploadResponse) ProtoMessage() {}
+
+func (x *AbortImageUploadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_image_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AbortImageUploadResponse.ProtoReflect.Descriptor instead.
+func (*AbortImageUploadResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *AbortImageUploadResponse) GetImage() *CatalogImage {
+	if x != nil {
+		return x.Image
+	}
+	return nil
+}
+
+func (x *AbortImageUploadResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
 type RegisterOciImageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -810,7 +1186,7 @@ type RegisterOciImageRequest struct {
 
 func (x *RegisterOciImageRequest) Reset() {
 	*x = RegisterOciImageRequest{}
-	mi := &file_ark_v1_image_proto_msgTypes[7]
+	mi := &file_ark_v1_image_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -822,7 +1198,7 @@ func (x *RegisterOciImageRequest) String() string {
 func (*RegisterOciImageRequest) ProtoMessage() {}
 
 func (x *RegisterOciImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_image_proto_msgTypes[7]
+	mi := &file_ark_v1_image_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -835,7 +1211,7 @@ func (x *RegisterOciImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterOciImageRequest.ProtoReflect.Descriptor instead.
 func (*RegisterOciImageRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_image_proto_rawDescGZIP(), []int{7}
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *RegisterOciImageRequest) GetName() string {
@@ -883,7 +1259,7 @@ type RegisterOciImageResponse struct {
 
 func (x *RegisterOciImageResponse) Reset() {
 	*x = RegisterOciImageResponse{}
-	mi := &file_ark_v1_image_proto_msgTypes[8]
+	mi := &file_ark_v1_image_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -895,7 +1271,7 @@ func (x *RegisterOciImageResponse) String() string {
 func (*RegisterOciImageResponse) ProtoMessage() {}
 
 func (x *RegisterOciImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_image_proto_msgTypes[8]
+	mi := &file_ark_v1_image_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -908,7 +1284,7 @@ func (x *RegisterOciImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterOciImageResponse.ProtoReflect.Descriptor instead.
 func (*RegisterOciImageResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_image_proto_rawDescGZIP(), []int{8}
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *RegisterOciImageResponse) GetImage() *CatalogImage {
@@ -934,7 +1310,7 @@ type DeleteImageRequest struct {
 
 func (x *DeleteImageRequest) Reset() {
 	*x = DeleteImageRequest{}
-	mi := &file_ark_v1_image_proto_msgTypes[9]
+	mi := &file_ark_v1_image_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -946,7 +1322,7 @@ func (x *DeleteImageRequest) String() string {
 func (*DeleteImageRequest) ProtoMessage() {}
 
 func (x *DeleteImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_image_proto_msgTypes[9]
+	mi := &file_ark_v1_image_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -959,7 +1335,7 @@ func (x *DeleteImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteImageRequest.ProtoReflect.Descriptor instead.
 func (*DeleteImageRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_image_proto_rawDescGZIP(), []int{9}
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DeleteImageRequest) GetId() string {
@@ -978,7 +1354,7 @@ type DeleteImageResponse struct {
 
 func (x *DeleteImageResponse) Reset() {
 	*x = DeleteImageResponse{}
-	mi := &file_ark_v1_image_proto_msgTypes[10]
+	mi := &file_ark_v1_image_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -990,7 +1366,7 @@ func (x *DeleteImageResponse) String() string {
 func (*DeleteImageResponse) ProtoMessage() {}
 
 func (x *DeleteImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_image_proto_msgTypes[10]
+	mi := &file_ark_v1_image_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1003,7 +1379,7 @@ func (x *DeleteImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteImageResponse.ProtoReflect.Descriptor instead.
 func (*DeleteImageResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_image_proto_rawDescGZIP(), []int{10}
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DeleteImageResponse) GetReceipt() *MutationReceipt {
@@ -1021,7 +1397,7 @@ type WatchImagesRequest struct {
 
 func (x *WatchImagesRequest) Reset() {
 	*x = WatchImagesRequest{}
-	mi := &file_ark_v1_image_proto_msgTypes[11]
+	mi := &file_ark_v1_image_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1033,7 +1409,7 @@ func (x *WatchImagesRequest) String() string {
 func (*WatchImagesRequest) ProtoMessage() {}
 
 func (x *WatchImagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_image_proto_msgTypes[11]
+	mi := &file_ark_v1_image_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1046,7 +1422,7 @@ func (x *WatchImagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchImagesRequest.ProtoReflect.Descriptor instead.
 func (*WatchImagesRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_image_proto_rawDescGZIP(), []int{11}
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{17}
 }
 
 type WatchImagesResponse struct {
@@ -1060,7 +1436,7 @@ type WatchImagesResponse struct {
 
 func (x *WatchImagesResponse) Reset() {
 	*x = WatchImagesResponse{}
-	mi := &file_ark_v1_image_proto_msgTypes[12]
+	mi := &file_ark_v1_image_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1072,7 +1448,7 @@ func (x *WatchImagesResponse) String() string {
 func (*WatchImagesResponse) ProtoMessage() {}
 
 func (x *WatchImagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_image_proto_msgTypes[12]
+	mi := &file_ark_v1_image_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1085,7 +1461,7 @@ func (x *WatchImagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchImagesResponse.ProtoReflect.Descriptor instead.
 func (*WatchImagesResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_image_proto_rawDescGZIP(), []int{12}
+	return file_ark_v1_image_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *WatchImagesResponse) GetEventType() WatchEventType {
@@ -1165,15 +1541,42 @@ const file_ark_v1_image_proto_rawDesc = "" +
 	"\fstorage_pool\x18\x05 \x01(\tR\vstoragePool\x12.\n" +
 	"\x13expected_size_bytes\x18\x06 \x01(\x04R\x11expectedSizeBytes\x12(\n" +
 	"\x10virtual_disk_gib\x18\a \x01(\x04R\x0evirtualDiskGib\x12'\n" +
-	"\x0fsha256_checksum\x18\b \x01(\tR\x0esha256Checksum\"\xfd\x01\n" +
+	"\x0fsha256_checksum\x18\b \x01(\tR\x0esha256Checksum\"\x97\x02\n" +
 	"\x17InitImageUploadResponse\x12*\n" +
-	"\x05image\x18\x01 \x01(\v2\x14.ark.v1.CatalogImageR\x05image\x12\x1f\n" +
-	"\vupload_path\x18\x02 \x01(\tR\n" +
-	"uploadPath\x120\n" +
+	"\x05image\x18\x01 \x01(\v2\x14.ark.v1.CatalogImageR\x05image\x120\n" +
 	"\x14upload_session_token\x18\x03 \x01(\tR\x12uploadSessionToken\x12(\n" +
 	"\x10max_upload_bytes\x18\x04 \x01(\x04R\x0emaxUploadBytes\x129\n" +
 	"\n" +
-	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\x99\x01\n" +
+	"expires_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12&\n" +
+	"\x0fmax_chunk_bytes\x18\x06 \x01(\rR\rmaxChunkBytesJ\x04\b\x02\x10\x03R\vupload_path\"\xc4\x01\n" +
+	"\x17UploadImageChunkRequest\x12\x19\n" +
+	"\bimage_id\x18\x01 \x01(\tR\aimageId\x120\n" +
+	"\x14upload_session_token\x18\x02 \x01(\tR\x12uploadSessionToken\x12'\n" +
+	"\x0fsequence_number\x18\x03 \x01(\x04R\x0esequenceNumber\x12\x1f\n" +
+	"\vbyte_offset\x18\x04 \x01(\x04R\n" +
+	"byteOffset\x12\x12\n" +
+	"\x04data\x18\x05 \x01(\fR\x04data\"\x96\x01\n" +
+	"\x18UploadImageChunkResponse\x12%\n" +
+	"\x0ebytes_received\x18\x01 \x01(\x04R\rbytesReceived\x120\n" +
+	"\x14next_sequence_number\x18\x02 \x01(\x04R\x12nextSequenceNumber\x12!\n" +
+	"\fprogress_pct\x18\x03 \x01(\rR\vprogressPct\"\xd6\x01\n" +
+	"\x1aCompleteImageUploadRequest\x12\x19\n" +
+	"\bimage_id\x18\x01 \x01(\tR\aimageId\x120\n" +
+	"\x14upload_session_token\x18\x02 \x01(\tR\x12uploadSessionToken\x12!\n" +
+	"\ftotal_chunks\x18\x03 \x01(\x04R\vtotalChunks\x12\x1f\n" +
+	"\vtotal_bytes\x18\x04 \x01(\x04R\n" +
+	"totalBytes\x12'\n" +
+	"\x0fsha256_checksum\x18\x05 \x01(\tR\x0esha256Checksum\"|\n" +
+	"\x1bCompleteImageUploadResponse\x12*\n" +
+	"\x05image\x18\x01 \x01(\v2\x14.ark.v1.CatalogImageR\x05image\x121\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"~\n" +
+	"\x17AbortImageUploadRequest\x12\x19\n" +
+	"\bimage_id\x18\x01 \x01(\tR\aimageId\x120\n" +
+	"\x14upload_session_token\x18\x02 \x01(\tR\x12uploadSessionToken\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"y\n" +
+	"\x18AbortImageUploadResponse\x12*\n" +
+	"\x05image\x18\x01 \x01(\v2\x14.ark.v1.CatalogImageR\x05image\x121\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\x99\x01\n" +
 	"\x17RegisterOciImageRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1b\n" +
 	"\tos_family\x18\x02 \x01(\tR\bosFamily\x12\x12\n" +
@@ -1214,12 +1617,15 @@ const file_ark_v1_image_proto_rawDesc = "" +
 	"\x16IMAGE_STATUS_IMPORTING\x10\x03\x12\x16\n" +
 	"\x12IMAGE_STATUS_READY\x10\x04\x12\x17\n" +
 	"\x13IMAGE_STATUS_FAILED\x10\x05\x12\x19\n" +
-	"\x15IMAGE_STATUS_DELETING\x10\x062\xed\x03\n" +
+	"\x15IMAGE_STATUS_DELETING\x10\x062\xfb\x05\n" +
 	"\fImageService\x12C\n" +
 	"\n" +
 	"ListImages\x12\x19.ark.v1.ListImagesRequest\x1a\x1a.ark.v1.ListImagesResponse\x12[\n" +
 	"\x12CreateImageFromUrl\x12!.ark.v1.CreateImageFromUrlRequest\x1a\".ark.v1.CreateImageFromUrlResponse\x12R\n" +
 	"\x0fInitImageUpload\x12\x1e.ark.v1.InitImageUploadRequest\x1a\x1f.ark.v1.InitImageUploadResponse\x12U\n" +
+	"\x10UploadImageChunk\x12\x1f.ark.v1.UploadImageChunkRequest\x1a .ark.v1.UploadImageChunkResponse\x12^\n" +
+	"\x13CompleteImageUpload\x12\".ark.v1.CompleteImageUploadRequest\x1a#.ark.v1.CompleteImageUploadResponse\x12U\n" +
+	"\x10AbortImageUpload\x12\x1f.ark.v1.AbortImageUploadRequest\x1a .ark.v1.AbortImageUploadResponse\x12U\n" +
 	"\x10RegisterOciImage\x12\x1f.ark.v1.RegisterOciImageRequest\x1a .ark.v1.RegisterOciImageResponse\x12F\n" +
 	"\vDeleteImage\x12\x1a.ark.v1.DeleteImageRequest\x1a\x1b.ark.v1.DeleteImageResponse\x12H\n" +
 	"\vWatchImages\x12\x1a.ark.v1.WatchImagesRequest\x1a\x1b.ark.v1.WatchImagesResponse0\x01B\x88\x01\n" +
@@ -1240,64 +1646,80 @@ func file_ark_v1_image_proto_rawDescGZIP() []byte {
 }
 
 var file_ark_v1_image_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_ark_v1_image_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_ark_v1_image_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_ark_v1_image_proto_goTypes = []any{
-	(ImageFormat)(0),                   // 0: ark.v1.ImageFormat
-	(ImageSourceType)(0),               // 1: ark.v1.ImageSourceType
-	(ImageStatus)(0),                   // 2: ark.v1.ImageStatus
-	(*CatalogImage)(nil),               // 3: ark.v1.CatalogImage
-	(*ListImagesRequest)(nil),          // 4: ark.v1.ListImagesRequest
-	(*ListImagesResponse)(nil),         // 5: ark.v1.ListImagesResponse
-	(*CreateImageFromUrlRequest)(nil),  // 6: ark.v1.CreateImageFromUrlRequest
-	(*CreateImageFromUrlResponse)(nil), // 7: ark.v1.CreateImageFromUrlResponse
-	(*InitImageUploadRequest)(nil),     // 8: ark.v1.InitImageUploadRequest
-	(*InitImageUploadResponse)(nil),    // 9: ark.v1.InitImageUploadResponse
-	(*RegisterOciImageRequest)(nil),    // 10: ark.v1.RegisterOciImageRequest
-	(*RegisterOciImageResponse)(nil),   // 11: ark.v1.RegisterOciImageResponse
-	(*DeleteImageRequest)(nil),         // 12: ark.v1.DeleteImageRequest
-	(*DeleteImageResponse)(nil),        // 13: ark.v1.DeleteImageResponse
-	(*WatchImagesRequest)(nil),         // 14: ark.v1.WatchImagesRequest
-	(*WatchImagesResponse)(nil),        // 15: ark.v1.WatchImagesResponse
-	(*timestamppb.Timestamp)(nil),      // 16: google.protobuf.Timestamp
-	(*MutationReceipt)(nil),            // 17: ark.v1.MutationReceipt
-	(WatchEventType)(0),                // 18: ark.v1.WatchEventType
+	(ImageFormat)(0),                    // 0: ark.v1.ImageFormat
+	(ImageSourceType)(0),                // 1: ark.v1.ImageSourceType
+	(ImageStatus)(0),                    // 2: ark.v1.ImageStatus
+	(*CatalogImage)(nil),                // 3: ark.v1.CatalogImage
+	(*ListImagesRequest)(nil),           // 4: ark.v1.ListImagesRequest
+	(*ListImagesResponse)(nil),          // 5: ark.v1.ListImagesResponse
+	(*CreateImageFromUrlRequest)(nil),   // 6: ark.v1.CreateImageFromUrlRequest
+	(*CreateImageFromUrlResponse)(nil),  // 7: ark.v1.CreateImageFromUrlResponse
+	(*InitImageUploadRequest)(nil),      // 8: ark.v1.InitImageUploadRequest
+	(*InitImageUploadResponse)(nil),     // 9: ark.v1.InitImageUploadResponse
+	(*UploadImageChunkRequest)(nil),     // 10: ark.v1.UploadImageChunkRequest
+	(*UploadImageChunkResponse)(nil),    // 11: ark.v1.UploadImageChunkResponse
+	(*CompleteImageUploadRequest)(nil),  // 12: ark.v1.CompleteImageUploadRequest
+	(*CompleteImageUploadResponse)(nil), // 13: ark.v1.CompleteImageUploadResponse
+	(*AbortImageUploadRequest)(nil),     // 14: ark.v1.AbortImageUploadRequest
+	(*AbortImageUploadResponse)(nil),    // 15: ark.v1.AbortImageUploadResponse
+	(*RegisterOciImageRequest)(nil),     // 16: ark.v1.RegisterOciImageRequest
+	(*RegisterOciImageResponse)(nil),    // 17: ark.v1.RegisterOciImageResponse
+	(*DeleteImageRequest)(nil),          // 18: ark.v1.DeleteImageRequest
+	(*DeleteImageResponse)(nil),         // 19: ark.v1.DeleteImageResponse
+	(*WatchImagesRequest)(nil),          // 20: ark.v1.WatchImagesRequest
+	(*WatchImagesResponse)(nil),         // 21: ark.v1.WatchImagesResponse
+	(*timestamppb.Timestamp)(nil),       // 22: google.protobuf.Timestamp
+	(*MutationReceipt)(nil),             // 23: ark.v1.MutationReceipt
+	(WatchEventType)(0),                 // 24: ark.v1.WatchEventType
 }
 var file_ark_v1_image_proto_depIdxs = []int32{
 	0,  // 0: ark.v1.CatalogImage.format:type_name -> ark.v1.ImageFormat
 	1,  // 1: ark.v1.CatalogImage.source_type:type_name -> ark.v1.ImageSourceType
 	2,  // 2: ark.v1.CatalogImage.status:type_name -> ark.v1.ImageStatus
-	16, // 3: ark.v1.CatalogImage.created_at:type_name -> google.protobuf.Timestamp
+	22, // 3: ark.v1.CatalogImage.created_at:type_name -> google.protobuf.Timestamp
 	2,  // 4: ark.v1.ListImagesRequest.status_filter:type_name -> ark.v1.ImageStatus
 	0,  // 5: ark.v1.ListImagesRequest.format_filter:type_name -> ark.v1.ImageFormat
 	3,  // 6: ark.v1.ListImagesResponse.images:type_name -> ark.v1.CatalogImage
 	0,  // 7: ark.v1.CreateImageFromUrlRequest.format:type_name -> ark.v1.ImageFormat
 	3,  // 8: ark.v1.CreateImageFromUrlResponse.image:type_name -> ark.v1.CatalogImage
-	17, // 9: ark.v1.CreateImageFromUrlResponse.receipt:type_name -> ark.v1.MutationReceipt
+	23, // 9: ark.v1.CreateImageFromUrlResponse.receipt:type_name -> ark.v1.MutationReceipt
 	0,  // 10: ark.v1.InitImageUploadRequest.format:type_name -> ark.v1.ImageFormat
 	3,  // 11: ark.v1.InitImageUploadResponse.image:type_name -> ark.v1.CatalogImage
-	16, // 12: ark.v1.InitImageUploadResponse.expires_at:type_name -> google.protobuf.Timestamp
-	3,  // 13: ark.v1.RegisterOciImageResponse.image:type_name -> ark.v1.CatalogImage
-	17, // 14: ark.v1.RegisterOciImageResponse.receipt:type_name -> ark.v1.MutationReceipt
-	17, // 15: ark.v1.DeleteImageResponse.receipt:type_name -> ark.v1.MutationReceipt
-	18, // 16: ark.v1.WatchImagesResponse.event_type:type_name -> ark.v1.WatchEventType
-	3,  // 17: ark.v1.WatchImagesResponse.image:type_name -> ark.v1.CatalogImage
-	4,  // 18: ark.v1.ImageService.ListImages:input_type -> ark.v1.ListImagesRequest
-	6,  // 19: ark.v1.ImageService.CreateImageFromUrl:input_type -> ark.v1.CreateImageFromUrlRequest
-	8,  // 20: ark.v1.ImageService.InitImageUpload:input_type -> ark.v1.InitImageUploadRequest
-	10, // 21: ark.v1.ImageService.RegisterOciImage:input_type -> ark.v1.RegisterOciImageRequest
-	12, // 22: ark.v1.ImageService.DeleteImage:input_type -> ark.v1.DeleteImageRequest
-	14, // 23: ark.v1.ImageService.WatchImages:input_type -> ark.v1.WatchImagesRequest
-	5,  // 24: ark.v1.ImageService.ListImages:output_type -> ark.v1.ListImagesResponse
-	7,  // 25: ark.v1.ImageService.CreateImageFromUrl:output_type -> ark.v1.CreateImageFromUrlResponse
-	9,  // 26: ark.v1.ImageService.InitImageUpload:output_type -> ark.v1.InitImageUploadResponse
-	11, // 27: ark.v1.ImageService.RegisterOciImage:output_type -> ark.v1.RegisterOciImageResponse
-	13, // 28: ark.v1.ImageService.DeleteImage:output_type -> ark.v1.DeleteImageResponse
-	15, // 29: ark.v1.ImageService.WatchImages:output_type -> ark.v1.WatchImagesResponse
-	24, // [24:30] is the sub-list for method output_type
-	18, // [18:24] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	22, // 12: ark.v1.InitImageUploadResponse.expires_at:type_name -> google.protobuf.Timestamp
+	3,  // 13: ark.v1.CompleteImageUploadResponse.image:type_name -> ark.v1.CatalogImage
+	23, // 14: ark.v1.CompleteImageUploadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	3,  // 15: ark.v1.AbortImageUploadResponse.image:type_name -> ark.v1.CatalogImage
+	23, // 16: ark.v1.AbortImageUploadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	3,  // 17: ark.v1.RegisterOciImageResponse.image:type_name -> ark.v1.CatalogImage
+	23, // 18: ark.v1.RegisterOciImageResponse.receipt:type_name -> ark.v1.MutationReceipt
+	23, // 19: ark.v1.DeleteImageResponse.receipt:type_name -> ark.v1.MutationReceipt
+	24, // 20: ark.v1.WatchImagesResponse.event_type:type_name -> ark.v1.WatchEventType
+	3,  // 21: ark.v1.WatchImagesResponse.image:type_name -> ark.v1.CatalogImage
+	4,  // 22: ark.v1.ImageService.ListImages:input_type -> ark.v1.ListImagesRequest
+	6,  // 23: ark.v1.ImageService.CreateImageFromUrl:input_type -> ark.v1.CreateImageFromUrlRequest
+	8,  // 24: ark.v1.ImageService.InitImageUpload:input_type -> ark.v1.InitImageUploadRequest
+	10, // 25: ark.v1.ImageService.UploadImageChunk:input_type -> ark.v1.UploadImageChunkRequest
+	12, // 26: ark.v1.ImageService.CompleteImageUpload:input_type -> ark.v1.CompleteImageUploadRequest
+	14, // 27: ark.v1.ImageService.AbortImageUpload:input_type -> ark.v1.AbortImageUploadRequest
+	16, // 28: ark.v1.ImageService.RegisterOciImage:input_type -> ark.v1.RegisterOciImageRequest
+	18, // 29: ark.v1.ImageService.DeleteImage:input_type -> ark.v1.DeleteImageRequest
+	20, // 30: ark.v1.ImageService.WatchImages:input_type -> ark.v1.WatchImagesRequest
+	5,  // 31: ark.v1.ImageService.ListImages:output_type -> ark.v1.ListImagesResponse
+	7,  // 32: ark.v1.ImageService.CreateImageFromUrl:output_type -> ark.v1.CreateImageFromUrlResponse
+	9,  // 33: ark.v1.ImageService.InitImageUpload:output_type -> ark.v1.InitImageUploadResponse
+	11, // 34: ark.v1.ImageService.UploadImageChunk:output_type -> ark.v1.UploadImageChunkResponse
+	13, // 35: ark.v1.ImageService.CompleteImageUpload:output_type -> ark.v1.CompleteImageUploadResponse
+	15, // 36: ark.v1.ImageService.AbortImageUpload:output_type -> ark.v1.AbortImageUploadResponse
+	17, // 37: ark.v1.ImageService.RegisterOciImage:output_type -> ark.v1.RegisterOciImageResponse
+	19, // 38: ark.v1.ImageService.DeleteImage:output_type -> ark.v1.DeleteImageResponse
+	21, // 39: ark.v1.ImageService.WatchImages:output_type -> ark.v1.WatchImagesResponse
+	31, // [31:40] is the sub-list for method output_type
+	22, // [22:31] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_image_proto_init() }
@@ -1312,7 +1734,7 @@ func file_ark_v1_image_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_image_proto_rawDesc), len(file_ark_v1_image_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   13,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

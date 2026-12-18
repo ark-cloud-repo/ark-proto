@@ -139,6 +139,7 @@ type StoragePool struct {
 	ReclaimPolicy     string                 `protobuf:"bytes,9,opt,name=reclaim_policy,json=reclaimPolicy,proto3" json:"reclaim_policy,omitempty"`
 	VolumeBindingMode string                 `protobuf:"bytes,10,opt,name=volume_binding_mode,json=volumeBindingMode,proto3" json:"volume_binding_mode,omitempty"`
 	Parameters        map[string]string      `protobuf:"bytes,11,rep,name=parameters,proto3" json:"parameters,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Draining          bool                   `protobuf:"varint,12,opt,name=draining,proto3" json:"draining,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -248,6 +249,13 @@ func (x *StoragePool) GetParameters() map[string]string {
 		return x.Parameters
 	}
 	return nil
+}
+
+func (x *StoragePool) GetDraining() bool {
+	if x != nil {
+		return x.Draining
+	}
+	return false
 }
 
 type Volume struct {
@@ -1198,7 +1206,7 @@ var File_ark_v1_storage_proto protoreflect.FileDescriptor
 
 const file_ark_v1_storage_proto_rawDesc = "" +
 	"\n" +
-	"\x14ark/v1/storage.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe8\x03\n" +
+	"\x14ark/v1/storage.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x84\x04\n" +
 	"\vStoragePool\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
@@ -1217,7 +1225,8 @@ const file_ark_v1_storage_proto_rawDesc = "" +
 	" \x01(\tR\x11volumeBindingMode\x12C\n" +
 	"\n" +
 	"parameters\x18\v \x03(\v2#.ark.v1.StoragePool.ParametersEntryR\n" +
-	"parameters\x1a=\n" +
+	"parameters\x12\x1a\n" +
+	"\bdraining\x18\f \x01(\bR\bdraining\x1a=\n" +
 	"\x0fParametersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc0\x03\n" +

@@ -4,6 +4,7 @@ package ark.v1;
 
 import "ark/v1/common.proto";
 import "ark/v1/storage.proto";
+import "google/protobuf/timestamp.proto";
 
 enum StorageBackendKind {
   STORAGE_BACKEND_KIND_UNSPECIFIED = 0;
@@ -126,6 +127,9 @@ message NodeDisk {
   DiskClassification classification = 13;
   string claimed_by = 14;
   DiskClaimPhase claim_phase = 15;
+  string bus_path = 16;
+  google.protobuf.Timestamp observed_at = 17;
+  uint64 report_generation = 18;
 }
 
 message ListStorageBackendsRequest {}
@@ -179,7 +183,8 @@ message UpdateStoragePoolResponse {
 
 message DeleteStoragePoolRequest {
   string name = 1;
-  bool force = 2;
+  reserved 2;
+  reserved "force";
 }
 
 message DeleteStoragePoolResponse {
@@ -221,6 +226,18 @@ message ProvisionNodeDiskRequest {
   HciProvisionTarget target = 4;
   string pool_name = 5;
   bool set_default = 6;
+  uint64 expected_size_bytes = 7;
+}
+
+message WatchNodeDisksRequest {
+  string node_name = 1;
+}
+
+message WatchNodeDisksResponse {
+  WatchEventType event_type = 1;
+  string node_name = 2;
+  string stable_id = 3;
+  NodeDisk disk = 4;
 }
 
 message ProvisionNodeDiskResponse {
@@ -242,5 +259,32 @@ service StorageAdminService {
   rpc SetDefaultStoragePool(SetDefaultStoragePoolRequest) returns (SetDefaultStoragePoolResponse);
   rpc WatchStorageBackends(WatchStorageBackendsRequest) returns (stream WatchStorageBackendsResponse);
   rpc ListNodeDisks(ListNodeDisksRequest) returns (ListNodeDisksResponse);
+  rpc WatchNodeDisks(WatchNodeDisksRequest) returns (stream WatchNodeDisksResponse);
   rpc ProvisionNodeDisk(ProvisionNodeDiskRequest) returns (ProvisionNodeDiskResponse);
+}
+
+message ReportNodeDisksRequest {
+  string node_name = 1;
+  uint64 report_generation = 2;
+  google.protobuf.Timestamp observed_at = 3;
+  repeated NodeDisk disks = 4;
+}
+
+message ReportNodeDisksResponse {
+  bool accepted = 1;
+  uint64 accepted_generation = 2;
+}
+
+message ProbeNodeDisksRequest {}
+
+message ProbeNodeDisksResponse {
+  string node_name = 1;
+  uint64 report_generation = 2;
+  google.protobuf.Timestamp observed_at = 3;
+  repeated NodeDisk disks = 4;
+}
+
+service NodeDiskProbeService {
+  rpc ReportNodeDisks(ReportNodeDisksRequest) returns (ReportNodeDisksResponse);
+  rpc ProbeNodeDisks(ProbeNodeDisksRequest) returns (ProbeNodeDisksResponse);
 }

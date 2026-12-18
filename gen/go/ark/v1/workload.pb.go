@@ -344,30 +344,30 @@ func (x *VolumeAttachment) GetBootable() bool {
 	return false
 }
 
-type CloudInitConfig struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Username          string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	Password          string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
-	SshAuthorizedKeys []string               `protobuf:"bytes,3,rep,name=ssh_authorized_keys,json=sshAuthorizedKeys,proto3" json:"ssh_authorized_keys,omitempty"`
-	SecretName        string                 `protobuf:"bytes,4,opt,name=secret_name,json=secretName,proto3" json:"secret_name,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+type CloudInitReference struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Username           string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	SshAuthorizedKeys  []string               `protobuf:"bytes,2,rep,name=ssh_authorized_keys,json=sshAuthorizedKeys,proto3" json:"ssh_authorized_keys,omitempty"`
+	SecretName         string                 `protobuf:"bytes,3,opt,name=secret_name,json=secretName,proto3" json:"secret_name,omitempty"`
+	PasswordConfigured bool                   `protobuf:"varint,4,opt,name=password_configured,json=passwordConfigured,proto3" json:"password_configured,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
-func (x *CloudInitConfig) Reset() {
-	*x = CloudInitConfig{}
+func (x *CloudInitReference) Reset() {
+	*x = CloudInitReference{}
 	mi := &file_ark_v1_workload_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CloudInitConfig) String() string {
+func (x *CloudInitReference) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CloudInitConfig) ProtoMessage() {}
+func (*CloudInitReference) ProtoMessage() {}
 
-func (x *CloudInitConfig) ProtoReflect() protoreflect.Message {
+func (x *CloudInitReference) ProtoReflect() protoreflect.Message {
 	mi := &file_ark_v1_workload_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -379,37 +379,97 @@ func (x *CloudInitConfig) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CloudInitConfig.ProtoReflect.Descriptor instead.
-func (*CloudInitConfig) Descriptor() ([]byte, []int) {
+// Deprecated: Use CloudInitReference.ProtoReflect.Descriptor instead.
+func (*CloudInitReference) Descriptor() ([]byte, []int) {
 	return file_ark_v1_workload_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CloudInitConfig) GetUsername() string {
+func (x *CloudInitReference) GetUsername() string {
 	if x != nil {
 		return x.Username
 	}
 	return ""
 }
 
-func (x *CloudInitConfig) GetPassword() string {
-	if x != nil {
-		return x.Password
-	}
-	return ""
-}
-
-func (x *CloudInitConfig) GetSshAuthorizedKeys() []string {
+func (x *CloudInitReference) GetSshAuthorizedKeys() []string {
 	if x != nil {
 		return x.SshAuthorizedKeys
 	}
 	return nil
 }
 
-func (x *CloudInitConfig) GetSecretName() string {
+func (x *CloudInitReference) GetSecretName() string {
 	if x != nil {
 		return x.SecretName
 	}
 	return ""
+}
+
+func (x *CloudInitReference) GetPasswordConfigured() bool {
+	if x != nil {
+		return x.PasswordConfigured
+	}
+	return false
+}
+
+type CloudInitInput struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Username          string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	Password          string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	SshAuthorizedKeys []string               `protobuf:"bytes,3,rep,name=ssh_authorized_keys,json=sshAuthorizedKeys,proto3" json:"ssh_authorized_keys,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *CloudInitInput) Reset() {
+	*x = CloudInitInput{}
+	mi := &file_ark_v1_workload_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CloudInitInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CloudInitInput) ProtoMessage() {}
+
+func (x *CloudInitInput) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_workload_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CloudInitInput.ProtoReflect.Descriptor instead.
+func (*CloudInitInput) Descriptor() ([]byte, []int) {
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CloudInitInput) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *CloudInitInput) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+func (x *CloudInitInput) GetSshAuthorizedKeys() []string {
+	if x != nil {
+		return x.SshAuthorizedKeys
+	}
+	return nil
 }
 
 type WorkloadSpec struct {
@@ -424,14 +484,14 @@ type WorkloadSpec struct {
 	ImageId         string                 `protobuf:"bytes,8,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`
 	BootDiskGib     uint64                 `protobuf:"varint,9,opt,name=boot_disk_gib,json=bootDiskGib,proto3" json:"boot_disk_gib,omitempty"`
 	BootStoragePool string                 `protobuf:"bytes,10,opt,name=boot_storage_pool,json=bootStoragePool,proto3" json:"boot_storage_pool,omitempty"`
-	CloudInit       *CloudInitConfig       `protobuf:"bytes,11,opt,name=cloud_init,json=cloudInit,proto3" json:"cloud_init,omitempty"`
+	CloudInit       *CloudInitReference    `protobuf:"bytes,11,opt,name=cloud_init,json=cloudInit,proto3" json:"cloud_init,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *WorkloadSpec) Reset() {
 	*x = WorkloadSpec{}
-	mi := &file_ark_v1_workload_proto_msgTypes[3]
+	mi := &file_ark_v1_workload_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -443,7 +503,7 @@ func (x *WorkloadSpec) String() string {
 func (*WorkloadSpec) ProtoMessage() {}
 
 func (x *WorkloadSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[3]
+	mi := &file_ark_v1_workload_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -456,7 +516,7 @@ func (x *WorkloadSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkloadSpec.ProtoReflect.Descriptor instead.
 func (*WorkloadSpec) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{3}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *WorkloadSpec) GetVcpu() uint32 {
@@ -529,7 +589,7 @@ func (x *WorkloadSpec) GetBootStoragePool() string {
 	return ""
 }
 
-func (x *WorkloadSpec) GetCloudInit() *CloudInitConfig {
+func (x *WorkloadSpec) GetCloudInit() *CloudInitReference {
 	if x != nil {
 		return x.CloudInit
 	}
@@ -549,7 +609,7 @@ type WorkloadTelemetry struct {
 
 func (x *WorkloadTelemetry) Reset() {
 	*x = WorkloadTelemetry{}
-	mi := &file_ark_v1_workload_proto_msgTypes[4]
+	mi := &file_ark_v1_workload_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -561,7 +621,7 @@ func (x *WorkloadTelemetry) String() string {
 func (*WorkloadTelemetry) ProtoMessage() {}
 
 func (x *WorkloadTelemetry) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[4]
+	mi := &file_ark_v1_workload_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -574,7 +634,7 @@ func (x *WorkloadTelemetry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkloadTelemetry.ProtoReflect.Descriptor instead.
 func (*WorkloadTelemetry) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{4}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *WorkloadTelemetry) GetCpuPercent() float64 {
@@ -632,7 +692,7 @@ type Workload struct {
 
 func (x *Workload) Reset() {
 	*x = Workload{}
-	mi := &file_ark_v1_workload_proto_msgTypes[5]
+	mi := &file_ark_v1_workload_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -644,7 +704,7 @@ func (x *Workload) String() string {
 func (*Workload) ProtoMessage() {}
 
 func (x *Workload) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[5]
+	mi := &file_ark_v1_workload_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -657,7 +717,7 @@ func (x *Workload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Workload.ProtoReflect.Descriptor instead.
 func (*Workload) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{5}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Workload) GetId() string {
@@ -755,7 +815,7 @@ type ListWorkloadsRequest struct {
 
 func (x *ListWorkloadsRequest) Reset() {
 	*x = ListWorkloadsRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[6]
+	mi := &file_ark_v1_workload_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -767,7 +827,7 @@ func (x *ListWorkloadsRequest) String() string {
 func (*ListWorkloadsRequest) ProtoMessage() {}
 
 func (x *ListWorkloadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[6]
+	mi := &file_ark_v1_workload_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -780,7 +840,7 @@ func (x *ListWorkloadsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkloadsRequest.ProtoReflect.Descriptor instead.
 func (*ListWorkloadsRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{6}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListWorkloadsRequest) GetTenantId() string {
@@ -813,7 +873,7 @@ type ListWorkloadsResponse struct {
 
 func (x *ListWorkloadsResponse) Reset() {
 	*x = ListWorkloadsResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[7]
+	mi := &file_ark_v1_workload_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -825,7 +885,7 @@ func (x *ListWorkloadsResponse) String() string {
 func (*ListWorkloadsResponse) ProtoMessage() {}
 
 func (x *ListWorkloadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[7]
+	mi := &file_ark_v1_workload_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -838,7 +898,7 @@ func (x *ListWorkloadsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkloadsResponse.ProtoReflect.Descriptor instead.
 func (*ListWorkloadsResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{7}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListWorkloadsResponse) GetWorkloads() []*Workload {
@@ -858,7 +918,7 @@ type GetWorkloadRequest struct {
 
 func (x *GetWorkloadRequest) Reset() {
 	*x = GetWorkloadRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[8]
+	mi := &file_ark_v1_workload_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -870,7 +930,7 @@ func (x *GetWorkloadRequest) String() string {
 func (*GetWorkloadRequest) ProtoMessage() {}
 
 func (x *GetWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[8]
+	mi := &file_ark_v1_workload_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -883,7 +943,7 @@ func (x *GetWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*GetWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{8}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetWorkloadRequest) GetTenantId() string {
@@ -909,7 +969,7 @@ type GetWorkloadResponse struct {
 
 func (x *GetWorkloadResponse) Reset() {
 	*x = GetWorkloadResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[9]
+	mi := &file_ark_v1_workload_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -921,7 +981,7 @@ func (x *GetWorkloadResponse) String() string {
 func (*GetWorkloadResponse) ProtoMessage() {}
 
 func (x *GetWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[9]
+	mi := &file_ark_v1_workload_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -934,7 +994,7 @@ func (x *GetWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*GetWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{9}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetWorkloadResponse) GetWorkload() *Workload {
@@ -945,19 +1005,20 @@ func (x *GetWorkloadResponse) GetWorkload() *Workload {
 }
 
 type CreateWorkloadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Kind          WorkloadKind           `protobuf:"varint,3,opt,name=kind,proto3,enum=ark.v1.WorkloadKind" json:"kind,omitempty"`
-	Spec          *WorkloadSpec          `protobuf:"bytes,4,opt,name=spec,proto3" json:"spec,omitempty"`
-	TargetNode    string                 `protobuf:"bytes,5,opt,name=target_node,json=targetNode,proto3" json:"target_node,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantId       string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Kind           WorkloadKind           `protobuf:"varint,3,opt,name=kind,proto3,enum=ark.v1.WorkloadKind" json:"kind,omitempty"`
+	Spec           *WorkloadSpec          `protobuf:"bytes,4,opt,name=spec,proto3" json:"spec,omitempty"`
+	TargetNode     string                 `protobuf:"bytes,5,opt,name=target_node,json=targetNode,proto3" json:"target_node,omitempty"`
+	CloudInitInput *CloudInitInput        `protobuf:"bytes,6,opt,name=cloud_init_input,json=cloudInitInput,proto3" json:"cloud_init_input,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CreateWorkloadRequest) Reset() {
 	*x = CreateWorkloadRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[10]
+	mi := &file_ark_v1_workload_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -969,7 +1030,7 @@ func (x *CreateWorkloadRequest) String() string {
 func (*CreateWorkloadRequest) ProtoMessage() {}
 
 func (x *CreateWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[10]
+	mi := &file_ark_v1_workload_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -982,7 +1043,7 @@ func (x *CreateWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*CreateWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{10}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CreateWorkloadRequest) GetTenantId() string {
@@ -1020,6 +1081,13 @@ func (x *CreateWorkloadRequest) GetTargetNode() string {
 	return ""
 }
 
+func (x *CreateWorkloadRequest) GetCloudInitInput() *CloudInitInput {
+	if x != nil {
+		return x.CloudInitInput
+	}
+	return nil
+}
+
 type CreateWorkloadResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Workload      *Workload              `protobuf:"bytes,1,opt,name=workload,proto3" json:"workload,omitempty"`
@@ -1030,7 +1098,7 @@ type CreateWorkloadResponse struct {
 
 func (x *CreateWorkloadResponse) Reset() {
 	*x = CreateWorkloadResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[11]
+	mi := &file_ark_v1_workload_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1042,7 +1110,7 @@ func (x *CreateWorkloadResponse) String() string {
 func (*CreateWorkloadResponse) ProtoMessage() {}
 
 func (x *CreateWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[11]
+	mi := &file_ark_v1_workload_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1055,7 +1123,7 @@ func (x *CreateWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*CreateWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{11}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CreateWorkloadResponse) GetWorkload() *Workload {
@@ -1073,17 +1141,18 @@ func (x *CreateWorkloadResponse) GetReceipt() *MutationReceipt {
 }
 
 type UpdateWorkloadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Spec          *WorkloadSpec          `protobuf:"bytes,3,opt,name=spec,proto3" json:"spec,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantId       string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	Id             string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Spec           *WorkloadSpec          `protobuf:"bytes,3,opt,name=spec,proto3" json:"spec,omitempty"`
+	CloudInitInput *CloudInitInput        `protobuf:"bytes,4,opt,name=cloud_init_input,json=cloudInitInput,proto3" json:"cloud_init_input,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *UpdateWorkloadRequest) Reset() {
 	*x = UpdateWorkloadRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[12]
+	mi := &file_ark_v1_workload_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1095,7 +1164,7 @@ func (x *UpdateWorkloadRequest) String() string {
 func (*UpdateWorkloadRequest) ProtoMessage() {}
 
 func (x *UpdateWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[12]
+	mi := &file_ark_v1_workload_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1108,7 +1177,7 @@ func (x *UpdateWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*UpdateWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{12}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UpdateWorkloadRequest) GetTenantId() string {
@@ -1132,6 +1201,13 @@ func (x *UpdateWorkloadRequest) GetSpec() *WorkloadSpec {
 	return nil
 }
 
+func (x *UpdateWorkloadRequest) GetCloudInitInput() *CloudInitInput {
+	if x != nil {
+		return x.CloudInitInput
+	}
+	return nil
+}
+
 type UpdateWorkloadResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Workload      *Workload              `protobuf:"bytes,1,opt,name=workload,proto3" json:"workload,omitempty"`
@@ -1142,7 +1218,7 @@ type UpdateWorkloadResponse struct {
 
 func (x *UpdateWorkloadResponse) Reset() {
 	*x = UpdateWorkloadResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[13]
+	mi := &file_ark_v1_workload_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1154,7 +1230,7 @@ func (x *UpdateWorkloadResponse) String() string {
 func (*UpdateWorkloadResponse) ProtoMessage() {}
 
 func (x *UpdateWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[13]
+	mi := &file_ark_v1_workload_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1167,7 +1243,7 @@ func (x *UpdateWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*UpdateWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{13}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *UpdateWorkloadResponse) GetWorkload() *Workload {
@@ -1195,7 +1271,7 @@ type DeleteWorkloadRequest struct {
 
 func (x *DeleteWorkloadRequest) Reset() {
 	*x = DeleteWorkloadRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[14]
+	mi := &file_ark_v1_workload_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1207,7 +1283,7 @@ func (x *DeleteWorkloadRequest) String() string {
 func (*DeleteWorkloadRequest) ProtoMessage() {}
 
 func (x *DeleteWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[14]
+	mi := &file_ark_v1_workload_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1220,7 +1296,7 @@ func (x *DeleteWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*DeleteWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{14}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DeleteWorkloadRequest) GetTenantId() string {
@@ -1253,7 +1329,7 @@ type DeleteWorkloadResponse struct {
 
 func (x *DeleteWorkloadResponse) Reset() {
 	*x = DeleteWorkloadResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[15]
+	mi := &file_ark_v1_workload_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1265,7 +1341,7 @@ func (x *DeleteWorkloadResponse) String() string {
 func (*DeleteWorkloadResponse) ProtoMessage() {}
 
 func (x *DeleteWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[15]
+	mi := &file_ark_v1_workload_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1278,7 +1354,7 @@ func (x *DeleteWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*DeleteWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{15}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DeleteWorkloadResponse) GetReceipt() *MutationReceipt {
@@ -1299,7 +1375,7 @@ type PowerActionWorkloadRequest struct {
 
 func (x *PowerActionWorkloadRequest) Reset() {
 	*x = PowerActionWorkloadRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[16]
+	mi := &file_ark_v1_workload_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1311,7 +1387,7 @@ func (x *PowerActionWorkloadRequest) String() string {
 func (*PowerActionWorkloadRequest) ProtoMessage() {}
 
 func (x *PowerActionWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[16]
+	mi := &file_ark_v1_workload_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1324,7 +1400,7 @@ func (x *PowerActionWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PowerActionWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*PowerActionWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{16}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *PowerActionWorkloadRequest) GetTenantId() string {
@@ -1358,7 +1434,7 @@ type PowerActionWorkloadResponse struct {
 
 func (x *PowerActionWorkloadResponse) Reset() {
 	*x = PowerActionWorkloadResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[17]
+	mi := &file_ark_v1_workload_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1370,7 +1446,7 @@ func (x *PowerActionWorkloadResponse) String() string {
 func (*PowerActionWorkloadResponse) ProtoMessage() {}
 
 func (x *PowerActionWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[17]
+	mi := &file_ark_v1_workload_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1383,7 +1459,7 @@ func (x *PowerActionWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PowerActionWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*PowerActionWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{17}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *PowerActionWorkloadResponse) GetWorkload() *Workload {
@@ -1411,7 +1487,7 @@ type LiveMigrateWorkloadRequest struct {
 
 func (x *LiveMigrateWorkloadRequest) Reset() {
 	*x = LiveMigrateWorkloadRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[18]
+	mi := &file_ark_v1_workload_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1423,7 +1499,7 @@ func (x *LiveMigrateWorkloadRequest) String() string {
 func (*LiveMigrateWorkloadRequest) ProtoMessage() {}
 
 func (x *LiveMigrateWorkloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[18]
+	mi := &file_ark_v1_workload_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1436,7 +1512,7 @@ func (x *LiveMigrateWorkloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveMigrateWorkloadRequest.ProtoReflect.Descriptor instead.
 func (*LiveMigrateWorkloadRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{18}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *LiveMigrateWorkloadRequest) GetTenantId() string {
@@ -1470,7 +1546,7 @@ type LiveMigrateWorkloadResponse struct {
 
 func (x *LiveMigrateWorkloadResponse) Reset() {
 	*x = LiveMigrateWorkloadResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[19]
+	mi := &file_ark_v1_workload_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1482,7 +1558,7 @@ func (x *LiveMigrateWorkloadResponse) String() string {
 func (*LiveMigrateWorkloadResponse) ProtoMessage() {}
 
 func (x *LiveMigrateWorkloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[19]
+	mi := &file_ark_v1_workload_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1495,7 +1571,7 @@ func (x *LiveMigrateWorkloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiveMigrateWorkloadResponse.ProtoReflect.Descriptor instead.
 func (*LiveMigrateWorkloadResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{19}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *LiveMigrateWorkloadResponse) GetWorkload() *Workload {
@@ -1524,7 +1600,7 @@ type OpenConsoleTicketRequest struct {
 
 func (x *OpenConsoleTicketRequest) Reset() {
 	*x = OpenConsoleTicketRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[20]
+	mi := &file_ark_v1_workload_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1536,7 +1612,7 @@ func (x *OpenConsoleTicketRequest) String() string {
 func (*OpenConsoleTicketRequest) ProtoMessage() {}
 
 func (x *OpenConsoleTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[20]
+	mi := &file_ark_v1_workload_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1549,7 +1625,7 @@ func (x *OpenConsoleTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenConsoleTicketRequest.ProtoReflect.Descriptor instead.
 func (*OpenConsoleTicketRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{20}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *OpenConsoleTicketRequest) GetTenantId() string {
@@ -1591,7 +1667,7 @@ type OpenConsoleTicketResponse struct {
 
 func (x *OpenConsoleTicketResponse) Reset() {
 	*x = OpenConsoleTicketResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[21]
+	mi := &file_ark_v1_workload_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1603,7 +1679,7 @@ func (x *OpenConsoleTicketResponse) String() string {
 func (*OpenConsoleTicketResponse) ProtoMessage() {}
 
 func (x *OpenConsoleTicketResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[21]
+	mi := &file_ark_v1_workload_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1616,7 +1692,7 @@ func (x *OpenConsoleTicketResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenConsoleTicketResponse.ProtoReflect.Descriptor instead.
 func (*OpenConsoleTicketResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{21}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OpenConsoleTicketResponse) GetTicket() string {
@@ -1649,7 +1725,7 @@ type WatchWorkloadsRequest struct {
 
 func (x *WatchWorkloadsRequest) Reset() {
 	*x = WatchWorkloadsRequest{}
-	mi := &file_ark_v1_workload_proto_msgTypes[22]
+	mi := &file_ark_v1_workload_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1661,7 +1737,7 @@ func (x *WatchWorkloadsRequest) String() string {
 func (*WatchWorkloadsRequest) ProtoMessage() {}
 
 func (x *WatchWorkloadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[22]
+	mi := &file_ark_v1_workload_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1674,7 +1750,7 @@ func (x *WatchWorkloadsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchWorkloadsRequest.ProtoReflect.Descriptor instead.
 func (*WatchWorkloadsRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{22}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *WatchWorkloadsRequest) GetTenantId() string {
@@ -1695,7 +1771,7 @@ type WatchWorkloadsResponse struct {
 
 func (x *WatchWorkloadsResponse) Reset() {
 	*x = WatchWorkloadsResponse{}
-	mi := &file_ark_v1_workload_proto_msgTypes[23]
+	mi := &file_ark_v1_workload_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1707,7 +1783,7 @@ func (x *WatchWorkloadsResponse) String() string {
 func (*WatchWorkloadsResponse) ProtoMessage() {}
 
 func (x *WatchWorkloadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_workload_proto_msgTypes[23]
+	mi := &file_ark_v1_workload_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1720,7 +1796,7 @@ func (x *WatchWorkloadsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchWorkloadsResponse.ProtoReflect.Descriptor instead.
 func (*WatchWorkloadsResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_workload_proto_rawDescGZIP(), []int{23}
+	return file_ark_v1_workload_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *WatchWorkloadsResponse) GetEventType() WatchEventType {
@@ -1765,13 +1841,17 @@ const file_ark_v1_workload_proto_rawDesc = "" +
 	"\bsize_gib\x18\x03 \x01(\x04R\asizeGib\x12\x1d\n" +
 	"\n" +
 	"mount_path\x18\x04 \x01(\tR\tmountPath\x12\x1a\n" +
-	"\bbootable\x18\x05 \x01(\bR\bbootable\"\x9a\x01\n" +
-	"\x0fCloudInitConfig\x12\x1a\n" +
+	"\bbootable\x18\x05 \x01(\bR\bbootable\"\xb2\x01\n" +
+	"\x12CloudInitReference\x12\x1a\n" +
+	"\busername\x18\x01 \x01(\tR\busername\x12.\n" +
+	"\x13ssh_authorized_keys\x18\x02 \x03(\tR\x11sshAuthorizedKeys\x12\x1f\n" +
+	"\vsecret_name\x18\x03 \x01(\tR\n" +
+	"secretName\x12/\n" +
+	"\x13password_configured\x18\x04 \x01(\bR\x12passwordConfigured\"x\n" +
+	"\x0eCloudInitInput\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12.\n" +
-	"\x13ssh_authorized_keys\x18\x03 \x03(\tR\x11sshAuthorizedKeys\x12\x1f\n" +
-	"\vsecret_name\x18\x04 \x01(\tR\n" +
-	"secretName\"\xfa\x03\n" +
+	"\x13ssh_authorized_keys\x18\x03 \x03(\tR\x11sshAuthorizedKeys\"\xfd\x03\n" +
 	"\fWorkloadSpec\x12\x12\n" +
 	"\x04vcpu\x18\x01 \x01(\rR\x04vcpu\x12\x1d\n" +
 	"\n" +
@@ -1785,9 +1865,9 @@ const file_ark_v1_workload_proto_rawDesc = "" +
 	"\bimage_id\x18\b \x01(\tR\aimageId\x12\"\n" +
 	"\rboot_disk_gib\x18\t \x01(\x04R\vbootDiskGib\x12*\n" +
 	"\x11boot_storage_pool\x18\n" +
-	" \x01(\tR\x0fbootStoragePool\x126\n" +
+	" \x01(\tR\x0fbootStoragePool\x129\n" +
 	"\n" +
-	"cloud_init\x18\v \x01(\v2\x17.ark.v1.CloudInitConfigR\tcloudInit\x1a9\n" +
+	"cloud_init\x18\v \x01(\v2\x1a.ark.v1.CloudInitReferenceR\tcloudInit\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb5\x01\n" +
@@ -1826,21 +1906,23 @@ const file_ark_v1_workload_proto_rawDesc = "" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\"C\n" +
 	"\x13GetWorkloadResponse\x12,\n" +
-	"\bworkload\x18\x01 \x01(\v2\x10.ark.v1.WorkloadR\bworkload\"\xbd\x01\n" +
+	"\bworkload\x18\x01 \x01(\v2\x10.ark.v1.WorkloadR\bworkload\"\xff\x01\n" +
 	"\x15CreateWorkloadRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12(\n" +
 	"\x04kind\x18\x03 \x01(\x0e2\x14.ark.v1.WorkloadKindR\x04kind\x12(\n" +
 	"\x04spec\x18\x04 \x01(\v2\x14.ark.v1.WorkloadSpecR\x04spec\x12\x1f\n" +
 	"\vtarget_node\x18\x05 \x01(\tR\n" +
-	"targetNode\"y\n" +
+	"targetNode\x12@\n" +
+	"\x10cloud_init_input\x18\x06 \x01(\v2\x16.ark.v1.CloudInitInputR\x0ecloudInitInput\"y\n" +
 	"\x16CreateWorkloadResponse\x12,\n" +
 	"\bworkload\x18\x01 \x01(\v2\x10.ark.v1.WorkloadR\bworkload\x121\n" +
-	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"n\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\xb0\x01\n" +
 	"\x15UpdateWorkloadRequest\x12\x1b\n" +
 	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12(\n" +
-	"\x04spec\x18\x03 \x01(\v2\x14.ark.v1.WorkloadSpecR\x04spec\"y\n" +
+	"\x04spec\x18\x03 \x01(\v2\x14.ark.v1.WorkloadSpecR\x04spec\x12@\n" +
+	"\x10cloud_init_input\x18\x04 \x01(\v2\x16.ark.v1.CloudInitInputR\x0ecloudInitInput\"y\n" +
 	"\x16UpdateWorkloadResponse\x12,\n" +
 	"\bworkload\x18\x01 \x01(\v2\x10.ark.v1.WorkloadR\bworkload\x121\n" +
 	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"k\n" +
@@ -1927,98 +2009,101 @@ func file_ark_v1_workload_proto_rawDescGZIP() []byte {
 }
 
 var file_ark_v1_workload_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_ark_v1_workload_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_ark_v1_workload_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_ark_v1_workload_proto_goTypes = []any{
 	(WorkloadKind)(0),                   // 0: ark.v1.WorkloadKind
 	(PowerAction)(0),                    // 1: ark.v1.PowerAction
 	(ConsoleKind)(0),                    // 2: ark.v1.ConsoleKind
 	(*NetworkAttachment)(nil),           // 3: ark.v1.NetworkAttachment
 	(*VolumeAttachment)(nil),            // 4: ark.v1.VolumeAttachment
-	(*CloudInitConfig)(nil),             // 5: ark.v1.CloudInitConfig
-	(*WorkloadSpec)(nil),                // 6: ark.v1.WorkloadSpec
-	(*WorkloadTelemetry)(nil),           // 7: ark.v1.WorkloadTelemetry
-	(*Workload)(nil),                    // 8: ark.v1.Workload
-	(*ListWorkloadsRequest)(nil),        // 9: ark.v1.ListWorkloadsRequest
-	(*ListWorkloadsResponse)(nil),       // 10: ark.v1.ListWorkloadsResponse
-	(*GetWorkloadRequest)(nil),          // 11: ark.v1.GetWorkloadRequest
-	(*GetWorkloadResponse)(nil),         // 12: ark.v1.GetWorkloadResponse
-	(*CreateWorkloadRequest)(nil),       // 13: ark.v1.CreateWorkloadRequest
-	(*CreateWorkloadResponse)(nil),      // 14: ark.v1.CreateWorkloadResponse
-	(*UpdateWorkloadRequest)(nil),       // 15: ark.v1.UpdateWorkloadRequest
-	(*UpdateWorkloadResponse)(nil),      // 16: ark.v1.UpdateWorkloadResponse
-	(*DeleteWorkloadRequest)(nil),       // 17: ark.v1.DeleteWorkloadRequest
-	(*DeleteWorkloadResponse)(nil),      // 18: ark.v1.DeleteWorkloadResponse
-	(*PowerActionWorkloadRequest)(nil),  // 19: ark.v1.PowerActionWorkloadRequest
-	(*PowerActionWorkloadResponse)(nil), // 20: ark.v1.PowerActionWorkloadResponse
-	(*LiveMigrateWorkloadRequest)(nil),  // 21: ark.v1.LiveMigrateWorkloadRequest
-	(*LiveMigrateWorkloadResponse)(nil), // 22: ark.v1.LiveMigrateWorkloadResponse
-	(*OpenConsoleTicketRequest)(nil),    // 23: ark.v1.OpenConsoleTicketRequest
-	(*OpenConsoleTicketResponse)(nil),   // 24: ark.v1.OpenConsoleTicketResponse
-	(*WatchWorkloadsRequest)(nil),       // 25: ark.v1.WatchWorkloadsRequest
-	(*WatchWorkloadsResponse)(nil),      // 26: ark.v1.WatchWorkloadsResponse
-	nil,                                 // 27: ark.v1.WorkloadSpec.LabelsEntry
-	(WorkloadStatus)(0),                 // 28: ark.v1.WorkloadStatus
-	(*RevisionRef)(nil),                 // 29: ark.v1.RevisionRef
-	(*timestamppb.Timestamp)(nil),       // 30: google.protobuf.Timestamp
-	(*ResourceRelations)(nil),           // 31: ark.v1.ResourceRelations
-	(*MutationReceipt)(nil),             // 32: ark.v1.MutationReceipt
-	(WatchEventType)(0),                 // 33: ark.v1.WatchEventType
+	(*CloudInitReference)(nil),          // 5: ark.v1.CloudInitReference
+	(*CloudInitInput)(nil),              // 6: ark.v1.CloudInitInput
+	(*WorkloadSpec)(nil),                // 7: ark.v1.WorkloadSpec
+	(*WorkloadTelemetry)(nil),           // 8: ark.v1.WorkloadTelemetry
+	(*Workload)(nil),                    // 9: ark.v1.Workload
+	(*ListWorkloadsRequest)(nil),        // 10: ark.v1.ListWorkloadsRequest
+	(*ListWorkloadsResponse)(nil),       // 11: ark.v1.ListWorkloadsResponse
+	(*GetWorkloadRequest)(nil),          // 12: ark.v1.GetWorkloadRequest
+	(*GetWorkloadResponse)(nil),         // 13: ark.v1.GetWorkloadResponse
+	(*CreateWorkloadRequest)(nil),       // 14: ark.v1.CreateWorkloadRequest
+	(*CreateWorkloadResponse)(nil),      // 15: ark.v1.CreateWorkloadResponse
+	(*UpdateWorkloadRequest)(nil),       // 16: ark.v1.UpdateWorkloadRequest
+	(*UpdateWorkloadResponse)(nil),      // 17: ark.v1.UpdateWorkloadResponse
+	(*DeleteWorkloadRequest)(nil),       // 18: ark.v1.DeleteWorkloadRequest
+	(*DeleteWorkloadResponse)(nil),      // 19: ark.v1.DeleteWorkloadResponse
+	(*PowerActionWorkloadRequest)(nil),  // 20: ark.v1.PowerActionWorkloadRequest
+	(*PowerActionWorkloadResponse)(nil), // 21: ark.v1.PowerActionWorkloadResponse
+	(*LiveMigrateWorkloadRequest)(nil),  // 22: ark.v1.LiveMigrateWorkloadRequest
+	(*LiveMigrateWorkloadResponse)(nil), // 23: ark.v1.LiveMigrateWorkloadResponse
+	(*OpenConsoleTicketRequest)(nil),    // 24: ark.v1.OpenConsoleTicketRequest
+	(*OpenConsoleTicketResponse)(nil),   // 25: ark.v1.OpenConsoleTicketResponse
+	(*WatchWorkloadsRequest)(nil),       // 26: ark.v1.WatchWorkloadsRequest
+	(*WatchWorkloadsResponse)(nil),      // 27: ark.v1.WatchWorkloadsResponse
+	nil,                                 // 28: ark.v1.WorkloadSpec.LabelsEntry
+	(WorkloadStatus)(0),                 // 29: ark.v1.WorkloadStatus
+	(*RevisionRef)(nil),                 // 30: ark.v1.RevisionRef
+	(*timestamppb.Timestamp)(nil),       // 31: google.protobuf.Timestamp
+	(*ResourceRelations)(nil),           // 32: ark.v1.ResourceRelations
+	(*MutationReceipt)(nil),             // 33: ark.v1.MutationReceipt
+	(WatchEventType)(0),                 // 34: ark.v1.WatchEventType
 }
 var file_ark_v1_workload_proto_depIdxs = []int32{
 	3,  // 0: ark.v1.WorkloadSpec.nics:type_name -> ark.v1.NetworkAttachment
 	4,  // 1: ark.v1.WorkloadSpec.volumes:type_name -> ark.v1.VolumeAttachment
-	27, // 2: ark.v1.WorkloadSpec.labels:type_name -> ark.v1.WorkloadSpec.LabelsEntry
-	5,  // 3: ark.v1.WorkloadSpec.cloud_init:type_name -> ark.v1.CloudInitConfig
+	28, // 2: ark.v1.WorkloadSpec.labels:type_name -> ark.v1.WorkloadSpec.LabelsEntry
+	5,  // 3: ark.v1.WorkloadSpec.cloud_init:type_name -> ark.v1.CloudInitReference
 	0,  // 4: ark.v1.Workload.kind:type_name -> ark.v1.WorkloadKind
-	28, // 5: ark.v1.Workload.status:type_name -> ark.v1.WorkloadStatus
-	6,  // 6: ark.v1.Workload.spec:type_name -> ark.v1.WorkloadSpec
-	7,  // 7: ark.v1.Workload.telemetry:type_name -> ark.v1.WorkloadTelemetry
-	29, // 8: ark.v1.Workload.revision:type_name -> ark.v1.RevisionRef
-	30, // 9: ark.v1.Workload.created_at:type_name -> google.protobuf.Timestamp
-	31, // 10: ark.v1.Workload.relations:type_name -> ark.v1.ResourceRelations
+	29, // 5: ark.v1.Workload.status:type_name -> ark.v1.WorkloadStatus
+	7,  // 6: ark.v1.Workload.spec:type_name -> ark.v1.WorkloadSpec
+	8,  // 7: ark.v1.Workload.telemetry:type_name -> ark.v1.WorkloadTelemetry
+	30, // 8: ark.v1.Workload.revision:type_name -> ark.v1.RevisionRef
+	31, // 9: ark.v1.Workload.created_at:type_name -> google.protobuf.Timestamp
+	32, // 10: ark.v1.Workload.relations:type_name -> ark.v1.ResourceRelations
 	0,  // 11: ark.v1.ListWorkloadsRequest.kind_filter:type_name -> ark.v1.WorkloadKind
-	8,  // 12: ark.v1.ListWorkloadsResponse.workloads:type_name -> ark.v1.Workload
-	8,  // 13: ark.v1.GetWorkloadResponse.workload:type_name -> ark.v1.Workload
+	9,  // 12: ark.v1.ListWorkloadsResponse.workloads:type_name -> ark.v1.Workload
+	9,  // 13: ark.v1.GetWorkloadResponse.workload:type_name -> ark.v1.Workload
 	0,  // 14: ark.v1.CreateWorkloadRequest.kind:type_name -> ark.v1.WorkloadKind
-	6,  // 15: ark.v1.CreateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
-	8,  // 16: ark.v1.CreateWorkloadResponse.workload:type_name -> ark.v1.Workload
-	32, // 17: ark.v1.CreateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	6,  // 18: ark.v1.UpdateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
-	8,  // 19: ark.v1.UpdateWorkloadResponse.workload:type_name -> ark.v1.Workload
-	32, // 20: ark.v1.UpdateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	32, // 21: ark.v1.DeleteWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	1,  // 22: ark.v1.PowerActionWorkloadRequest.action:type_name -> ark.v1.PowerAction
-	8,  // 23: ark.v1.PowerActionWorkloadResponse.workload:type_name -> ark.v1.Workload
-	32, // 24: ark.v1.PowerActionWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	8,  // 25: ark.v1.LiveMigrateWorkloadResponse.workload:type_name -> ark.v1.Workload
-	32, // 26: ark.v1.LiveMigrateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
-	2,  // 27: ark.v1.OpenConsoleTicketRequest.kind:type_name -> ark.v1.ConsoleKind
-	30, // 28: ark.v1.OpenConsoleTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
-	33, // 29: ark.v1.WatchWorkloadsResponse.event_type:type_name -> ark.v1.WatchEventType
-	8,  // 30: ark.v1.WatchWorkloadsResponse.workload:type_name -> ark.v1.Workload
-	9,  // 31: ark.v1.WorkloadService.ListWorkloads:input_type -> ark.v1.ListWorkloadsRequest
-	11, // 32: ark.v1.WorkloadService.GetWorkload:input_type -> ark.v1.GetWorkloadRequest
-	13, // 33: ark.v1.WorkloadService.CreateWorkload:input_type -> ark.v1.CreateWorkloadRequest
-	15, // 34: ark.v1.WorkloadService.UpdateWorkload:input_type -> ark.v1.UpdateWorkloadRequest
-	17, // 35: ark.v1.WorkloadService.DeleteWorkload:input_type -> ark.v1.DeleteWorkloadRequest
-	19, // 36: ark.v1.WorkloadService.PowerActionWorkload:input_type -> ark.v1.PowerActionWorkloadRequest
-	21, // 37: ark.v1.WorkloadService.LiveMigrateWorkload:input_type -> ark.v1.LiveMigrateWorkloadRequest
-	23, // 38: ark.v1.WorkloadService.OpenConsoleTicket:input_type -> ark.v1.OpenConsoleTicketRequest
-	25, // 39: ark.v1.WorkloadService.WatchWorkloads:input_type -> ark.v1.WatchWorkloadsRequest
-	10, // 40: ark.v1.WorkloadService.ListWorkloads:output_type -> ark.v1.ListWorkloadsResponse
-	12, // 41: ark.v1.WorkloadService.GetWorkload:output_type -> ark.v1.GetWorkloadResponse
-	14, // 42: ark.v1.WorkloadService.CreateWorkload:output_type -> ark.v1.CreateWorkloadResponse
-	16, // 43: ark.v1.WorkloadService.UpdateWorkload:output_type -> ark.v1.UpdateWorkloadResponse
-	18, // 44: ark.v1.WorkloadService.DeleteWorkload:output_type -> ark.v1.DeleteWorkloadResponse
-	20, // 45: ark.v1.WorkloadService.PowerActionWorkload:output_type -> ark.v1.PowerActionWorkloadResponse
-	22, // 46: ark.v1.WorkloadService.LiveMigrateWorkload:output_type -> ark.v1.LiveMigrateWorkloadResponse
-	24, // 47: ark.v1.WorkloadService.OpenConsoleTicket:output_type -> ark.v1.OpenConsoleTicketResponse
-	26, // 48: ark.v1.WorkloadService.WatchWorkloads:output_type -> ark.v1.WatchWorkloadsResponse
-	40, // [40:49] is the sub-list for method output_type
-	31, // [31:40] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	7,  // 15: ark.v1.CreateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
+	6,  // 16: ark.v1.CreateWorkloadRequest.cloud_init_input:type_name -> ark.v1.CloudInitInput
+	9,  // 17: ark.v1.CreateWorkloadResponse.workload:type_name -> ark.v1.Workload
+	33, // 18: ark.v1.CreateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	7,  // 19: ark.v1.UpdateWorkloadRequest.spec:type_name -> ark.v1.WorkloadSpec
+	6,  // 20: ark.v1.UpdateWorkloadRequest.cloud_init_input:type_name -> ark.v1.CloudInitInput
+	9,  // 21: ark.v1.UpdateWorkloadResponse.workload:type_name -> ark.v1.Workload
+	33, // 22: ark.v1.UpdateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	33, // 23: ark.v1.DeleteWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	1,  // 24: ark.v1.PowerActionWorkloadRequest.action:type_name -> ark.v1.PowerAction
+	9,  // 25: ark.v1.PowerActionWorkloadResponse.workload:type_name -> ark.v1.Workload
+	33, // 26: ark.v1.PowerActionWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	9,  // 27: ark.v1.LiveMigrateWorkloadResponse.workload:type_name -> ark.v1.Workload
+	33, // 28: ark.v1.LiveMigrateWorkloadResponse.receipt:type_name -> ark.v1.MutationReceipt
+	2,  // 29: ark.v1.OpenConsoleTicketRequest.kind:type_name -> ark.v1.ConsoleKind
+	31, // 30: ark.v1.OpenConsoleTicketResponse.expires_at:type_name -> google.protobuf.Timestamp
+	34, // 31: ark.v1.WatchWorkloadsResponse.event_type:type_name -> ark.v1.WatchEventType
+	9,  // 32: ark.v1.WatchWorkloadsResponse.workload:type_name -> ark.v1.Workload
+	10, // 33: ark.v1.WorkloadService.ListWorkloads:input_type -> ark.v1.ListWorkloadsRequest
+	12, // 34: ark.v1.WorkloadService.GetWorkload:input_type -> ark.v1.GetWorkloadRequest
+	14, // 35: ark.v1.WorkloadService.CreateWorkload:input_type -> ark.v1.CreateWorkloadRequest
+	16, // 36: ark.v1.WorkloadService.UpdateWorkload:input_type -> ark.v1.UpdateWorkloadRequest
+	18, // 37: ark.v1.WorkloadService.DeleteWorkload:input_type -> ark.v1.DeleteWorkloadRequest
+	20, // 38: ark.v1.WorkloadService.PowerActionWorkload:input_type -> ark.v1.PowerActionWorkloadRequest
+	22, // 39: ark.v1.WorkloadService.LiveMigrateWorkload:input_type -> ark.v1.LiveMigrateWorkloadRequest
+	24, // 40: ark.v1.WorkloadService.OpenConsoleTicket:input_type -> ark.v1.OpenConsoleTicketRequest
+	26, // 41: ark.v1.WorkloadService.WatchWorkloads:input_type -> ark.v1.WatchWorkloadsRequest
+	11, // 42: ark.v1.WorkloadService.ListWorkloads:output_type -> ark.v1.ListWorkloadsResponse
+	13, // 43: ark.v1.WorkloadService.GetWorkload:output_type -> ark.v1.GetWorkloadResponse
+	15, // 44: ark.v1.WorkloadService.CreateWorkload:output_type -> ark.v1.CreateWorkloadResponse
+	17, // 45: ark.v1.WorkloadService.UpdateWorkload:output_type -> ark.v1.UpdateWorkloadResponse
+	19, // 46: ark.v1.WorkloadService.DeleteWorkload:output_type -> ark.v1.DeleteWorkloadResponse
+	21, // 47: ark.v1.WorkloadService.PowerActionWorkload:output_type -> ark.v1.PowerActionWorkloadResponse
+	23, // 48: ark.v1.WorkloadService.LiveMigrateWorkload:output_type -> ark.v1.LiveMigrateWorkloadResponse
+	25, // 49: ark.v1.WorkloadService.OpenConsoleTicket:output_type -> ark.v1.OpenConsoleTicketResponse
+	27, // 50: ark.v1.WorkloadService.WatchWorkloads:output_type -> ark.v1.WatchWorkloadsResponse
+	42, // [42:51] is the sub-list for method output_type
+	33, // [33:42] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_workload_proto_init() }
@@ -2033,7 +2118,7 @@ func file_ark_v1_workload_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_workload_proto_rawDesc), len(file_ark_v1_workload_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   25,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

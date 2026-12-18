@@ -41,6 +41,15 @@ const (
 	// ImageServiceInitImageUploadProcedure is the fully-qualified name of the ImageService's
 	// InitImageUpload RPC.
 	ImageServiceInitImageUploadProcedure = "/ark.v1.ImageService/InitImageUpload"
+	// ImageServiceUploadImageChunkProcedure is the fully-qualified name of the ImageService's
+	// UploadImageChunk RPC.
+	ImageServiceUploadImageChunkProcedure = "/ark.v1.ImageService/UploadImageChunk"
+	// ImageServiceCompleteImageUploadProcedure is the fully-qualified name of the ImageService's
+	// CompleteImageUpload RPC.
+	ImageServiceCompleteImageUploadProcedure = "/ark.v1.ImageService/CompleteImageUpload"
+	// ImageServiceAbortImageUploadProcedure is the fully-qualified name of the ImageService's
+	// AbortImageUpload RPC.
+	ImageServiceAbortImageUploadProcedure = "/ark.v1.ImageService/AbortImageUpload"
 	// ImageServiceRegisterOciImageProcedure is the fully-qualified name of the ImageService's
 	// RegisterOciImage RPC.
 	ImageServiceRegisterOciImageProcedure = "/ark.v1.ImageService/RegisterOciImage"
@@ -57,6 +66,9 @@ type ImageServiceClient interface {
 	ListImages(context.Context, *connect.Request[v1.ListImagesRequest]) (*connect.Response[v1.ListImagesResponse], error)
 	CreateImageFromUrl(context.Context, *connect.Request[v1.CreateImageFromUrlRequest]) (*connect.Response[v1.CreateImageFromUrlResponse], error)
 	InitImageUpload(context.Context, *connect.Request[v1.InitImageUploadRequest]) (*connect.Response[v1.InitImageUploadResponse], error)
+	UploadImageChunk(context.Context, *connect.Request[v1.UploadImageChunkRequest]) (*connect.Response[v1.UploadImageChunkResponse], error)
+	CompleteImageUpload(context.Context, *connect.Request[v1.CompleteImageUploadRequest]) (*connect.Response[v1.CompleteImageUploadResponse], error)
+	AbortImageUpload(context.Context, *connect.Request[v1.AbortImageUploadRequest]) (*connect.Response[v1.AbortImageUploadResponse], error)
 	RegisterOciImage(context.Context, *connect.Request[v1.RegisterOciImageRequest]) (*connect.Response[v1.RegisterOciImageResponse], error)
 	DeleteImage(context.Context, *connect.Request[v1.DeleteImageRequest]) (*connect.Response[v1.DeleteImageResponse], error)
 	WatchImages(context.Context, *connect.Request[v1.WatchImagesRequest]) (*connect.ServerStreamForClient[v1.WatchImagesResponse], error)
@@ -91,6 +103,24 @@ func NewImageServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(imageServiceMethods.ByName("InitImageUpload")),
 			connect.WithClientOptions(opts...),
 		),
+		uploadImageChunk: connect.NewClient[v1.UploadImageChunkRequest, v1.UploadImageChunkResponse](
+			httpClient,
+			baseURL+ImageServiceUploadImageChunkProcedure,
+			connect.WithSchema(imageServiceMethods.ByName("UploadImageChunk")),
+			connect.WithClientOptions(opts...),
+		),
+		completeImageUpload: connect.NewClient[v1.CompleteImageUploadRequest, v1.CompleteImageUploadResponse](
+			httpClient,
+			baseURL+ImageServiceCompleteImageUploadProcedure,
+			connect.WithSchema(imageServiceMethods.ByName("CompleteImageUpload")),
+			connect.WithClientOptions(opts...),
+		),
+		abortImageUpload: connect.NewClient[v1.AbortImageUploadRequest, v1.AbortImageUploadResponse](
+			httpClient,
+			baseURL+ImageServiceAbortImageUploadProcedure,
+			connect.WithSchema(imageServiceMethods.ByName("AbortImageUpload")),
+			connect.WithClientOptions(opts...),
+		),
 		registerOciImage: connect.NewClient[v1.RegisterOciImageRequest, v1.RegisterOciImageResponse](
 			httpClient,
 			baseURL+ImageServiceRegisterOciImageProcedure,
@@ -114,12 +144,15 @@ func NewImageServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 
 // imageServiceClient implements ImageServiceClient.
 type imageServiceClient struct {
-	listImages         *connect.Client[v1.ListImagesRequest, v1.ListImagesResponse]
-	createImageFromUrl *connect.Client[v1.CreateImageFromUrlRequest, v1.CreateImageFromUrlResponse]
-	initImageUpload    *connect.Client[v1.InitImageUploadRequest, v1.InitImageUploadResponse]
-	registerOciImage   *connect.Client[v1.RegisterOciImageRequest, v1.RegisterOciImageResponse]
-	deleteImage        *connect.Client[v1.DeleteImageRequest, v1.DeleteImageResponse]
-	watchImages        *connect.Client[v1.WatchImagesRequest, v1.WatchImagesResponse]
+	listImages          *connect.Client[v1.ListImagesRequest, v1.ListImagesResponse]
+	createImageFromUrl  *connect.Client[v1.CreateImageFromUrlRequest, v1.CreateImageFromUrlResponse]
+	initImageUpload     *connect.Client[v1.InitImageUploadRequest, v1.InitImageUploadResponse]
+	uploadImageChunk    *connect.Client[v1.UploadImageChunkRequest, v1.UploadImageChunkResponse]
+	completeImageUpload *connect.Client[v1.CompleteImageUploadRequest, v1.CompleteImageUploadResponse]
+	abortImageUpload    *connect.Client[v1.AbortImageUploadRequest, v1.AbortImageUploadResponse]
+	registerOciImage    *connect.Client[v1.RegisterOciImageRequest, v1.RegisterOciImageResponse]
+	deleteImage         *connect.Client[v1.DeleteImageRequest, v1.DeleteImageResponse]
+	watchImages         *connect.Client[v1.WatchImagesRequest, v1.WatchImagesResponse]
 }
 
 // ListImages calls ark.v1.ImageService.ListImages.
@@ -135,6 +168,21 @@ func (c *imageServiceClient) CreateImageFromUrl(ctx context.Context, req *connec
 // InitImageUpload calls ark.v1.ImageService.InitImageUpload.
 func (c *imageServiceClient) InitImageUpload(ctx context.Context, req *connect.Request[v1.InitImageUploadRequest]) (*connect.Response[v1.InitImageUploadResponse], error) {
 	return c.initImageUpload.CallUnary(ctx, req)
+}
+
+// UploadImageChunk calls ark.v1.ImageService.UploadImageChunk.
+func (c *imageServiceClient) UploadImageChunk(ctx context.Context, req *connect.Request[v1.UploadImageChunkRequest]) (*connect.Response[v1.UploadImageChunkResponse], error) {
+	return c.uploadImageChunk.CallUnary(ctx, req)
+}
+
+// CompleteImageUpload calls ark.v1.ImageService.CompleteImageUpload.
+func (c *imageServiceClient) CompleteImageUpload(ctx context.Context, req *connect.Request[v1.CompleteImageUploadRequest]) (*connect.Response[v1.CompleteImageUploadResponse], error) {
+	return c.completeImageUpload.CallUnary(ctx, req)
+}
+
+// AbortImageUpload calls ark.v1.ImageService.AbortImageUpload.
+func (c *imageServiceClient) AbortImageUpload(ctx context.Context, req *connect.Request[v1.AbortImageUploadRequest]) (*connect.Response[v1.AbortImageUploadResponse], error) {
+	return c.abortImageUpload.CallUnary(ctx, req)
 }
 
 // RegisterOciImage calls ark.v1.ImageService.RegisterOciImage.
@@ -157,6 +205,9 @@ type ImageServiceHandler interface {
 	ListImages(context.Context, *connect.Request[v1.ListImagesRequest]) (*connect.Response[v1.ListImagesResponse], error)
 	CreateImageFromUrl(context.Context, *connect.Request[v1.CreateImageFromUrlRequest]) (*connect.Response[v1.CreateImageFromUrlResponse], error)
 	InitImageUpload(context.Context, *connect.Request[v1.InitImageUploadRequest]) (*connect.Response[v1.InitImageUploadResponse], error)
+	UploadImageChunk(context.Context, *connect.Request[v1.UploadImageChunkRequest]) (*connect.Response[v1.UploadImageChunkResponse], error)
+	CompleteImageUpload(context.Context, *connect.Request[v1.CompleteImageUploadRequest]) (*connect.Response[v1.CompleteImageUploadResponse], error)
+	AbortImageUpload(context.Context, *connect.Request[v1.AbortImageUploadRequest]) (*connect.Response[v1.AbortImageUploadResponse], error)
 	RegisterOciImage(context.Context, *connect.Request[v1.RegisterOciImageRequest]) (*connect.Response[v1.RegisterOciImageResponse], error)
 	DeleteImage(context.Context, *connect.Request[v1.DeleteImageRequest]) (*connect.Response[v1.DeleteImageResponse], error)
 	WatchImages(context.Context, *connect.Request[v1.WatchImagesRequest], *connect.ServerStream[v1.WatchImagesResponse]) error
@@ -187,6 +238,24 @@ func NewImageServiceHandler(svc ImageServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(imageServiceMethods.ByName("InitImageUpload")),
 		connect.WithHandlerOptions(opts...),
 	)
+	imageServiceUploadImageChunkHandler := connect.NewUnaryHandler(
+		ImageServiceUploadImageChunkProcedure,
+		svc.UploadImageChunk,
+		connect.WithSchema(imageServiceMethods.ByName("UploadImageChunk")),
+		connect.WithHandlerOptions(opts...),
+	)
+	imageServiceCompleteImageUploadHandler := connect.NewUnaryHandler(
+		ImageServiceCompleteImageUploadProcedure,
+		svc.CompleteImageUpload,
+		connect.WithSchema(imageServiceMethods.ByName("CompleteImageUpload")),
+		connect.WithHandlerOptions(opts...),
+	)
+	imageServiceAbortImageUploadHandler := connect.NewUnaryHandler(
+		ImageServiceAbortImageUploadProcedure,
+		svc.AbortImageUpload,
+		connect.WithSchema(imageServiceMethods.ByName("AbortImageUpload")),
+		connect.WithHandlerOptions(opts...),
+	)
 	imageServiceRegisterOciImageHandler := connect.NewUnaryHandler(
 		ImageServiceRegisterOciImageProcedure,
 		svc.RegisterOciImage,
@@ -213,6 +282,12 @@ func NewImageServiceHandler(svc ImageServiceHandler, opts ...connect.HandlerOpti
 			imageServiceCreateImageFromUrlHandler.ServeHTTP(w, r)
 		case ImageServiceInitImageUploadProcedure:
 			imageServiceInitImageUploadHandler.ServeHTTP(w, r)
+		case ImageServiceUploadImageChunkProcedure:
+			imageServiceUploadImageChunkHandler.ServeHTTP(w, r)
+		case ImageServiceCompleteImageUploadProcedure:
+			imageServiceCompleteImageUploadHandler.ServeHTTP(w, r)
+		case ImageServiceAbortImageUploadProcedure:
+			imageServiceAbortImageUploadHandler.ServeHTTP(w, r)
 		case ImageServiceRegisterOciImageProcedure:
 			imageServiceRegisterOciImageHandler.ServeHTTP(w, r)
 		case ImageServiceDeleteImageProcedure:
@@ -238,6 +313,18 @@ func (UnimplementedImageServiceHandler) CreateImageFromUrl(context.Context, *con
 
 func (UnimplementedImageServiceHandler) InitImageUpload(context.Context, *connect.Request[v1.InitImageUploadRequest]) (*connect.Response[v1.InitImageUploadResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ImageService.InitImageUpload is not implemented"))
+}
+
+func (UnimplementedImageServiceHandler) UploadImageChunk(context.Context, *connect.Request[v1.UploadImageChunkRequest]) (*connect.Response[v1.UploadImageChunkResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ImageService.UploadImageChunk is not implemented"))
+}
+
+func (UnimplementedImageServiceHandler) CompleteImageUpload(context.Context, *connect.Request[v1.CompleteImageUploadRequest]) (*connect.Response[v1.CompleteImageUploadResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ImageService.CompleteImageUpload is not implemented"))
+}
+
+func (UnimplementedImageServiceHandler) AbortImageUpload(context.Context, *connect.Request[v1.AbortImageUploadRequest]) (*connect.Response[v1.AbortImageUploadResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.ImageService.AbortImageUpload is not implemented"))
 }
 
 func (UnimplementedImageServiceHandler) RegisterOciImage(context.Context, *connect.Request[v1.RegisterOciImageRequest]) (*connect.Response[v1.RegisterOciImageResponse], error) {

@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file ark/v1/image.proto.
  */
 export const file_ark_v1_image: GenFile = /*@__PURE__*/
-  fileDesc("ChJhcmsvdjEvaW1hZ2UucHJvdG8SBmFyay52MSK9AwoMQ2F0YWxvZ0ltYWdlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJb3NfZmFtaWx5GAMgASgJEgwKBGFyY2gYBCABKAkSIwoGZm9ybWF0GAUgASgOMhMuYXJrLnYxLkltYWdlRm9ybWF0EiwKC3NvdXJjZV90eXBlGAYgASgOMhcuYXJrLnYxLkltYWdlU291cmNlVHlwZRISCgpzb3VyY2VfcmVmGAcgASgJEhQKDHN0b3JhZ2VfcG9vbBgIIAEoCRISCgpzaXplX2J5dGVzGAkgASgEEhgKEHZpcnR1YWxfZGlza19naWIYCiABKAQSFAoMbWluX2Rpc2tfZ2liGAsgASgEEiMKBnN0YXR1cxgMIAEoDjITLmFyay52MS5JbWFnZVN0YXR1cxIUCgxwcm9ncmVzc19wY3QYDSABKA0SFgoOc3RhdHVzX21lc3NhZ2UYDiABKAkSFwoPc2hhMjU2X2NoZWNrc3VtGA8gASgJEhUKDWFjdGl2ZV9jbG9uZXMYECABKA0SLgoKY3JlYXRlZF9hdBgRIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiegoRTGlzdEltYWdlc1JlcXVlc3QSKgoNc3RhdHVzX2ZpbHRlchgBIAEoDjITLmFyay52MS5JbWFnZVN0YXR1cxIqCg1mb3JtYXRfZmlsdGVyGAIgASgOMhMuYXJrLnYxLkltYWdlRm9ybWF0Eg0KBXF1ZXJ5GAMgASgJIjoKEkxpc3RJbWFnZXNSZXNwb25zZRIkCgZpbWFnZXMYASADKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlIswBChlDcmVhdGVJbWFnZUZyb21VcmxSZXF1ZXN0EgwKBG5hbWUYASABKAkSEQoJb3NfZmFtaWx5GAIgASgJEgwKBGFyY2gYAyABKAkSIwoGZm9ybWF0GAQgASgOMhMuYXJrLnYxLkltYWdlRm9ybWF0EhIKCnNvdXJjZV91cmwYBSABKAkSFAoMc3RvcmFnZV9wb29sGAYgASgJEhgKEHZpcnR1YWxfZGlza19naWIYByABKAQSFwoPc2hhMjU2X2NoZWNrc3VtGAggASgJImsKGkNyZWF0ZUltYWdlRnJvbVVybFJlc3BvbnNlEiMKBWltYWdlGAEgASgLMhQuYXJrLnYxLkNhdGFsb2dJbWFnZRIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCLSAQoWSW5pdEltYWdlVXBsb2FkUmVxdWVzdBIMCgRuYW1lGAEgASgJEhEKCW9zX2ZhbWlseRgCIAEoCRIMCgRhcmNoGAMgASgJEiMKBmZvcm1hdBgEIAEoDjITLmFyay52MS5JbWFnZUZvcm1hdBIUCgxzdG9yYWdlX3Bvb2wYBSABKAkSGwoTZXhwZWN0ZWRfc2l6ZV9ieXRlcxgGIAEoBBIYChB2aXJ0dWFsX2Rpc2tfZ2liGAcgASgEEhcKD3NoYTI1Nl9jaGVja3N1bRgIIAEoCSK7AQoXSW5pdEltYWdlVXBsb2FkUmVzcG9uc2USIwoFaW1hZ2UYASABKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlEhMKC3VwbG9hZF9wYXRoGAIgASgJEhwKFHVwbG9hZF9zZXNzaW9uX3Rva2VuGAMgASgJEhgKEG1heF91cGxvYWRfYnl0ZXMYBCABKAQSLgoKZXhwaXJlc19hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAibwoXUmVnaXN0ZXJPY2lJbWFnZVJlcXVlc3QSDAoEbmFtZRgBIAEoCRIRCglvc19mYW1pbHkYAiABKAkSDAoEYXJjaBgDIAEoCRIPCgdvY2lfcmVmGAQgASgJEhQKDG1pbl9kaXNrX2dpYhgFIAEoBCJpChhSZWdpc3Rlck9jaUltYWdlUmVzcG9uc2USIwoFaW1hZ2UYASABKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlEigKB3JlY2VpcHQYAiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IiAKEkRlbGV0ZUltYWdlUmVxdWVzdBIKCgJpZBgBIAEoCSI/ChNEZWxldGVJbWFnZVJlc3BvbnNlEigKB3JlY2VpcHQYASABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IhQKEldhdGNoSW1hZ2VzUmVxdWVzdCJ6ChNXYXRjaEltYWdlc1Jlc3BvbnNlEioKCmV2ZW50X3R5cGUYASABKA4yFi5hcmsudjEuV2F0Y2hFdmVudFR5cGUSIwoFaW1hZ2UYAiABKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlEhIKCmRlbGV0ZWRfaWQYAyABKAkqmwEKC0ltYWdlRm9ybWF0EhwKGElNQUdFX0ZPUk1BVF9VTlNQRUNJRklFRBAAEhYKEklNQUdFX0ZPUk1BVF9RQ09XMhABEhQKEElNQUdFX0ZPUk1BVF9SQVcQAhIUChBJTUFHRV9GT1JNQVRfSU1HEAMSFAoQSU1BR0VfRk9STUFUX0lTTxAEEhQKEElNQUdFX0ZPUk1BVF9PQ0kQBSqIAQoPSW1hZ2VTb3VyY2VUeXBlEiEKHUlNQUdFX1NPVVJDRV9UWVBFX1VOU1BFQ0lGSUVEEAASHAoYSU1BR0VfU09VUkNFX1RZUEVfVVBMT0FEEAESGQoVSU1BR0VfU09VUkNFX1RZUEVfVVJMEAISGQoVSU1BR0VfU09VUkNFX1RZUEVfT0NJEAMq0AEKC0ltYWdlU3RhdHVzEhwKGElNQUdFX1NUQVRVU19VTlNQRUNJRklFRBAAEh8KG0lNQUdFX1NUQVRVU19QRU5ESU5HX1VQTE9BRBABEhoKFklNQUdFX1NUQVRVU19VUExPQURJTkcQAhIaChZJTUFHRV9TVEFUVVNfSU1QT1JUSU5HEAMSFgoSSU1BR0VfU1RBVFVTX1JFQURZEAQSFwoTSU1BR0VfU1RBVFVTX0ZBSUxFRBAFEhkKFUlNQUdFX1NUQVRVU19ERUxFVElORxAGMu0DCgxJbWFnZVNlcnZpY2USQwoKTGlzdEltYWdlcxIZLmFyay52MS5MaXN0SW1hZ2VzUmVxdWVzdBoaLmFyay52MS5MaXN0SW1hZ2VzUmVzcG9uc2USWwoSQ3JlYXRlSW1hZ2VGcm9tVXJsEiEuYXJrLnYxLkNyZWF0ZUltYWdlRnJvbVVybFJlcXVlc3QaIi5hcmsudjEuQ3JlYXRlSW1hZ2VGcm9tVXJsUmVzcG9uc2USUgoPSW5pdEltYWdlVXBsb2FkEh4uYXJrLnYxLkluaXRJbWFnZVVwbG9hZFJlcXVlc3QaHy5hcmsudjEuSW5pdEltYWdlVXBsb2FkUmVzcG9uc2USVQoQUmVnaXN0ZXJPY2lJbWFnZRIfLmFyay52MS5SZWdpc3Rlck9jaUltYWdlUmVxdWVzdBogLmFyay52MS5SZWdpc3Rlck9jaUltYWdlUmVzcG9uc2USRgoLRGVsZXRlSW1hZ2USGi5hcmsudjEuRGVsZXRlSW1hZ2VSZXF1ZXN0GhsuYXJrLnYxLkRlbGV0ZUltYWdlUmVzcG9uc2USSAoLV2F0Y2hJbWFnZXMSGi5hcmsudjEuV2F0Y2hJbWFnZXNSZXF1ZXN0GhsuYXJrLnYxLldhdGNoSW1hZ2VzUmVzcG9uc2UwAUKIAQoKY29tLmFyay52MUIKSW1hZ2VQcm90b1ABWjVnaXRodWIuY29tL2Fyay1jbG91ZC1vcy9hcmstcHJvdG8vZ2VuL2dvL2Fyay92MTthcmt2MaICA0FYWKoCBkFyay5WMcoCBkFya1xWMeICEkFya1xWMVxHUEJNZXRhZGF0YeoCB0Fyazo6VjFiBnByb3RvMw", [file_ark_v1_common, file_google_protobuf_timestamp]);
+  fileDesc("ChJhcmsvdjEvaW1hZ2UucHJvdG8SBmFyay52MSK9AwoMQ2F0YWxvZ0ltYWdlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEQoJb3NfZmFtaWx5GAMgASgJEgwKBGFyY2gYBCABKAkSIwoGZm9ybWF0GAUgASgOMhMuYXJrLnYxLkltYWdlRm9ybWF0EiwKC3NvdXJjZV90eXBlGAYgASgOMhcuYXJrLnYxLkltYWdlU291cmNlVHlwZRISCgpzb3VyY2VfcmVmGAcgASgJEhQKDHN0b3JhZ2VfcG9vbBgIIAEoCRISCgpzaXplX2J5dGVzGAkgASgEEhgKEHZpcnR1YWxfZGlza19naWIYCiABKAQSFAoMbWluX2Rpc2tfZ2liGAsgASgEEiMKBnN0YXR1cxgMIAEoDjITLmFyay52MS5JbWFnZVN0YXR1cxIUCgxwcm9ncmVzc19wY3QYDSABKA0SFgoOc3RhdHVzX21lc3NhZ2UYDiABKAkSFwoPc2hhMjU2X2NoZWNrc3VtGA8gASgJEhUKDWFjdGl2ZV9jbG9uZXMYECABKA0SLgoKY3JlYXRlZF9hdBgRIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiegoRTGlzdEltYWdlc1JlcXVlc3QSKgoNc3RhdHVzX2ZpbHRlchgBIAEoDjITLmFyay52MS5JbWFnZVN0YXR1cxIqCg1mb3JtYXRfZmlsdGVyGAIgASgOMhMuYXJrLnYxLkltYWdlRm9ybWF0Eg0KBXF1ZXJ5GAMgASgJIjoKEkxpc3RJbWFnZXNSZXNwb25zZRIkCgZpbWFnZXMYASADKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlIswBChlDcmVhdGVJbWFnZUZyb21VcmxSZXF1ZXN0EgwKBG5hbWUYASABKAkSEQoJb3NfZmFtaWx5GAIgASgJEgwKBGFyY2gYAyABKAkSIwoGZm9ybWF0GAQgASgOMhMuYXJrLnYxLkltYWdlRm9ybWF0EhIKCnNvdXJjZV91cmwYBSABKAkSFAoMc3RvcmFnZV9wb29sGAYgASgJEhgKEHZpcnR1YWxfZGlza19naWIYByABKAQSFwoPc2hhMjU2X2NoZWNrc3VtGAggASgJImsKGkNyZWF0ZUltYWdlRnJvbVVybFJlc3BvbnNlEiMKBWltYWdlGAEgASgLMhQuYXJrLnYxLkNhdGFsb2dJbWFnZRIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCLSAQoWSW5pdEltYWdlVXBsb2FkUmVxdWVzdBIMCgRuYW1lGAEgASgJEhEKCW9zX2ZhbWlseRgCIAEoCRIMCgRhcmNoGAMgASgJEiMKBmZvcm1hdBgEIAEoDjITLmFyay52MS5JbWFnZUZvcm1hdBIUCgxzdG9yYWdlX3Bvb2wYBSABKAkSGwoTZXhwZWN0ZWRfc2l6ZV9ieXRlcxgGIAEoBBIYChB2aXJ0dWFsX2Rpc2tfZ2liGAcgASgEEhcKD3NoYTI1Nl9jaGVja3N1bRgIIAEoCSLSAQoXSW5pdEltYWdlVXBsb2FkUmVzcG9uc2USIwoFaW1hZ2UYASABKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlEhwKFHVwbG9hZF9zZXNzaW9uX3Rva2VuGAMgASgJEhgKEG1heF91cGxvYWRfYnl0ZXMYBCABKAQSLgoKZXhwaXJlc19hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFwoPbWF4X2NodW5rX2J5dGVzGAYgASgNSgQIAhADUgt1cGxvYWRfcGF0aCKFAQoXVXBsb2FkSW1hZ2VDaHVua1JlcXVlc3QSEAoIaW1hZ2VfaWQYASABKAkSHAoUdXBsb2FkX3Nlc3Npb25fdG9rZW4YAiABKAkSFwoPc2VxdWVuY2VfbnVtYmVyGAMgASgEEhMKC2J5dGVfb2Zmc2V0GAQgASgEEgwKBGRhdGEYBSABKAwiZgoYVXBsb2FkSW1hZ2VDaHVua1Jlc3BvbnNlEhYKDmJ5dGVzX3JlY2VpdmVkGAEgASgEEhwKFG5leHRfc2VxdWVuY2VfbnVtYmVyGAIgASgEEhQKDHByb2dyZXNzX3BjdBgDIAEoDSKQAQoaQ29tcGxldGVJbWFnZVVwbG9hZFJlcXVlc3QSEAoIaW1hZ2VfaWQYASABKAkSHAoUdXBsb2FkX3Nlc3Npb25fdG9rZW4YAiABKAkSFAoMdG90YWxfY2h1bmtzGAMgASgEEhMKC3RvdGFsX2J5dGVzGAQgASgEEhcKD3NoYTI1Nl9jaGVja3N1bRgFIAEoCSJsChtDb21wbGV0ZUltYWdlVXBsb2FkUmVzcG9uc2USIwoFaW1hZ2UYASABKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlEigKB3JlY2VpcHQYAiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IlkKF0Fib3J0SW1hZ2VVcGxvYWRSZXF1ZXN0EhAKCGltYWdlX2lkGAEgASgJEhwKFHVwbG9hZF9zZXNzaW9uX3Rva2VuGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJpChhBYm9ydEltYWdlVXBsb2FkUmVzcG9uc2USIwoFaW1hZ2UYASABKAsyFC5hcmsudjEuQ2F0YWxvZ0ltYWdlEigKB3JlY2VpcHQYAiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0Im8KF1JlZ2lzdGVyT2NpSW1hZ2VSZXF1ZXN0EgwKBG5hbWUYASABKAkSEQoJb3NfZmFtaWx5GAIgASgJEgwKBGFyY2gYAyABKAkSDwoHb2NpX3JlZhgEIAEoCRIUCgxtaW5fZGlza19naWIYBSABKAQiaQoYUmVnaXN0ZXJPY2lJbWFnZVJlc3BvbnNlEiMKBWltYWdlGAEgASgLMhQuYXJrLnYxLkNhdGFsb2dJbWFnZRIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCIgChJEZWxldGVJbWFnZVJlcXVlc3QSCgoCaWQYASABKAkiPwoTRGVsZXRlSW1hZ2VSZXNwb25zZRIoCgdyZWNlaXB0GAEgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCIUChJXYXRjaEltYWdlc1JlcXVlc3QiegoTV2F0Y2hJbWFnZXNSZXNwb25zZRIqCgpldmVudF90eXBlGAEgASgOMhYuYXJrLnYxLldhdGNoRXZlbnRUeXBlEiMKBWltYWdlGAIgASgLMhQuYXJrLnYxLkNhdGFsb2dJbWFnZRISCgpkZWxldGVkX2lkGAMgASgJKpsBCgtJbWFnZUZvcm1hdBIcChhJTUFHRV9GT1JNQVRfVU5TUEVDSUZJRUQQABIWChJJTUFHRV9GT1JNQVRfUUNPVzIQARIUChBJTUFHRV9GT1JNQVRfUkFXEAISFAoQSU1BR0VfRk9STUFUX0lNRxADEhQKEElNQUdFX0ZPUk1BVF9JU08QBBIUChBJTUFHRV9GT1JNQVRfT0NJEAUqiAEKD0ltYWdlU291cmNlVHlwZRIhCh1JTUFHRV9TT1VSQ0VfVFlQRV9VTlNQRUNJRklFRBAAEhwKGElNQUdFX1NPVVJDRV9UWVBFX1VQTE9BRBABEhkKFUlNQUdFX1NPVVJDRV9UWVBFX1VSTBACEhkKFUlNQUdFX1NPVVJDRV9UWVBFX09DSRADKtABCgtJbWFnZVN0YXR1cxIcChhJTUFHRV9TVEFUVVNfVU5TUEVDSUZJRUQQABIfChtJTUFHRV9TVEFUVVNfUEVORElOR19VUExPQUQQARIaChZJTUFHRV9TVEFUVVNfVVBMT0FESU5HEAISGgoWSU1BR0VfU1RBVFVTX0lNUE9SVElORxADEhYKEklNQUdFX1NUQVRVU19SRUFEWRAEEhcKE0lNQUdFX1NUQVRVU19GQUlMRUQQBRIZChVJTUFHRV9TVEFUVVNfREVMRVRJTkcQBjL7BQoMSW1hZ2VTZXJ2aWNlEkMKCkxpc3RJbWFnZXMSGS5hcmsudjEuTGlzdEltYWdlc1JlcXVlc3QaGi5hcmsudjEuTGlzdEltYWdlc1Jlc3BvbnNlElsKEkNyZWF0ZUltYWdlRnJvbVVybBIhLmFyay52MS5DcmVhdGVJbWFnZUZyb21VcmxSZXF1ZXN0GiIuYXJrLnYxLkNyZWF0ZUltYWdlRnJvbVVybFJlc3BvbnNlElIKD0luaXRJbWFnZVVwbG9hZBIeLmFyay52MS5Jbml0SW1hZ2VVcGxvYWRSZXF1ZXN0Gh8uYXJrLnYxLkluaXRJbWFnZVVwbG9hZFJlc3BvbnNlElUKEFVwbG9hZEltYWdlQ2h1bmsSHy5hcmsudjEuVXBsb2FkSW1hZ2VDaHVua1JlcXVlc3QaIC5hcmsudjEuVXBsb2FkSW1hZ2VDaHVua1Jlc3BvbnNlEl4KE0NvbXBsZXRlSW1hZ2VVcGxvYWQSIi5hcmsudjEuQ29tcGxldGVJbWFnZVVwbG9hZFJlcXVlc3QaIy5hcmsudjEuQ29tcGxldGVJbWFnZVVwbG9hZFJlc3BvbnNlElUKEEFib3J0SW1hZ2VVcGxvYWQSHy5hcmsudjEuQWJvcnRJbWFnZVVwbG9hZFJlcXVlc3QaIC5hcmsudjEuQWJvcnRJbWFnZVVwbG9hZFJlc3BvbnNlElUKEFJlZ2lzdGVyT2NpSW1hZ2USHy5hcmsudjEuUmVnaXN0ZXJPY2lJbWFnZVJlcXVlc3QaIC5hcmsudjEuUmVnaXN0ZXJPY2lJbWFnZVJlc3BvbnNlEkYKC0RlbGV0ZUltYWdlEhouYXJrLnYxLkRlbGV0ZUltYWdlUmVxdWVzdBobLmFyay52MS5EZWxldGVJbWFnZVJlc3BvbnNlEkgKC1dhdGNoSW1hZ2VzEhouYXJrLnYxLldhdGNoSW1hZ2VzUmVxdWVzdBobLmFyay52MS5XYXRjaEltYWdlc1Jlc3BvbnNlMAFCiAEKCmNvbS5hcmsudjFCCkltYWdlUHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message ark.v1.CatalogImage
@@ -293,11 +293,6 @@ export type InitImageUploadResponse = Message<"ark.v1.InitImageUploadResponse"> 
   image?: CatalogImage | undefined;
 
   /**
-   * @generated from field: string upload_path = 2;
-   */
-  uploadPath: string;
-
-  /**
    * @generated from field: string upload_session_token = 3;
    */
   uploadSessionToken: string;
@@ -311,6 +306,11 @@ export type InitImageUploadResponse = Message<"ark.v1.InitImageUploadResponse"> 
    * @generated from field: google.protobuf.Timestamp expires_at = 5;
    */
   expiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: uint32 max_chunk_bytes = 6;
+   */
+  maxChunkBytes: number;
 };
 
 /**
@@ -319,6 +319,178 @@ export type InitImageUploadResponse = Message<"ark.v1.InitImageUploadResponse"> 
  */
 export const InitImageUploadResponseSchema: GenMessage<InitImageUploadResponse> = /*@__PURE__*/
   messageDesc(file_ark_v1_image, 6);
+
+/**
+ * @generated from message ark.v1.UploadImageChunkRequest
+ */
+export type UploadImageChunkRequest = Message<"ark.v1.UploadImageChunkRequest"> & {
+  /**
+   * @generated from field: string image_id = 1;
+   */
+  imageId: string;
+
+  /**
+   * @generated from field: string upload_session_token = 2;
+   */
+  uploadSessionToken: string;
+
+  /**
+   * @generated from field: uint64 sequence_number = 3;
+   */
+  sequenceNumber: bigint;
+
+  /**
+   * @generated from field: uint64 byte_offset = 4;
+   */
+  byteOffset: bigint;
+
+  /**
+   * @generated from field: bytes data = 5;
+   */
+  data: Uint8Array;
+};
+
+/**
+ * Describes the message ark.v1.UploadImageChunkRequest.
+ * Use `create(UploadImageChunkRequestSchema)` to create a new message.
+ */
+export const UploadImageChunkRequestSchema: GenMessage<UploadImageChunkRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_image, 7);
+
+/**
+ * @generated from message ark.v1.UploadImageChunkResponse
+ */
+export type UploadImageChunkResponse = Message<"ark.v1.UploadImageChunkResponse"> & {
+  /**
+   * @generated from field: uint64 bytes_received = 1;
+   */
+  bytesReceived: bigint;
+
+  /**
+   * @generated from field: uint64 next_sequence_number = 2;
+   */
+  nextSequenceNumber: bigint;
+
+  /**
+   * @generated from field: uint32 progress_pct = 3;
+   */
+  progressPct: number;
+};
+
+/**
+ * Describes the message ark.v1.UploadImageChunkResponse.
+ * Use `create(UploadImageChunkResponseSchema)` to create a new message.
+ */
+export const UploadImageChunkResponseSchema: GenMessage<UploadImageChunkResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_image, 8);
+
+/**
+ * @generated from message ark.v1.CompleteImageUploadRequest
+ */
+export type CompleteImageUploadRequest = Message<"ark.v1.CompleteImageUploadRequest"> & {
+  /**
+   * @generated from field: string image_id = 1;
+   */
+  imageId: string;
+
+  /**
+   * @generated from field: string upload_session_token = 2;
+   */
+  uploadSessionToken: string;
+
+  /**
+   * @generated from field: uint64 total_chunks = 3;
+   */
+  totalChunks: bigint;
+
+  /**
+   * @generated from field: uint64 total_bytes = 4;
+   */
+  totalBytes: bigint;
+
+  /**
+   * @generated from field: string sha256_checksum = 5;
+   */
+  sha256Checksum: string;
+};
+
+/**
+ * Describes the message ark.v1.CompleteImageUploadRequest.
+ * Use `create(CompleteImageUploadRequestSchema)` to create a new message.
+ */
+export const CompleteImageUploadRequestSchema: GenMessage<CompleteImageUploadRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_image, 9);
+
+/**
+ * @generated from message ark.v1.CompleteImageUploadResponse
+ */
+export type CompleteImageUploadResponse = Message<"ark.v1.CompleteImageUploadResponse"> & {
+  /**
+   * @generated from field: ark.v1.CatalogImage image = 1;
+   */
+  image?: CatalogImage | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 2;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.CompleteImageUploadResponse.
+ * Use `create(CompleteImageUploadResponseSchema)` to create a new message.
+ */
+export const CompleteImageUploadResponseSchema: GenMessage<CompleteImageUploadResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_image, 10);
+
+/**
+ * @generated from message ark.v1.AbortImageUploadRequest
+ */
+export type AbortImageUploadRequest = Message<"ark.v1.AbortImageUploadRequest"> & {
+  /**
+   * @generated from field: string image_id = 1;
+   */
+  imageId: string;
+
+  /**
+   * @generated from field: string upload_session_token = 2;
+   */
+  uploadSessionToken: string;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message ark.v1.AbortImageUploadRequest.
+ * Use `create(AbortImageUploadRequestSchema)` to create a new message.
+ */
+export const AbortImageUploadRequestSchema: GenMessage<AbortImageUploadRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_image, 11);
+
+/**
+ * @generated from message ark.v1.AbortImageUploadResponse
+ */
+export type AbortImageUploadResponse = Message<"ark.v1.AbortImageUploadResponse"> & {
+  /**
+   * @generated from field: ark.v1.CatalogImage image = 1;
+   */
+  image?: CatalogImage | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 2;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.AbortImageUploadResponse.
+ * Use `create(AbortImageUploadResponseSchema)` to create a new message.
+ */
+export const AbortImageUploadResponseSchema: GenMessage<AbortImageUploadResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_image, 12);
 
 /**
  * @generated from message ark.v1.RegisterOciImageRequest
@@ -355,7 +527,7 @@ export type RegisterOciImageRequest = Message<"ark.v1.RegisterOciImageRequest"> 
  * Use `create(RegisterOciImageRequestSchema)` to create a new message.
  */
 export const RegisterOciImageRequestSchema: GenMessage<RegisterOciImageRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_image, 7);
+  messageDesc(file_ark_v1_image, 13);
 
 /**
  * @generated from message ark.v1.RegisterOciImageResponse
@@ -377,7 +549,7 @@ export type RegisterOciImageResponse = Message<"ark.v1.RegisterOciImageResponse"
  * Use `create(RegisterOciImageResponseSchema)` to create a new message.
  */
 export const RegisterOciImageResponseSchema: GenMessage<RegisterOciImageResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_image, 8);
+  messageDesc(file_ark_v1_image, 14);
 
 /**
  * @generated from message ark.v1.DeleteImageRequest
@@ -394,7 +566,7 @@ export type DeleteImageRequest = Message<"ark.v1.DeleteImageRequest"> & {
  * Use `create(DeleteImageRequestSchema)` to create a new message.
  */
 export const DeleteImageRequestSchema: GenMessage<DeleteImageRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_image, 9);
+  messageDesc(file_ark_v1_image, 15);
 
 /**
  * @generated from message ark.v1.DeleteImageResponse
@@ -411,7 +583,7 @@ export type DeleteImageResponse = Message<"ark.v1.DeleteImageResponse"> & {
  * Use `create(DeleteImageResponseSchema)` to create a new message.
  */
 export const DeleteImageResponseSchema: GenMessage<DeleteImageResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_image, 10);
+  messageDesc(file_ark_v1_image, 16);
 
 /**
  * @generated from message ark.v1.WatchImagesRequest
@@ -424,7 +596,7 @@ export type WatchImagesRequest = Message<"ark.v1.WatchImagesRequest"> & {
  * Use `create(WatchImagesRequestSchema)` to create a new message.
  */
 export const WatchImagesRequestSchema: GenMessage<WatchImagesRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_image, 11);
+  messageDesc(file_ark_v1_image, 17);
 
 /**
  * @generated from message ark.v1.WatchImagesResponse
@@ -451,7 +623,7 @@ export type WatchImagesResponse = Message<"ark.v1.WatchImagesResponse"> & {
  * Use `create(WatchImagesResponseSchema)` to create a new message.
  */
 export const WatchImagesResponseSchema: GenMessage<WatchImagesResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_image, 12);
+  messageDesc(file_ark_v1_image, 18);
 
 /**
  * @generated from enum ark.v1.ImageFormat
@@ -598,6 +770,30 @@ export const ImageService: GenService<{
     methodKind: "unary";
     input: typeof InitImageUploadRequestSchema;
     output: typeof InitImageUploadResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.ImageService.UploadImageChunk
+   */
+  uploadImageChunk: {
+    methodKind: "unary";
+    input: typeof UploadImageChunkRequestSchema;
+    output: typeof UploadImageChunkResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.ImageService.CompleteImageUpload
+   */
+  completeImageUpload: {
+    methodKind: "unary";
+    input: typeof CompleteImageUploadRequestSchema;
+    output: typeof CompleteImageUploadResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.ImageService.AbortImageUpload
+   */
+  abortImageUpload: {
+    methodKind: "unary";
+    input: typeof AbortImageUploadRequestSchema;
+    output: typeof AbortImageUploadResponseSchema;
   },
   /**
    * @generated from rpc ark.v1.ImageService.RegisterOciImage

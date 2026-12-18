@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// StorageAdminServiceName is the fully-qualified name of the StorageAdminService service.
 	StorageAdminServiceName = "ark.v1.StorageAdminService"
+	// NodeDiskProbeServiceName is the fully-qualified name of the NodeDiskProbeService service.
+	NodeDiskProbeServiceName = "ark.v1.NodeDiskProbeService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -57,9 +59,18 @@ const (
 	// StorageAdminServiceListNodeDisksProcedure is the fully-qualified name of the
 	// StorageAdminService's ListNodeDisks RPC.
 	StorageAdminServiceListNodeDisksProcedure = "/ark.v1.StorageAdminService/ListNodeDisks"
+	// StorageAdminServiceWatchNodeDisksProcedure is the fully-qualified name of the
+	// StorageAdminService's WatchNodeDisks RPC.
+	StorageAdminServiceWatchNodeDisksProcedure = "/ark.v1.StorageAdminService/WatchNodeDisks"
 	// StorageAdminServiceProvisionNodeDiskProcedure is the fully-qualified name of the
 	// StorageAdminService's ProvisionNodeDisk RPC.
 	StorageAdminServiceProvisionNodeDiskProcedure = "/ark.v1.StorageAdminService/ProvisionNodeDisk"
+	// NodeDiskProbeServiceReportNodeDisksProcedure is the fully-qualified name of the
+	// NodeDiskProbeService's ReportNodeDisks RPC.
+	NodeDiskProbeServiceReportNodeDisksProcedure = "/ark.v1.NodeDiskProbeService/ReportNodeDisks"
+	// NodeDiskProbeServiceProbeNodeDisksProcedure is the fully-qualified name of the
+	// NodeDiskProbeService's ProbeNodeDisks RPC.
+	NodeDiskProbeServiceProbeNodeDisksProcedure = "/ark.v1.NodeDiskProbeService/ProbeNodeDisks"
 )
 
 // StorageAdminServiceClient is a client for the ark.v1.StorageAdminService service.
@@ -72,6 +83,7 @@ type StorageAdminServiceClient interface {
 	SetDefaultStoragePool(context.Context, *connect.Request[v1.SetDefaultStoragePoolRequest]) (*connect.Response[v1.SetDefaultStoragePoolResponse], error)
 	WatchStorageBackends(context.Context, *connect.Request[v1.WatchStorageBackendsRequest]) (*connect.ServerStreamForClient[v1.WatchStorageBackendsResponse], error)
 	ListNodeDisks(context.Context, *connect.Request[v1.ListNodeDisksRequest]) (*connect.Response[v1.ListNodeDisksResponse], error)
+	WatchNodeDisks(context.Context, *connect.Request[v1.WatchNodeDisksRequest]) (*connect.ServerStreamForClient[v1.WatchNodeDisksResponse], error)
 	ProvisionNodeDisk(context.Context, *connect.Request[v1.ProvisionNodeDiskRequest]) (*connect.Response[v1.ProvisionNodeDiskResponse], error)
 }
 
@@ -134,6 +146,12 @@ func NewStorageAdminServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(storageAdminServiceMethods.ByName("ListNodeDisks")),
 			connect.WithClientOptions(opts...),
 		),
+		watchNodeDisks: connect.NewClient[v1.WatchNodeDisksRequest, v1.WatchNodeDisksResponse](
+			httpClient,
+			baseURL+StorageAdminServiceWatchNodeDisksProcedure,
+			connect.WithSchema(storageAdminServiceMethods.ByName("WatchNodeDisks")),
+			connect.WithClientOptions(opts...),
+		),
 		provisionNodeDisk: connect.NewClient[v1.ProvisionNodeDiskRequest, v1.ProvisionNodeDiskResponse](
 			httpClient,
 			baseURL+StorageAdminServiceProvisionNodeDiskProcedure,
@@ -153,6 +171,7 @@ type storageAdminServiceClient struct {
 	setDefaultStoragePool    *connect.Client[v1.SetDefaultStoragePoolRequest, v1.SetDefaultStoragePoolResponse]
 	watchStorageBackends     *connect.Client[v1.WatchStorageBackendsRequest, v1.WatchStorageBackendsResponse]
 	listNodeDisks            *connect.Client[v1.ListNodeDisksRequest, v1.ListNodeDisksResponse]
+	watchNodeDisks           *connect.Client[v1.WatchNodeDisksRequest, v1.WatchNodeDisksResponse]
 	provisionNodeDisk        *connect.Client[v1.ProvisionNodeDiskRequest, v1.ProvisionNodeDiskResponse]
 }
 
@@ -196,6 +215,11 @@ func (c *storageAdminServiceClient) ListNodeDisks(ctx context.Context, req *conn
 	return c.listNodeDisks.CallUnary(ctx, req)
 }
 
+// WatchNodeDisks calls ark.v1.StorageAdminService.WatchNodeDisks.
+func (c *storageAdminServiceClient) WatchNodeDisks(ctx context.Context, req *connect.Request[v1.WatchNodeDisksRequest]) (*connect.ServerStreamForClient[v1.WatchNodeDisksResponse], error) {
+	return c.watchNodeDisks.CallServerStream(ctx, req)
+}
+
 // ProvisionNodeDisk calls ark.v1.StorageAdminService.ProvisionNodeDisk.
 func (c *storageAdminServiceClient) ProvisionNodeDisk(ctx context.Context, req *connect.Request[v1.ProvisionNodeDiskRequest]) (*connect.Response[v1.ProvisionNodeDiskResponse], error) {
 	return c.provisionNodeDisk.CallUnary(ctx, req)
@@ -211,6 +235,7 @@ type StorageAdminServiceHandler interface {
 	SetDefaultStoragePool(context.Context, *connect.Request[v1.SetDefaultStoragePoolRequest]) (*connect.Response[v1.SetDefaultStoragePoolResponse], error)
 	WatchStorageBackends(context.Context, *connect.Request[v1.WatchStorageBackendsRequest], *connect.ServerStream[v1.WatchStorageBackendsResponse]) error
 	ListNodeDisks(context.Context, *connect.Request[v1.ListNodeDisksRequest]) (*connect.Response[v1.ListNodeDisksResponse], error)
+	WatchNodeDisks(context.Context, *connect.Request[v1.WatchNodeDisksRequest], *connect.ServerStream[v1.WatchNodeDisksResponse]) error
 	ProvisionNodeDisk(context.Context, *connect.Request[v1.ProvisionNodeDiskRequest]) (*connect.Response[v1.ProvisionNodeDiskResponse], error)
 }
 
@@ -269,6 +294,12 @@ func NewStorageAdminServiceHandler(svc StorageAdminServiceHandler, opts ...conne
 		connect.WithSchema(storageAdminServiceMethods.ByName("ListNodeDisks")),
 		connect.WithHandlerOptions(opts...),
 	)
+	storageAdminServiceWatchNodeDisksHandler := connect.NewServerStreamHandler(
+		StorageAdminServiceWatchNodeDisksProcedure,
+		svc.WatchNodeDisks,
+		connect.WithSchema(storageAdminServiceMethods.ByName("WatchNodeDisks")),
+		connect.WithHandlerOptions(opts...),
+	)
 	storageAdminServiceProvisionNodeDiskHandler := connect.NewUnaryHandler(
 		StorageAdminServiceProvisionNodeDiskProcedure,
 		svc.ProvisionNodeDisk,
@@ -293,6 +324,8 @@ func NewStorageAdminServiceHandler(svc StorageAdminServiceHandler, opts ...conne
 			storageAdminServiceWatchStorageBackendsHandler.ServeHTTP(w, r)
 		case StorageAdminServiceListNodeDisksProcedure:
 			storageAdminServiceListNodeDisksHandler.ServeHTTP(w, r)
+		case StorageAdminServiceWatchNodeDisksProcedure:
+			storageAdminServiceWatchNodeDisksHandler.ServeHTTP(w, r)
 		case StorageAdminServiceProvisionNodeDiskProcedure:
 			storageAdminServiceProvisionNodeDiskHandler.ServeHTTP(w, r)
 		default:
@@ -336,6 +369,106 @@ func (UnimplementedStorageAdminServiceHandler) ListNodeDisks(context.Context, *c
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.StorageAdminService.ListNodeDisks is not implemented"))
 }
 
+func (UnimplementedStorageAdminServiceHandler) WatchNodeDisks(context.Context, *connect.Request[v1.WatchNodeDisksRequest], *connect.ServerStream[v1.WatchNodeDisksResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.StorageAdminService.WatchNodeDisks is not implemented"))
+}
+
 func (UnimplementedStorageAdminServiceHandler) ProvisionNodeDisk(context.Context, *connect.Request[v1.ProvisionNodeDiskRequest]) (*connect.Response[v1.ProvisionNodeDiskResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.StorageAdminService.ProvisionNodeDisk is not implemented"))
+}
+
+// NodeDiskProbeServiceClient is a client for the ark.v1.NodeDiskProbeService service.
+type NodeDiskProbeServiceClient interface {
+	ReportNodeDisks(context.Context, *connect.Request[v1.ReportNodeDisksRequest]) (*connect.Response[v1.ReportNodeDisksResponse], error)
+	ProbeNodeDisks(context.Context, *connect.Request[v1.ProbeNodeDisksRequest]) (*connect.Response[v1.ProbeNodeDisksResponse], error)
+}
+
+// NewNodeDiskProbeServiceClient constructs a client for the ark.v1.NodeDiskProbeService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewNodeDiskProbeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) NodeDiskProbeServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	nodeDiskProbeServiceMethods := v1.File_ark_v1_storage_admin_proto.Services().ByName("NodeDiskProbeService").Methods()
+	return &nodeDiskProbeServiceClient{
+		reportNodeDisks: connect.NewClient[v1.ReportNodeDisksRequest, v1.ReportNodeDisksResponse](
+			httpClient,
+			baseURL+NodeDiskProbeServiceReportNodeDisksProcedure,
+			connect.WithSchema(nodeDiskProbeServiceMethods.ByName("ReportNodeDisks")),
+			connect.WithClientOptions(opts...),
+		),
+		probeNodeDisks: connect.NewClient[v1.ProbeNodeDisksRequest, v1.ProbeNodeDisksResponse](
+			httpClient,
+			baseURL+NodeDiskProbeServiceProbeNodeDisksProcedure,
+			connect.WithSchema(nodeDiskProbeServiceMethods.ByName("ProbeNodeDisks")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// nodeDiskProbeServiceClient implements NodeDiskProbeServiceClient.
+type nodeDiskProbeServiceClient struct {
+	reportNodeDisks *connect.Client[v1.ReportNodeDisksRequest, v1.ReportNodeDisksResponse]
+	probeNodeDisks  *connect.Client[v1.ProbeNodeDisksRequest, v1.ProbeNodeDisksResponse]
+}
+
+// ReportNodeDisks calls ark.v1.NodeDiskProbeService.ReportNodeDisks.
+func (c *nodeDiskProbeServiceClient) ReportNodeDisks(ctx context.Context, req *connect.Request[v1.ReportNodeDisksRequest]) (*connect.Response[v1.ReportNodeDisksResponse], error) {
+	return c.reportNodeDisks.CallUnary(ctx, req)
+}
+
+// ProbeNodeDisks calls ark.v1.NodeDiskProbeService.ProbeNodeDisks.
+func (c *nodeDiskProbeServiceClient) ProbeNodeDisks(ctx context.Context, req *connect.Request[v1.ProbeNodeDisksRequest]) (*connect.Response[v1.ProbeNodeDisksResponse], error) {
+	return c.probeNodeDisks.CallUnary(ctx, req)
+}
+
+// NodeDiskProbeServiceHandler is an implementation of the ark.v1.NodeDiskProbeService service.
+type NodeDiskProbeServiceHandler interface {
+	ReportNodeDisks(context.Context, *connect.Request[v1.ReportNodeDisksRequest]) (*connect.Response[v1.ReportNodeDisksResponse], error)
+	ProbeNodeDisks(context.Context, *connect.Request[v1.ProbeNodeDisksRequest]) (*connect.Response[v1.ProbeNodeDisksResponse], error)
+}
+
+// NewNodeDiskProbeServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewNodeDiskProbeServiceHandler(svc NodeDiskProbeServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	nodeDiskProbeServiceMethods := v1.File_ark_v1_storage_admin_proto.Services().ByName("NodeDiskProbeService").Methods()
+	nodeDiskProbeServiceReportNodeDisksHandler := connect.NewUnaryHandler(
+		NodeDiskProbeServiceReportNodeDisksProcedure,
+		svc.ReportNodeDisks,
+		connect.WithSchema(nodeDiskProbeServiceMethods.ByName("ReportNodeDisks")),
+		connect.WithHandlerOptions(opts...),
+	)
+	nodeDiskProbeServiceProbeNodeDisksHandler := connect.NewUnaryHandler(
+		NodeDiskProbeServiceProbeNodeDisksProcedure,
+		svc.ProbeNodeDisks,
+		connect.WithSchema(nodeDiskProbeServiceMethods.ByName("ProbeNodeDisks")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.NodeDiskProbeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case NodeDiskProbeServiceReportNodeDisksProcedure:
+			nodeDiskProbeServiceReportNodeDisksHandler.ServeHTTP(w, r)
+		case NodeDiskProbeServiceProbeNodeDisksProcedure:
+			nodeDiskProbeServiceProbeNodeDisksHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedNodeDiskProbeServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedNodeDiskProbeServiceHandler struct{}
+
+func (UnimplementedNodeDiskProbeServiceHandler) ReportNodeDisks(context.Context, *connect.Request[v1.ReportNodeDisksRequest]) (*connect.Response[v1.ReportNodeDisksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NodeDiskProbeService.ReportNodeDisks is not implemented"))
+}
+
+func (UnimplementedNodeDiskProbeServiceHandler) ProbeNodeDisks(context.Context, *connect.Request[v1.ProbeNodeDisksRequest]) (*connect.Response[v1.ProbeNodeDisksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.NodeDiskProbeService.ProbeNodeDisks is not implemented"))
 }

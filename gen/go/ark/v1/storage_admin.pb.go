@@ -9,6 +9,7 @@ package arkv1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -877,24 +878,27 @@ func (x *RookCephPoolConfig) GetEnableCephfsRwx() bool {
 }
 
 type NodeDisk struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	NodeName       string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
-	DevPath        string                 `protobuf:"bytes,2,opt,name=dev_path,json=devPath,proto3" json:"dev_path,omitempty"`
-	StableId       string                 `protobuf:"bytes,3,opt,name=stable_id,json=stableId,proto3" json:"stable_id,omitempty"`
-	Wwn            string                 `protobuf:"bytes,4,opt,name=wwn,proto3" json:"wwn,omitempty"`
-	Serial         string                 `protobuf:"bytes,5,opt,name=serial,proto3" json:"serial,omitempty"`
-	Model          string                 `protobuf:"bytes,6,opt,name=model,proto3" json:"model,omitempty"`
-	SizeBytes      uint64                 `protobuf:"varint,7,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
-	Rotational     bool                   `protobuf:"varint,8,opt,name=rotational,proto3" json:"rotational,omitempty"`
-	Transport      DiskTransport          `protobuf:"varint,9,opt,name=transport,proto3,enum=ark.v1.DiskTransport" json:"transport,omitempty"`
-	PartitionCount uint32                 `protobuf:"varint,10,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
-	Filesystem     string                 `protobuf:"bytes,11,opt,name=filesystem,proto3" json:"filesystem,omitempty"`
-	Mountpoint     string                 `protobuf:"bytes,12,opt,name=mountpoint,proto3" json:"mountpoint,omitempty"`
-	Classification DiskClassification     `protobuf:"varint,13,opt,name=classification,proto3,enum=ark.v1.DiskClassification" json:"classification,omitempty"`
-	ClaimedBy      string                 `protobuf:"bytes,14,opt,name=claimed_by,json=claimedBy,proto3" json:"claimed_by,omitempty"`
-	ClaimPhase     DiskClaimPhase         `protobuf:"varint,15,opt,name=claim_phase,json=claimPhase,proto3,enum=ark.v1.DiskClaimPhase" json:"claim_phase,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	NodeName         string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	DevPath          string                 `protobuf:"bytes,2,opt,name=dev_path,json=devPath,proto3" json:"dev_path,omitempty"`
+	StableId         string                 `protobuf:"bytes,3,opt,name=stable_id,json=stableId,proto3" json:"stable_id,omitempty"`
+	Wwn              string                 `protobuf:"bytes,4,opt,name=wwn,proto3" json:"wwn,omitempty"`
+	Serial           string                 `protobuf:"bytes,5,opt,name=serial,proto3" json:"serial,omitempty"`
+	Model            string                 `protobuf:"bytes,6,opt,name=model,proto3" json:"model,omitempty"`
+	SizeBytes        uint64                 `protobuf:"varint,7,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"`
+	Rotational       bool                   `protobuf:"varint,8,opt,name=rotational,proto3" json:"rotational,omitempty"`
+	Transport        DiskTransport          `protobuf:"varint,9,opt,name=transport,proto3,enum=ark.v1.DiskTransport" json:"transport,omitempty"`
+	PartitionCount   uint32                 `protobuf:"varint,10,opt,name=partition_count,json=partitionCount,proto3" json:"partition_count,omitempty"`
+	Filesystem       string                 `protobuf:"bytes,11,opt,name=filesystem,proto3" json:"filesystem,omitempty"`
+	Mountpoint       string                 `protobuf:"bytes,12,opt,name=mountpoint,proto3" json:"mountpoint,omitempty"`
+	Classification   DiskClassification     `protobuf:"varint,13,opt,name=classification,proto3,enum=ark.v1.DiskClassification" json:"classification,omitempty"`
+	ClaimedBy        string                 `protobuf:"bytes,14,opt,name=claimed_by,json=claimedBy,proto3" json:"claimed_by,omitempty"`
+	ClaimPhase       DiskClaimPhase         `protobuf:"varint,15,opt,name=claim_phase,json=claimPhase,proto3,enum=ark.v1.DiskClaimPhase" json:"claim_phase,omitempty"`
+	BusPath          string                 `protobuf:"bytes,16,opt,name=bus_path,json=busPath,proto3" json:"bus_path,omitempty"`
+	ObservedAt       *timestamppb.Timestamp `protobuf:"bytes,17,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	ReportGeneration uint64                 `protobuf:"varint,18,opt,name=report_generation,json=reportGeneration,proto3" json:"report_generation,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *NodeDisk) Reset() {
@@ -1030,6 +1034,27 @@ func (x *NodeDisk) GetClaimPhase() DiskClaimPhase {
 		return x.ClaimPhase
 	}
 	return DiskClaimPhase_DISK_CLAIM_PHASE_UNSPECIFIED
+}
+
+func (x *NodeDisk) GetBusPath() string {
+	if x != nil {
+		return x.BusPath
+	}
+	return ""
+}
+
+func (x *NodeDisk) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *NodeDisk) GetReportGeneration() uint64 {
+	if x != nil {
+		return x.ReportGeneration
+	}
+	return 0
 }
 
 type ListStorageBackendsRequest struct {
@@ -1531,7 +1556,6 @@ func (x *UpdateStoragePoolResponse) GetReceipt() *MutationReceipt {
 type DeleteStoragePoolRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Force         bool                   `protobuf:"varint,2,opt,name=force,proto3" json:"force,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1571,13 +1595,6 @@ func (x *DeleteStoragePoolRequest) GetName() string {
 		return x.Name
 	}
 	return ""
-}
-
-func (x *DeleteStoragePoolRequest) GetForce() bool {
-	if x != nil {
-		return x.Force
-	}
-	return false
 }
 
 type DeleteStoragePoolResponse struct {
@@ -1929,15 +1946,16 @@ func (x *ListNodeDisksResponse) GetSingleNodeCluster() bool {
 }
 
 type ProvisionNodeDiskRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	NodeName      string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
-	DevPath       string                 `protobuf:"bytes,2,opt,name=dev_path,json=devPath,proto3" json:"dev_path,omitempty"`
-	StableId      string                 `protobuf:"bytes,3,opt,name=stable_id,json=stableId,proto3" json:"stable_id,omitempty"`
-	Target        HciProvisionTarget     `protobuf:"varint,4,opt,name=target,proto3,enum=ark.v1.HciProvisionTarget" json:"target,omitempty"`
-	PoolName      string                 `protobuf:"bytes,5,opt,name=pool_name,json=poolName,proto3" json:"pool_name,omitempty"`
-	SetDefault    bool                   `protobuf:"varint,6,opt,name=set_default,json=setDefault,proto3" json:"set_default,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	NodeName          string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	DevPath           string                 `protobuf:"bytes,2,opt,name=dev_path,json=devPath,proto3" json:"dev_path,omitempty"`
+	StableId          string                 `protobuf:"bytes,3,opt,name=stable_id,json=stableId,proto3" json:"stable_id,omitempty"`
+	Target            HciProvisionTarget     `protobuf:"varint,4,opt,name=target,proto3,enum=ark.v1.HciProvisionTarget" json:"target,omitempty"`
+	PoolName          string                 `protobuf:"bytes,5,opt,name=pool_name,json=poolName,proto3" json:"pool_name,omitempty"`
+	SetDefault        bool                   `protobuf:"varint,6,opt,name=set_default,json=setDefault,proto3" json:"set_default,omitempty"`
+	ExpectedSizeBytes uint64                 `protobuf:"varint,7,opt,name=expected_size_bytes,json=expectedSizeBytes,proto3" json:"expected_size_bytes,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ProvisionNodeDiskRequest) Reset() {
@@ -2012,6 +2030,125 @@ func (x *ProvisionNodeDiskRequest) GetSetDefault() bool {
 	return false
 }
 
+func (x *ProvisionNodeDiskRequest) GetExpectedSizeBytes() uint64 {
+	if x != nil {
+		return x.ExpectedSizeBytes
+	}
+	return 0
+}
+
+type WatchNodeDisksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	NodeName      string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchNodeDisksRequest) Reset() {
+	*x = WatchNodeDisksRequest{}
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchNodeDisksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchNodeDisksRequest) ProtoMessage() {}
+
+func (x *WatchNodeDisksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchNodeDisksRequest.ProtoReflect.Descriptor instead.
+func (*WatchNodeDisksRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *WatchNodeDisksRequest) GetNodeName() string {
+	if x != nil {
+		return x.NodeName
+	}
+	return ""
+}
+
+type WatchNodeDisksResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EventType     WatchEventType         `protobuf:"varint,1,opt,name=event_type,json=eventType,proto3,enum=ark.v1.WatchEventType" json:"event_type,omitempty"`
+	NodeName      string                 `protobuf:"bytes,2,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	StableId      string                 `protobuf:"bytes,3,opt,name=stable_id,json=stableId,proto3" json:"stable_id,omitempty"`
+	Disk          *NodeDisk              `protobuf:"bytes,4,opt,name=disk,proto3" json:"disk,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchNodeDisksResponse) Reset() {
+	*x = WatchNodeDisksResponse{}
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchNodeDisksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchNodeDisksResponse) ProtoMessage() {}
+
+func (x *WatchNodeDisksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchNodeDisksResponse.ProtoReflect.Descriptor instead.
+func (*WatchNodeDisksResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *WatchNodeDisksResponse) GetEventType() WatchEventType {
+	if x != nil {
+		return x.EventType
+	}
+	return WatchEventType_WATCH_EVENT_TYPE_UNSPECIFIED
+}
+
+func (x *WatchNodeDisksResponse) GetNodeName() string {
+	if x != nil {
+		return x.NodeName
+	}
+	return ""
+}
+
+func (x *WatchNodeDisksResponse) GetStableId() string {
+	if x != nil {
+		return x.StableId
+	}
+	return ""
+}
+
+func (x *WatchNodeDisksResponse) GetDisk() *NodeDisk {
+	if x != nil {
+		return x.Disk
+	}
+	return nil
+}
+
 type ProvisionNodeDiskResponse struct {
 	state                 protoimpl.MessageState `protogen:"open.v1"`
 	Disk                  *NodeDisk              `protobuf:"bytes,1,opt,name=disk,proto3" json:"disk,omitempty"`
@@ -2027,7 +2164,7 @@ type ProvisionNodeDiskResponse struct {
 
 func (x *ProvisionNodeDiskResponse) Reset() {
 	*x = ProvisionNodeDiskResponse{}
-	mi := &file_ark_v1_storage_admin_proto_msgTypes[25]
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2039,7 +2176,7 @@ func (x *ProvisionNodeDiskResponse) String() string {
 func (*ProvisionNodeDiskResponse) ProtoMessage() {}
 
 func (x *ProvisionNodeDiskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_storage_admin_proto_msgTypes[25]
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2052,7 +2189,7 @@ func (x *ProvisionNodeDiskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProvisionNodeDiskResponse.ProtoReflect.Descriptor instead.
 func (*ProvisionNodeDiskResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{25}
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ProvisionNodeDiskResponse) GetDisk() *NodeDisk {
@@ -2104,11 +2241,235 @@ func (x *ProvisionNodeDiskResponse) GetReceipt() *MutationReceipt {
 	return nil
 }
 
+type ReportNodeDisksRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	NodeName         string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	ReportGeneration uint64                 `protobuf:"varint,2,opt,name=report_generation,json=reportGeneration,proto3" json:"report_generation,omitempty"`
+	ObservedAt       *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	Disks            []*NodeDisk            `protobuf:"bytes,4,rep,name=disks,proto3" json:"disks,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReportNodeDisksRequest) Reset() {
+	*x = ReportNodeDisksRequest{}
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportNodeDisksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportNodeDisksRequest) ProtoMessage() {}
+
+func (x *ReportNodeDisksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportNodeDisksRequest.ProtoReflect.Descriptor instead.
+func (*ReportNodeDisksRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ReportNodeDisksRequest) GetNodeName() string {
+	if x != nil {
+		return x.NodeName
+	}
+	return ""
+}
+
+func (x *ReportNodeDisksRequest) GetReportGeneration() uint64 {
+	if x != nil {
+		return x.ReportGeneration
+	}
+	return 0
+}
+
+func (x *ReportNodeDisksRequest) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *ReportNodeDisksRequest) GetDisks() []*NodeDisk {
+	if x != nil {
+		return x.Disks
+	}
+	return nil
+}
+
+type ReportNodeDisksResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Accepted           bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	AcceptedGeneration uint64                 `protobuf:"varint,2,opt,name=accepted_generation,json=acceptedGeneration,proto3" json:"accepted_generation,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ReportNodeDisksResponse) Reset() {
+	*x = ReportNodeDisksResponse{}
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportNodeDisksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportNodeDisksResponse) ProtoMessage() {}
+
+func (x *ReportNodeDisksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportNodeDisksResponse.ProtoReflect.Descriptor instead.
+func (*ReportNodeDisksResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ReportNodeDisksResponse) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+func (x *ReportNodeDisksResponse) GetAcceptedGeneration() uint64 {
+	if x != nil {
+		return x.AcceptedGeneration
+	}
+	return 0
+}
+
+type ProbeNodeDisksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProbeNodeDisksRequest) Reset() {
+	*x = ProbeNodeDisksRequest{}
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProbeNodeDisksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProbeNodeDisksRequest) ProtoMessage() {}
+
+func (x *ProbeNodeDisksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProbeNodeDisksRequest.ProtoReflect.Descriptor instead.
+func (*ProbeNodeDisksRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{30}
+}
+
+type ProbeNodeDisksResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	NodeName         string                 `protobuf:"bytes,1,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	ReportGeneration uint64                 `protobuf:"varint,2,opt,name=report_generation,json=reportGeneration,proto3" json:"report_generation,omitempty"`
+	ObservedAt       *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	Disks            []*NodeDisk            `protobuf:"bytes,4,rep,name=disks,proto3" json:"disks,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ProbeNodeDisksResponse) Reset() {
+	*x = ProbeNodeDisksResponse{}
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProbeNodeDisksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProbeNodeDisksResponse) ProtoMessage() {}
+
+func (x *ProbeNodeDisksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_storage_admin_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProbeNodeDisksResponse.ProtoReflect.Descriptor instead.
+func (*ProbeNodeDisksResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_storage_admin_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ProbeNodeDisksResponse) GetNodeName() string {
+	if x != nil {
+		return x.NodeName
+	}
+	return ""
+}
+
+func (x *ProbeNodeDisksResponse) GetReportGeneration() uint64 {
+	if x != nil {
+		return x.ReportGeneration
+	}
+	return 0
+}
+
+func (x *ProbeNodeDisksResponse) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *ProbeNodeDisksResponse) GetDisks() []*NodeDisk {
+	if x != nil {
+		return x.Disks
+	}
+	return nil
+}
+
 var File_ark_v1_storage_admin_proto protoreflect.FileDescriptor
 
 const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\n" +
-	"\x1aark/v1/storage_admin.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\x1a\x14ark/v1/storage.proto\">\n" +
+	"\x1aark/v1/storage_admin.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\x1a\x14ark/v1/storage.proto\x1a\x1fgoogle/protobuf/timestamp.proto\">\n" +
 	"\x12LocalPathNodeEntry\x12\x12\n" +
 	"\x04node\x18\x01 \x01(\tR\x04node\x12\x14\n" +
 	"\x05paths\x18\x02 \x03(\tR\x05paths\"\xbe\x04\n" +
@@ -2155,7 +2516,7 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\rdisk_selector\x18\x03 \x01(\tR\fdiskSelector\"c\n" +
 	"\x12RookCephPoolConfig\x12!\n" +
 	"\freplica_size\x18\x01 \x01(\rR\vreplicaSize\x12*\n" +
-	"\x11enable_cephfs_rwx\x18\x02 \x01(\bR\x0fenableCephfsRwx\"\x98\x04\n" +
+	"\x11enable_cephfs_rwx\x18\x02 \x01(\bR\x0fenableCephfsRwx\"\x9d\x05\n" +
 	"\bNodeDisk\x12\x1b\n" +
 	"\tnode_name\x18\x01 \x01(\tR\bnodeName\x12\x19\n" +
 	"\bdev_path\x18\x02 \x01(\tR\adevPath\x12\x1b\n" +
@@ -2181,7 +2542,11 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\n" +
 	"claimed_by\x18\x0e \x01(\tR\tclaimedBy\x127\n" +
 	"\vclaim_phase\x18\x0f \x01(\x0e2\x16.ark.v1.DiskClaimPhaseR\n" +
-	"claimPhase\"\x1c\n" +
+	"claimPhase\x12\x19\n" +
+	"\bbus_path\x18\x10 \x01(\tR\abusPath\x12;\n" +
+	"\vobserved_at\x18\x11 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12+\n" +
+	"\x11report_generation\x18\x12 \x01(\x04R\x10reportGeneration\"\x1c\n" +
 	"\x1aListStorageBackendsRequest\"\xf0\x01\n" +
 	"\x1bListStorageBackendsResponse\x122\n" +
 	"\bbackends\x18\x01 \x03(\v2\x16.ark.v1.StorageBackendR\bbackends\x12)\n" +
@@ -2219,10 +2584,9 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\x19UpdateStoragePoolResponse\x12'\n" +
 	"\x04pool\x18\x01 \x01(\v2\x13.ark.v1.StoragePoolR\x04pool\x120\n" +
 	"\abackend\x18\x02 \x01(\v2\x16.ark.v1.StorageBackendR\abackend\x121\n" +
-	"\areceipt\x18\x03 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"D\n" +
+	"\areceipt\x18\x03 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\";\n" +
 	"\x18DeleteStoragePoolRequest\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05force\x18\x02 \x01(\bR\x05force\"N\n" +
+	"\x04name\x18\x01 \x01(\tR\x04nameJ\x04\b\x02\x10\x03R\x05force\"N\n" +
 	"\x19DeleteStoragePoolResponse\x121\n" +
 	"\areceipt\x18\x01 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"2\n" +
 	"\x1cSetDefaultStoragePoolRequest\x12\x12\n" +
@@ -2242,7 +2606,7 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\x15ListNodeDisksResponse\x12&\n" +
 	"\x05disks\x18\x01 \x03(\v2\x10.ark.v1.NodeDiskR\x05disks\x12B\n" +
 	"\x1etalos_in_cluster_api_available\x18\x02 \x01(\bR\x1atalosInClusterApiAvailable\x12.\n" +
-	"\x13single_node_cluster\x18\x03 \x01(\bR\x11singleNodeCluster\"\xe1\x01\n" +
+	"\x13single_node_cluster\x18\x03 \x01(\bR\x11singleNodeCluster\"\x91\x02\n" +
 	"\x18ProvisionNodeDiskRequest\x12\x1b\n" +
 	"\tnode_name\x18\x01 \x01(\tR\bnodeName\x12\x19\n" +
 	"\bdev_path\x18\x02 \x01(\tR\adevPath\x12\x1b\n" +
@@ -2250,7 +2614,16 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\x06target\x18\x04 \x01(\x0e2\x1a.ark.v1.HciProvisionTargetR\x06target\x12\x1b\n" +
 	"\tpool_name\x18\x05 \x01(\tR\bpoolName\x12\x1f\n" +
 	"\vset_default\x18\x06 \x01(\bR\n" +
-	"setDefault\"\xee\x02\n" +
+	"setDefault\x12.\n" +
+	"\x13expected_size_bytes\x18\a \x01(\x04R\x11expectedSizeBytes\"4\n" +
+	"\x15WatchNodeDisksRequest\x12\x1b\n" +
+	"\tnode_name\x18\x01 \x01(\tR\bnodeName\"\xaf\x01\n" +
+	"\x16WatchNodeDisksResponse\x125\n" +
+	"\n" +
+	"event_type\x18\x01 \x01(\x0e2\x16.ark.v1.WatchEventTypeR\teventType\x12\x1b\n" +
+	"\tnode_name\x18\x02 \x01(\tR\bnodeName\x12\x1b\n" +
+	"\tstable_id\x18\x03 \x01(\tR\bstableId\x12$\n" +
+	"\x04disk\x18\x04 \x01(\v2\x10.ark.v1.NodeDiskR\x04disk\"\xee\x02\n" +
 	"\x19ProvisionNodeDiskResponse\x12$\n" +
 	"\x04disk\x18\x01 \x01(\v2\x10.ark.v1.NodeDiskR\x04disk\x120\n" +
 	"\abackend\x18\x02 \x01(\v2\x16.ark.v1.StorageBackendR\abackend\x12'\n" +
@@ -2258,7 +2631,23 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\x13talos_patch_applied\x18\x04 \x01(\bR\x11talosPatchApplied\x125\n" +
 	"\x17guided_talos_patch_yaml\x18\x05 \x01(\tR\x14guidedTalosPatchYaml\x126\n" +
 	"\x17guided_talosctl_command\x18\x06 \x01(\tR\x15guidedTalosctlCommand\x121\n" +
-	"\areceipt\x18\a \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt*\xe4\x01\n" +
+	"\areceipt\x18\a \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\xc7\x01\n" +
+	"\x16ReportNodeDisksRequest\x12\x1b\n" +
+	"\tnode_name\x18\x01 \x01(\tR\bnodeName\x12+\n" +
+	"\x11report_generation\x18\x02 \x01(\x04R\x10reportGeneration\x12;\n" +
+	"\vobserved_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12&\n" +
+	"\x05disks\x18\x04 \x03(\v2\x10.ark.v1.NodeDiskR\x05disks\"f\n" +
+	"\x17ReportNodeDisksResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\x12/\n" +
+	"\x13accepted_generation\x18\x02 \x01(\x04R\x12acceptedGeneration\"\x17\n" +
+	"\x15ProbeNodeDisksRequest\"\xc7\x01\n" +
+	"\x16ProbeNodeDisksResponse\x12\x1b\n" +
+	"\tnode_name\x18\x01 \x01(\tR\bnodeName\x12+\n" +
+	"\x11report_generation\x18\x02 \x01(\x04R\x10reportGeneration\x12;\n" +
+	"\vobserved_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12&\n" +
+	"\x05disks\x18\x04 \x03(\v2\x10.ark.v1.NodeDiskR\x05disks*\xe4\x01\n" +
 	"\x12StorageBackendKind\x12$\n" +
 	" STORAGE_BACKEND_KIND_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fSTORAGE_BACKEND_KIND_LOCAL_PATH\x10\x01\x12\x1c\n" +
@@ -2297,7 +2686,7 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"%DISK_CLAIM_PHASE_AWAITING_TALOS_MOUNT\x10\x02\x12!\n" +
 	"\x1dDISK_CLAIM_PHASE_PROVISIONING\x10\x03\x12\x1a\n" +
 	"\x16DISK_CLAIM_PHASE_READY\x10\x04\x12\x1d\n" +
-	"\x19DISK_CLAIM_PHASE_DEGRADED\x10\x052\xe5\x06\n" +
+	"\x19DISK_CLAIM_PHASE_DEGRADED\x10\x052\xb8\a\n" +
 	"\x13StorageAdminService\x12^\n" +
 	"\x13ListStorageBackends\x12\".ark.v1.ListStorageBackendsRequest\x1a#.ark.v1.ListStorageBackendsResponse\x12m\n" +
 	"\x18SetStorageBackendEnabled\x12'.ark.v1.SetStorageBackendEnabledRequest\x1a(.ark.v1.SetStorageBackendEnabledResponse\x12X\n" +
@@ -2306,8 +2695,12 @@ const file_ark_v1_storage_admin_proto_rawDesc = "" +
 	"\x11DeleteStoragePool\x12 .ark.v1.DeleteStoragePoolRequest\x1a!.ark.v1.DeleteStoragePoolResponse\x12d\n" +
 	"\x15SetDefaultStoragePool\x12$.ark.v1.SetDefaultStoragePoolRequest\x1a%.ark.v1.SetDefaultStoragePoolResponse\x12c\n" +
 	"\x14WatchStorageBackends\x12#.ark.v1.WatchStorageBackendsRequest\x1a$.ark.v1.WatchStorageBackendsResponse0\x01\x12L\n" +
-	"\rListNodeDisks\x12\x1c.ark.v1.ListNodeDisksRequest\x1a\x1d.ark.v1.ListNodeDisksResponse\x12X\n" +
-	"\x11ProvisionNodeDisk\x12 .ark.v1.ProvisionNodeDiskRequest\x1a!.ark.v1.ProvisionNodeDiskResponseB\x8f\x01\n" +
+	"\rListNodeDisks\x12\x1c.ark.v1.ListNodeDisksRequest\x1a\x1d.ark.v1.ListNodeDisksResponse\x12Q\n" +
+	"\x0eWatchNodeDisks\x12\x1d.ark.v1.WatchNodeDisksRequest\x1a\x1e.ark.v1.WatchNodeDisksResponse0\x01\x12X\n" +
+	"\x11ProvisionNodeDisk\x12 .ark.v1.ProvisionNodeDiskRequest\x1a!.ark.v1.ProvisionNodeDiskResponse2\xbb\x01\n" +
+	"\x14NodeDiskProbeService\x12R\n" +
+	"\x0fReportNodeDisks\x12\x1e.ark.v1.ReportNodeDisksRequest\x1a\x1f.ark.v1.ReportNodeDisksResponse\x12O\n" +
+	"\x0eProbeNodeDisks\x12\x1d.ark.v1.ProbeNodeDisksRequest\x1a\x1e.ark.v1.ProbeNodeDisksResponseB\x8f\x01\n" +
 	"\n" +
 	"com.ark.v1B\x11StorageAdminProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 
@@ -2324,7 +2717,7 @@ func file_ark_v1_storage_admin_proto_rawDescGZIP() []byte {
 }
 
 var file_ark_v1_storage_admin_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_ark_v1_storage_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_ark_v1_storage_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_ark_v1_storage_admin_proto_goTypes = []any{
 	(StorageBackendKind)(0),                  // 0: ark.v1.StorageBackendKind
 	(StorageBackendStatus)(0),                // 1: ark.v1.StorageBackendStatus
@@ -2357,10 +2750,17 @@ var file_ark_v1_storage_admin_proto_goTypes = []any{
 	(*ListNodeDisksRequest)(nil),             // 28: ark.v1.ListNodeDisksRequest
 	(*ListNodeDisksResponse)(nil),            // 29: ark.v1.ListNodeDisksResponse
 	(*ProvisionNodeDiskRequest)(nil),         // 30: ark.v1.ProvisionNodeDiskRequest
-	(*ProvisionNodeDiskResponse)(nil),        // 31: ark.v1.ProvisionNodeDiskResponse
-	(*StoragePool)(nil),                      // 32: ark.v1.StoragePool
-	(*MutationReceipt)(nil),                  // 33: ark.v1.MutationReceipt
-	(WatchEventType)(0),                      // 34: ark.v1.WatchEventType
+	(*WatchNodeDisksRequest)(nil),            // 31: ark.v1.WatchNodeDisksRequest
+	(*WatchNodeDisksResponse)(nil),           // 32: ark.v1.WatchNodeDisksResponse
+	(*ProvisionNodeDiskResponse)(nil),        // 33: ark.v1.ProvisionNodeDiskResponse
+	(*ReportNodeDisksRequest)(nil),           // 34: ark.v1.ReportNodeDisksRequest
+	(*ReportNodeDisksResponse)(nil),          // 35: ark.v1.ReportNodeDisksResponse
+	(*ProbeNodeDisksRequest)(nil),            // 36: ark.v1.ProbeNodeDisksRequest
+	(*ProbeNodeDisksResponse)(nil),           // 37: ark.v1.ProbeNodeDisksResponse
+	(*timestamppb.Timestamp)(nil),            // 38: google.protobuf.Timestamp
+	(*StoragePool)(nil),                      // 39: ark.v1.StoragePool
+	(*MutationReceipt)(nil),                  // 40: ark.v1.MutationReceipt
+	(WatchEventType)(0),                      // 41: ark.v1.WatchEventType
 }
 var file_ark_v1_storage_admin_proto_depIdxs = []int32{
 	0,  // 0: ark.v1.StorageBackend.kind:type_name -> ark.v1.StorageBackendKind
@@ -2370,59 +2770,72 @@ var file_ark_v1_storage_admin_proto_depIdxs = []int32{
 	3,  // 4: ark.v1.NodeDisk.transport:type_name -> ark.v1.DiskTransport
 	2,  // 5: ark.v1.NodeDisk.classification:type_name -> ark.v1.DiskClassification
 	5,  // 6: ark.v1.NodeDisk.claim_phase:type_name -> ark.v1.DiskClaimPhase
-	7,  // 7: ark.v1.ListStorageBackendsResponse.backends:type_name -> ark.v1.StorageBackend
-	32, // 8: ark.v1.ListStorageBackendsResponse.pools:type_name -> ark.v1.StoragePool
-	7,  // 9: ark.v1.SetStorageBackendEnabledResponse.backend:type_name -> ark.v1.StorageBackend
-	33, // 10: ark.v1.SetStorageBackendEnabledResponse.receipt:type_name -> ark.v1.MutationReceipt
-	0,  // 11: ark.v1.CreateStoragePoolRequest.backend_kind:type_name -> ark.v1.StorageBackendKind
-	8,  // 12: ark.v1.CreateStoragePoolRequest.nfs:type_name -> ark.v1.NfsPoolConfig
-	9,  // 13: ark.v1.CreateStoragePoolRequest.iscsi:type_name -> ark.v1.IscsiPoolConfig
-	10, // 14: ark.v1.CreateStoragePoolRequest.local_path:type_name -> ark.v1.LocalPathPoolConfig
-	11, // 15: ark.v1.CreateStoragePoolRequest.longhorn:type_name -> ark.v1.LonghornPoolConfig
-	12, // 16: ark.v1.CreateStoragePoolRequest.rook_ceph:type_name -> ark.v1.RookCephPoolConfig
-	32, // 17: ark.v1.CreateStoragePoolResponse.pool:type_name -> ark.v1.StoragePool
-	7,  // 18: ark.v1.CreateStoragePoolResponse.backend:type_name -> ark.v1.StorageBackend
-	33, // 19: ark.v1.CreateStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
-	10, // 20: ark.v1.UpdateStoragePoolRequest.local_path:type_name -> ark.v1.LocalPathPoolConfig
-	8,  // 21: ark.v1.UpdateStoragePoolRequest.nfs:type_name -> ark.v1.NfsPoolConfig
-	32, // 22: ark.v1.UpdateStoragePoolResponse.pool:type_name -> ark.v1.StoragePool
-	7,  // 23: ark.v1.UpdateStoragePoolResponse.backend:type_name -> ark.v1.StorageBackend
-	33, // 24: ark.v1.UpdateStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
-	33, // 25: ark.v1.DeleteStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
-	32, // 26: ark.v1.SetDefaultStoragePoolResponse.default_pool:type_name -> ark.v1.StoragePool
-	33, // 27: ark.v1.SetDefaultStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
-	34, // 28: ark.v1.WatchStorageBackendsResponse.event_type:type_name -> ark.v1.WatchEventType
-	7,  // 29: ark.v1.WatchStorageBackendsResponse.backend:type_name -> ark.v1.StorageBackend
-	32, // 30: ark.v1.WatchStorageBackendsResponse.pool:type_name -> ark.v1.StoragePool
-	13, // 31: ark.v1.ListNodeDisksResponse.disks:type_name -> ark.v1.NodeDisk
-	4,  // 32: ark.v1.ProvisionNodeDiskRequest.target:type_name -> ark.v1.HciProvisionTarget
-	13, // 33: ark.v1.ProvisionNodeDiskResponse.disk:type_name -> ark.v1.NodeDisk
-	7,  // 34: ark.v1.ProvisionNodeDiskResponse.backend:type_name -> ark.v1.StorageBackend
-	32, // 35: ark.v1.ProvisionNodeDiskResponse.pool:type_name -> ark.v1.StoragePool
-	33, // 36: ark.v1.ProvisionNodeDiskResponse.receipt:type_name -> ark.v1.MutationReceipt
-	14, // 37: ark.v1.StorageAdminService.ListStorageBackends:input_type -> ark.v1.ListStorageBackendsRequest
-	16, // 38: ark.v1.StorageAdminService.SetStorageBackendEnabled:input_type -> ark.v1.SetStorageBackendEnabledRequest
-	18, // 39: ark.v1.StorageAdminService.CreateStoragePool:input_type -> ark.v1.CreateStoragePoolRequest
-	20, // 40: ark.v1.StorageAdminService.UpdateStoragePool:input_type -> ark.v1.UpdateStoragePoolRequest
-	22, // 41: ark.v1.StorageAdminService.DeleteStoragePool:input_type -> ark.v1.DeleteStoragePoolRequest
-	24, // 42: ark.v1.StorageAdminService.SetDefaultStoragePool:input_type -> ark.v1.SetDefaultStoragePoolRequest
-	26, // 43: ark.v1.StorageAdminService.WatchStorageBackends:input_type -> ark.v1.WatchStorageBackendsRequest
-	28, // 44: ark.v1.StorageAdminService.ListNodeDisks:input_type -> ark.v1.ListNodeDisksRequest
-	30, // 45: ark.v1.StorageAdminService.ProvisionNodeDisk:input_type -> ark.v1.ProvisionNodeDiskRequest
-	15, // 46: ark.v1.StorageAdminService.ListStorageBackends:output_type -> ark.v1.ListStorageBackendsResponse
-	17, // 47: ark.v1.StorageAdminService.SetStorageBackendEnabled:output_type -> ark.v1.SetStorageBackendEnabledResponse
-	19, // 48: ark.v1.StorageAdminService.CreateStoragePool:output_type -> ark.v1.CreateStoragePoolResponse
-	21, // 49: ark.v1.StorageAdminService.UpdateStoragePool:output_type -> ark.v1.UpdateStoragePoolResponse
-	23, // 50: ark.v1.StorageAdminService.DeleteStoragePool:output_type -> ark.v1.DeleteStoragePoolResponse
-	25, // 51: ark.v1.StorageAdminService.SetDefaultStoragePool:output_type -> ark.v1.SetDefaultStoragePoolResponse
-	27, // 52: ark.v1.StorageAdminService.WatchStorageBackends:output_type -> ark.v1.WatchStorageBackendsResponse
-	29, // 53: ark.v1.StorageAdminService.ListNodeDisks:output_type -> ark.v1.ListNodeDisksResponse
-	31, // 54: ark.v1.StorageAdminService.ProvisionNodeDisk:output_type -> ark.v1.ProvisionNodeDiskResponse
-	46, // [46:55] is the sub-list for method output_type
-	37, // [37:46] is the sub-list for method input_type
-	37, // [37:37] is the sub-list for extension type_name
-	37, // [37:37] is the sub-list for extension extendee
-	0,  // [0:37] is the sub-list for field type_name
+	38, // 7: ark.v1.NodeDisk.observed_at:type_name -> google.protobuf.Timestamp
+	7,  // 8: ark.v1.ListStorageBackendsResponse.backends:type_name -> ark.v1.StorageBackend
+	39, // 9: ark.v1.ListStorageBackendsResponse.pools:type_name -> ark.v1.StoragePool
+	7,  // 10: ark.v1.SetStorageBackendEnabledResponse.backend:type_name -> ark.v1.StorageBackend
+	40, // 11: ark.v1.SetStorageBackendEnabledResponse.receipt:type_name -> ark.v1.MutationReceipt
+	0,  // 12: ark.v1.CreateStoragePoolRequest.backend_kind:type_name -> ark.v1.StorageBackendKind
+	8,  // 13: ark.v1.CreateStoragePoolRequest.nfs:type_name -> ark.v1.NfsPoolConfig
+	9,  // 14: ark.v1.CreateStoragePoolRequest.iscsi:type_name -> ark.v1.IscsiPoolConfig
+	10, // 15: ark.v1.CreateStoragePoolRequest.local_path:type_name -> ark.v1.LocalPathPoolConfig
+	11, // 16: ark.v1.CreateStoragePoolRequest.longhorn:type_name -> ark.v1.LonghornPoolConfig
+	12, // 17: ark.v1.CreateStoragePoolRequest.rook_ceph:type_name -> ark.v1.RookCephPoolConfig
+	39, // 18: ark.v1.CreateStoragePoolResponse.pool:type_name -> ark.v1.StoragePool
+	7,  // 19: ark.v1.CreateStoragePoolResponse.backend:type_name -> ark.v1.StorageBackend
+	40, // 20: ark.v1.CreateStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
+	10, // 21: ark.v1.UpdateStoragePoolRequest.local_path:type_name -> ark.v1.LocalPathPoolConfig
+	8,  // 22: ark.v1.UpdateStoragePoolRequest.nfs:type_name -> ark.v1.NfsPoolConfig
+	39, // 23: ark.v1.UpdateStoragePoolResponse.pool:type_name -> ark.v1.StoragePool
+	7,  // 24: ark.v1.UpdateStoragePoolResponse.backend:type_name -> ark.v1.StorageBackend
+	40, // 25: ark.v1.UpdateStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
+	40, // 26: ark.v1.DeleteStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
+	39, // 27: ark.v1.SetDefaultStoragePoolResponse.default_pool:type_name -> ark.v1.StoragePool
+	40, // 28: ark.v1.SetDefaultStoragePoolResponse.receipt:type_name -> ark.v1.MutationReceipt
+	41, // 29: ark.v1.WatchStorageBackendsResponse.event_type:type_name -> ark.v1.WatchEventType
+	7,  // 30: ark.v1.WatchStorageBackendsResponse.backend:type_name -> ark.v1.StorageBackend
+	39, // 31: ark.v1.WatchStorageBackendsResponse.pool:type_name -> ark.v1.StoragePool
+	13, // 32: ark.v1.ListNodeDisksResponse.disks:type_name -> ark.v1.NodeDisk
+	4,  // 33: ark.v1.ProvisionNodeDiskRequest.target:type_name -> ark.v1.HciProvisionTarget
+	41, // 34: ark.v1.WatchNodeDisksResponse.event_type:type_name -> ark.v1.WatchEventType
+	13, // 35: ark.v1.WatchNodeDisksResponse.disk:type_name -> ark.v1.NodeDisk
+	13, // 36: ark.v1.ProvisionNodeDiskResponse.disk:type_name -> ark.v1.NodeDisk
+	7,  // 37: ark.v1.ProvisionNodeDiskResponse.backend:type_name -> ark.v1.StorageBackend
+	39, // 38: ark.v1.ProvisionNodeDiskResponse.pool:type_name -> ark.v1.StoragePool
+	40, // 39: ark.v1.ProvisionNodeDiskResponse.receipt:type_name -> ark.v1.MutationReceipt
+	38, // 40: ark.v1.ReportNodeDisksRequest.observed_at:type_name -> google.protobuf.Timestamp
+	13, // 41: ark.v1.ReportNodeDisksRequest.disks:type_name -> ark.v1.NodeDisk
+	38, // 42: ark.v1.ProbeNodeDisksResponse.observed_at:type_name -> google.protobuf.Timestamp
+	13, // 43: ark.v1.ProbeNodeDisksResponse.disks:type_name -> ark.v1.NodeDisk
+	14, // 44: ark.v1.StorageAdminService.ListStorageBackends:input_type -> ark.v1.ListStorageBackendsRequest
+	16, // 45: ark.v1.StorageAdminService.SetStorageBackendEnabled:input_type -> ark.v1.SetStorageBackendEnabledRequest
+	18, // 46: ark.v1.StorageAdminService.CreateStoragePool:input_type -> ark.v1.CreateStoragePoolRequest
+	20, // 47: ark.v1.StorageAdminService.UpdateStoragePool:input_type -> ark.v1.UpdateStoragePoolRequest
+	22, // 48: ark.v1.StorageAdminService.DeleteStoragePool:input_type -> ark.v1.DeleteStoragePoolRequest
+	24, // 49: ark.v1.StorageAdminService.SetDefaultStoragePool:input_type -> ark.v1.SetDefaultStoragePoolRequest
+	26, // 50: ark.v1.StorageAdminService.WatchStorageBackends:input_type -> ark.v1.WatchStorageBackendsRequest
+	28, // 51: ark.v1.StorageAdminService.ListNodeDisks:input_type -> ark.v1.ListNodeDisksRequest
+	31, // 52: ark.v1.StorageAdminService.WatchNodeDisks:input_type -> ark.v1.WatchNodeDisksRequest
+	30, // 53: ark.v1.StorageAdminService.ProvisionNodeDisk:input_type -> ark.v1.ProvisionNodeDiskRequest
+	34, // 54: ark.v1.NodeDiskProbeService.ReportNodeDisks:input_type -> ark.v1.ReportNodeDisksRequest
+	36, // 55: ark.v1.NodeDiskProbeService.ProbeNodeDisks:input_type -> ark.v1.ProbeNodeDisksRequest
+	15, // 56: ark.v1.StorageAdminService.ListStorageBackends:output_type -> ark.v1.ListStorageBackendsResponse
+	17, // 57: ark.v1.StorageAdminService.SetStorageBackendEnabled:output_type -> ark.v1.SetStorageBackendEnabledResponse
+	19, // 58: ark.v1.StorageAdminService.CreateStoragePool:output_type -> ark.v1.CreateStoragePoolResponse
+	21, // 59: ark.v1.StorageAdminService.UpdateStoragePool:output_type -> ark.v1.UpdateStoragePoolResponse
+	23, // 60: ark.v1.StorageAdminService.DeleteStoragePool:output_type -> ark.v1.DeleteStoragePoolResponse
+	25, // 61: ark.v1.StorageAdminService.SetDefaultStoragePool:output_type -> ark.v1.SetDefaultStoragePoolResponse
+	27, // 62: ark.v1.StorageAdminService.WatchStorageBackends:output_type -> ark.v1.WatchStorageBackendsResponse
+	29, // 63: ark.v1.StorageAdminService.ListNodeDisks:output_type -> ark.v1.ListNodeDisksResponse
+	32, // 64: ark.v1.StorageAdminService.WatchNodeDisks:output_type -> ark.v1.WatchNodeDisksResponse
+	33, // 65: ark.v1.StorageAdminService.ProvisionNodeDisk:output_type -> ark.v1.ProvisionNodeDiskResponse
+	35, // 66: ark.v1.NodeDiskProbeService.ReportNodeDisks:output_type -> ark.v1.ReportNodeDisksResponse
+	37, // 67: ark.v1.NodeDiskProbeService.ProbeNodeDisks:output_type -> ark.v1.ProbeNodeDisksResponse
+	56, // [56:68] is the sub-list for method output_type
+	44, // [44:56] is the sub-list for method input_type
+	44, // [44:44] is the sub-list for extension type_name
+	44, // [44:44] is the sub-list for extension extendee
+	0,  // [0:44] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_storage_admin_proto_init() }
@@ -2438,9 +2851,9 @@ func file_ark_v1_storage_admin_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_storage_admin_proto_rawDesc), len(file_ark_v1_storage_admin_proto_rawDesc)),
 			NumEnums:      6,
-			NumMessages:   26,
+			NumMessages:   32,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_ark_v1_storage_admin_proto_goTypes,
 		DependencyIndexes: file_ark_v1_storage_admin_proto_depIdxs,

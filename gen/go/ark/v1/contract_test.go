@@ -2,11 +2,14 @@ package arkv1_test
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
 	arkv1 "github.com/ark-cloud-os/ark-proto/gen/go/ark/v1"
 	"github.com/ark-cloud-os/ark-proto/gen/go/ark/v1/arkv1connect"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 type mainNetworkStub struct{}
@@ -196,6 +199,9 @@ func TestAdditivePhase6ImageAndStorageAdminContracts(t *testing.T) {
 		arkv1connect.ImageServiceListImagesProcedure:                      "/ark.v1.ImageService/ListImages",
 		arkv1connect.ImageServiceCreateImageFromUrlProcedure:              "/ark.v1.ImageService/CreateImageFromUrl",
 		arkv1connect.ImageServiceInitImageUploadProcedure:                 "/ark.v1.ImageService/InitImageUpload",
+		arkv1connect.ImageServiceUploadImageChunkProcedure:                "/ark.v1.ImageService/UploadImageChunk",
+		arkv1connect.ImageServiceCompleteImageUploadProcedure:             "/ark.v1.ImageService/CompleteImageUpload",
+		arkv1connect.ImageServiceAbortImageUploadProcedure:                "/ark.v1.ImageService/AbortImageUpload",
 		arkv1connect.ImageServiceRegisterOciImageProcedure:                "/ark.v1.ImageService/RegisterOciImage",
 		arkv1connect.ImageServiceDeleteImageProcedure:                     "/ark.v1.ImageService/DeleteImage",
 		arkv1connect.ImageServiceWatchImagesProcedure:                     "/ark.v1.ImageService/WatchImages",
@@ -207,12 +213,83 @@ func TestAdditivePhase6ImageAndStorageAdminContracts(t *testing.T) {
 		arkv1connect.StorageAdminServiceSetDefaultStoragePoolProcedure:    "/ark.v1.StorageAdminService/SetDefaultStoragePool",
 		arkv1connect.StorageAdminServiceWatchStorageBackendsProcedure:     "/ark.v1.StorageAdminService/WatchStorageBackends",
 		arkv1connect.StorageAdminServiceListNodeDisksProcedure:            "/ark.v1.StorageAdminService/ListNodeDisks",
+		arkv1connect.StorageAdminServiceWatchNodeDisksProcedure:           "/ark.v1.StorageAdminService/WatchNodeDisks",
 		arkv1connect.StorageAdminServiceProvisionNodeDiskProcedure:        "/ark.v1.StorageAdminService/ProvisionNodeDisk",
+		arkv1connect.NodeDiskProbeServiceReportNodeDisksProcedure:         "/ark.v1.NodeDiskProbeService/ReportNodeDisks",
+		arkv1connect.NodeDiskProbeServiceProbeNodeDisksProcedure:          "/ark.v1.NodeDiskProbeService/ProbeNodeDisks",
 	}
 	for got, want := range wantProcedures {
 		if got != want {
 			t.Fatalf("procedure mismatch: got %q, want %q", got, want)
 		}
+	}
+
+	initUploadDesc := (&arkv1.InitImageUploadResponse{}).ProtoReflect().Descriptor()
+	if !initUploadDesc.ReservedRanges().Has(2) || !initUploadDesc.ReservedNames().Has("upload_path") {
+		t.Fatalf("expected InitImageUploadResponse to reserve field 2 and name upload_path")
+	}
+	initUploadResp := &arkv1.InitImageUploadResponse{
+		UploadSessionToken: "sess-1",
+		MaxUploadBytes:     32 << 30,
+		MaxChunkBytes:      4 << 20,
+	}
+	if initUploadResp.GetMaxChunkBytes() != 4<<20 {
+		t.Fatalf("unexpected MaxChunkBytes: %d", initUploadResp.GetMaxChunkBytes())
+	}
+
+	chunkReq := &arkv1.UploadImageChunkRequest{
+		ImageId:            "img-1",
+		UploadSessionToken: "sess-1",
+		SequenceNumber:     0,
+		ByteOffset:         0,
+		Data:               []byte("QFI\xfb"),
+	}
+	completeReq := &arkv1.CompleteImageUploadRequest{
+		ImageId:            "img-1",
+		UploadSessionToken: "sess-1",
+		TotalChunks:        1,
+		TotalBytes:         4,
+		Sha256Checksum:     "sha256:abc",
+	}
+	abortReq := &arkv1.AbortImageUploadRequest{
+		ImageId:            "img-1",
+		UploadSessionToken: "sess-1",
+		Reason:             "cancelled",
+	}
+	if chunkReq.GetImageId() != "img-1" || completeReq.GetTotalChunks() != 1 || abortReq.GetReason() != "cancelled" {
+		t.Fatalf("unexpected chunked upload contract fields")
+	}
+
+	delPoolDesc := (&arkv1.DeleteStoragePoolRequest{}).ProtoReflect().Descriptor()
+	if !delPoolDesc.ReservedRanges().Has(2) || !delPoolDesc.ReservedNames().Has("force") {
+		t.Fatalf("expected DeleteStoragePoolRequest to reserve field 2 and name force")
+	}
+
+	diskWatch := &arkv1.WatchNodeDisksResponse{
+		EventType: arkv1.WatchEventType_WATCH_EVENT_TYPE_UPSERT,
+		NodeName:  "ark-lab-01",
+		StableId:  "wwn-0x5000",
+		Disk: &arkv1.NodeDisk{
+			NodeName:         "ark-lab-01",
+			DevPath:          "/dev/sdb",
+			StableId:         "wwn-0x5000",
+			BusPath:          "/pci0000:00/virtio2",
+			ObservedAt:       timestamppb.Now(),
+			ReportGeneration: 7,
+		},
+	}
+	provReq := &arkv1.ProvisionNodeDiskRequest{
+		NodeName:          "ark-lab-01",
+		DevPath:           "/dev/sdb",
+		StableId:          "wwn-0x5000",
+		Target:            arkv1.HciProvisionTarget_HCI_PROVISION_TARGET_LONGHORN,
+		ExpectedSizeBytes: 20 << 30,
+	}
+	if diskWatch.GetDisk().GetBusPath() == "" || diskWatch.GetDisk().GetObservedAt() == nil || diskWatch.GetDisk().GetReportGeneration() != 7 {
+		t.Fatalf("unexpected NodeDisk metadata: %+v", diskWatch.GetDisk())
+	}
+	if provReq.GetStableId() != "wwn-0x5000" || provReq.GetExpectedSizeBytes() != 20<<30 {
+		t.Fatalf("unexpected ProvisionNodeDiskRequest fields: %+v", provReq)
 	}
 
 	wlSpec := &arkv1.WorkloadSpec{
@@ -221,18 +298,41 @@ func TestAdditivePhase6ImageAndStorageAdminContracts(t *testing.T) {
 		ImageId:         "img-ubuntu-2404",
 		BootDiskGib:     20,
 		BootStoragePool: "nfs-nas",
-		CloudInit: &arkv1.CloudInitConfig{
+		CloudInit: &arkv1.CloudInitReference{
+			Username:           "ubuntu",
+			SshAuthorizedKeys:  []string{"ssh-ed25519 AAAA"},
+			SecretName:         "vm-01-cloudinit-v1",
+			PasswordConfigured: true,
+		},
+	}
+	createWlReq := &arkv1.CreateWorkloadRequest{
+		TenantId: "prod-core",
+		Name:     "vm-01",
+		Kind:     arkv1.WorkloadKind_WORKLOAD_KIND_VM,
+		Spec:     wlSpec,
+		CloudInitInput: &arkv1.CloudInitInput{
 			Username:          "ubuntu",
 			Password:          "secret-input",
 			SshAuthorizedKeys: []string{"ssh-ed25519 AAAA"},
-			SecretName:        "vm-01-cloudinit",
+		},
+	}
+	updateWlReq := &arkv1.UpdateWorkloadRequest{
+		TenantId: "prod-core",
+		Id:       "vm-01",
+		Spec:     wlSpec,
+		CloudInitInput: &arkv1.CloudInitInput{
+			Username: "ubuntu",
+			Password: "secret-rotated",
 		},
 	}
 	if wlSpec.GetImageId() != "img-ubuntu-2404" || wlSpec.GetBootDiskGib() != 20 || wlSpec.GetBootStoragePool() != "nfs-nas" {
 		t.Fatalf("unexpected WorkloadSpec Phase 6 fields: %+v", wlSpec)
 	}
-	if wlSpec.GetCloudInit().GetUsername() != "ubuntu" || wlSpec.GetCloudInit().GetSecretName() != "vm-01-cloudinit" {
-		t.Fatalf("unexpected CloudInitConfig fields: %+v", wlSpec.GetCloudInit())
+	if wlSpec.GetCloudInit().GetUsername() != "ubuntu" || wlSpec.GetCloudInit().GetSecretName() != "vm-01-cloudinit-v1" || !wlSpec.GetCloudInit().GetPasswordConfigured() {
+		t.Fatalf("unexpected CloudInitReference fields: %+v", wlSpec.GetCloudInit())
+	}
+	if createWlReq.GetCloudInitInput().GetPassword() != "secret-input" || updateWlReq.GetCloudInitInput().GetPassword() != "secret-rotated" {
+		t.Fatalf("unexpected CloudInitInput on workload requests")
 	}
 
 	pool := &arkv1.StoragePool{
@@ -245,8 +345,9 @@ func TestAdditivePhase6ImageAndStorageAdminContracts(t *testing.T) {
 		ReclaimPolicy:     "Delete",
 		VolumeBindingMode: "Immediate",
 		Parameters:        map[string]string{"server": "192.168.100.50", "share": "/mnt/tank/k8s"},
+		Draining:          true,
 	}
-	if pool.GetBackendId() != "csi-driver-nfs" || pool.GetBoundPvcCount() != 3 || pool.GetParameters()["server"] != "192.168.100.50" {
+	if pool.GetBackendId() != "csi-driver-nfs" || pool.GetBoundPvcCount() != 3 || pool.GetParameters()["server"] != "192.168.100.50" || !pool.GetDraining() {
 		t.Fatalf("unexpected StoragePool Phase 6 fields: %+v", pool)
 	}
 
@@ -265,5 +366,66 @@ func TestAdditivePhase6ImageAndStorageAdminContracts(t *testing.T) {
 		if int32(a) != int32(21+i) {
 			t.Fatalf("unexpected ActionType enum value for %v: got %d, want %d", a, a, 21+i)
 		}
+	}
+}
+
+func assertNoSecretFieldsReachable(t *testing.T, root protoreflect.MessageDescriptor) {
+	t.Helper()
+	visited := make(map[protoreflect.FullName]bool)
+	var walk func(md protoreflect.MessageDescriptor, path string)
+	walk = func(md protoreflect.MessageDescriptor, path string) {
+		full := md.FullName()
+		if full == "ark.v1.CloudInitInput" || full == "ark.v1.IscsiPoolConfig" {
+			t.Fatalf("forbidden secret input type %s reachable at %s", full, path)
+		}
+		if visited[full] {
+			return
+		}
+		visited[full] = true
+		fields := md.Fields()
+		for i := 0; i < fields.Len(); i++ {
+			fd := fields.Get(i)
+			name := string(fd.Name())
+			fieldPath := path + "." + name
+			if strings.Contains(name, "password") && name != "password_configured" {
+				t.Fatalf("forbidden password field %q reachable at %s", name, fieldPath)
+			}
+			if strings.Contains(name, "driver_config_yaml") {
+				t.Fatalf("forbidden secret config field %q reachable at %s", name, fieldPath)
+			}
+			if fd.Kind() == protoreflect.MessageKind {
+				walk(fd.Message(), fieldPath)
+			}
+		}
+	}
+	walk(root, string(root.FullName()))
+}
+
+func TestNoPasswordOrSecretInputInReadAndWatchResponses(t *testing.T) {
+	descriptors := []protoreflect.MessageDescriptor{
+		(&arkv1.Workload{}).ProtoReflect().Descriptor(),
+		(&arkv1.WorkloadSpec{}).ProtoReflect().Descriptor(),
+		(&arkv1.ListWorkloadsResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.GetWorkloadResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.CreateWorkloadResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.UpdateWorkloadResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.PowerActionWorkloadResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.LiveMigrateWorkloadResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.WatchWorkloadsResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.StoragePool{}).ProtoReflect().Descriptor(),
+		(&arkv1.StorageBackend{}).ProtoReflect().Descriptor(),
+		(&arkv1.ListStoragePoolsResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.ListStorageBackendsResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.CreateStoragePoolResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.UpdateStoragePoolResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.SetDefaultStoragePoolResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.WatchStorageBackendsResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.WatchNodeDisksResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.CatalogImage{}).ProtoReflect().Descriptor(),
+		(&arkv1.ListImagesResponse{}).ProtoReflect().Descriptor(),
+		(&arkv1.WatchImagesResponse{}).ProtoReflect().Descriptor(),
+	}
+	for _, md := range descriptors {
+		assertNoSecretFieldsReachable(t, md)
 	}
 }

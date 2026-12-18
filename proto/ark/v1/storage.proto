@@ -31,6 +31,7 @@ message StoragePool {
   string reclaim_policy = 9;
   string volume_binding_mode = 10;
   map<string, string> parameters = 11;
+  bool draining = 12;
 }
 
 message Volume {

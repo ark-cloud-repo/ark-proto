@@ -63,10 +63,38 @@
               "kubevirt-write",
               "csi-read",
               "node-network-gw",
-              "dns-dhcp-sync"
+              "dns-dhcp-sync",
+              "warm-migration",
+              "cdi-upload"
             ]
           },
           "uniqueItems": true
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key"],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{1,63}$"
+              },
+              "required": {
+                "type": "boolean",
+                "default": false
+              },
+              "autoGenerate": {
+                "type": "boolean",
+                "default": false
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 256
+              }
+            }
+          }
         },
         "uiHooks": {
           "type": "object",

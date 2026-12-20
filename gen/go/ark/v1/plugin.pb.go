@@ -9,6 +9,7 @@ package arkv1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -77,6 +78,64 @@ func (x PluginStatus) Number() protoreflect.EnumNumber {
 // Deprecated: Use PluginStatus.Descriptor instead.
 func (PluginStatus) EnumDescriptor() ([]byte, []int) {
 	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{0}
+}
+
+type FaasFunctionPhase int32
+
+const (
+	FaasFunctionPhase_FAAS_FUNCTION_PHASE_UNSPECIFIED    FaasFunctionPhase = 0
+	FaasFunctionPhase_FAAS_FUNCTION_PHASE_SCALED_TO_ZERO FaasFunctionPhase = 1
+	FaasFunctionPhase_FAAS_FUNCTION_PHASE_COLD_STARTING  FaasFunctionPhase = 2
+	FaasFunctionPhase_FAAS_FUNCTION_PHASE_READY          FaasFunctionPhase = 3
+	FaasFunctionPhase_FAAS_FUNCTION_PHASE_SCALING_DOWN   FaasFunctionPhase = 4
+	FaasFunctionPhase_FAAS_FUNCTION_PHASE_DEGRADED       FaasFunctionPhase = 5
+)
+
+// Enum value maps for FaasFunctionPhase.
+var (
+	FaasFunctionPhase_name = map[int32]string{
+		0: "FAAS_FUNCTION_PHASE_UNSPECIFIED",
+		1: "FAAS_FUNCTION_PHASE_SCALED_TO_ZERO",
+		2: "FAAS_FUNCTION_PHASE_COLD_STARTING",
+		3: "FAAS_FUNCTION_PHASE_READY",
+		4: "FAAS_FUNCTION_PHASE_SCALING_DOWN",
+		5: "FAAS_FUNCTION_PHASE_DEGRADED",
+	}
+	FaasFunctionPhase_value = map[string]int32{
+		"FAAS_FUNCTION_PHASE_UNSPECIFIED":    0,
+		"FAAS_FUNCTION_PHASE_SCALED_TO_ZERO": 1,
+		"FAAS_FUNCTION_PHASE_COLD_STARTING":  2,
+		"FAAS_FUNCTION_PHASE_READY":          3,
+		"FAAS_FUNCTION_PHASE_SCALING_DOWN":   4,
+		"FAAS_FUNCTION_PHASE_DEGRADED":       5,
+	}
+)
+
+func (x FaasFunctionPhase) Enum() *FaasFunctionPhase {
+	p := new(FaasFunctionPhase)
+	*p = x
+	return p
+}
+
+func (x FaasFunctionPhase) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FaasFunctionPhase) Descriptor() protoreflect.EnumDescriptor {
+	return file_ark_v1_plugin_proto_enumTypes[1].Descriptor()
+}
+
+func (FaasFunctionPhase) Type() protoreflect.EnumType {
+	return &file_ark_v1_plugin_proto_enumTypes[1]
+}
+
+func (x FaasFunctionPhase) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FaasFunctionPhase.Descriptor instead.
+func (FaasFunctionPhase) EnumDescriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{1}
 }
 
 type SidebarMenuHook struct {
@@ -283,24 +342,107 @@ func (x *PluginUiHooks) GetSettingsSchemaJson() string {
 	return ""
 }
 
+type PluginSecretKeyStatus struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Configured    bool                   `protobuf:"varint,2,opt,name=configured,proto3" json:"configured,omitempty"`
+	Required      bool                   `protobuf:"varint,3,opt,name=required,proto3" json:"required,omitempty"`
+	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PluginSecretKeyStatus) Reset() {
+	*x = PluginSecretKeyStatus{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PluginSecretKeyStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PluginSecretKeyStatus) ProtoMessage() {}
+
+func (x *PluginSecretKeyStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PluginSecretKeyStatus.ProtoReflect.Descriptor instead.
+func (*PluginSecretKeyStatus) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PluginSecretKeyStatus) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *PluginSecretKeyStatus) GetConfigured() bool {
+	if x != nil {
+		return x.Configured
+	}
+	return false
+}
+
+func (x *PluginSecretKeyStatus) GetRequired() bool {
+	if x != nil {
+		return x.Required
+	}
+	return false
+}
+
+func (x *PluginSecretKeyStatus) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *PluginSecretKeyStatus) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
 type PluginManifest struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	Id                   string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	DisplayName          string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	Version              string                 `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
-	Description          string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	ChartRef             string                 `protobuf:"bytes,5,opt,name=chart_ref,json=chartRef,proto3" json:"chart_ref,omitempty"`
-	Status               PluginStatus           `protobuf:"varint,6,opt,name=status,proto3,enum=ark.v1.PluginStatus" json:"status,omitempty"`
-	RequiredCapabilities []string               `protobuf:"bytes,7,rep,name=required_capabilities,json=requiredCapabilities,proto3" json:"required_capabilities,omitempty"`
-	UiHooks              *PluginUiHooks         `protobuf:"bytes,8,opt,name=ui_hooks,json=uiHooks,proto3" json:"ui_hooks,omitempty"`
-	ConfigJson           string                 `protobuf:"bytes,9,opt,name=config_json,json=configJson,proto3" json:"config_json,omitempty"`
+	state                protoimpl.MessageState   `protogen:"open.v1"`
+	Id                   string                   `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	DisplayName          string                   `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Version              string                   `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
+	Description          string                   `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	ChartRef             string                   `protobuf:"bytes,5,opt,name=chart_ref,json=chartRef,proto3" json:"chart_ref,omitempty"`
+	Status               PluginStatus             `protobuf:"varint,6,opt,name=status,proto3,enum=ark.v1.PluginStatus" json:"status,omitempty"`
+	RequiredCapabilities []string                 `protobuf:"bytes,7,rep,name=required_capabilities,json=requiredCapabilities,proto3" json:"required_capabilities,omitempty"`
+	UiHooks              *PluginUiHooks           `protobuf:"bytes,8,opt,name=ui_hooks,json=uiHooks,proto3" json:"ui_hooks,omitempty"`
+	ConfigJson           string                   `protobuf:"bytes,9,opt,name=config_json,json=configJson,proto3" json:"config_json,omitempty"`
+	StatusDetail         string                   `protobuf:"bytes,10,opt,name=status_detail,json=statusDetail,proto3" json:"status_detail,omitempty"`
+	ReadyPods            uint32                   `protobuf:"varint,11,opt,name=ready_pods,json=readyPods,proto3" json:"ready_pods,omitempty"`
+	DesiredPods          uint32                   `protobuf:"varint,12,opt,name=desired_pods,json=desiredPods,proto3" json:"desired_pods,omitempty"`
+	SecretKeys           []*PluginSecretKeyStatus `protobuf:"bytes,13,rep,name=secret_keys,json=secretKeys,proto3" json:"secret_keys,omitempty"`
+	ActiveEndpoint       string                   `protobuf:"bytes,14,opt,name=active_endpoint,json=activeEndpoint,proto3" json:"active_endpoint,omitempty"`
+	HelmReleaseReady     bool                     `protobuf:"varint,15,opt,name=helm_release_ready,json=helmReleaseReady,proto3" json:"helm_release_ready,omitempty"`
+	LastReconciledAt     *timestamppb.Timestamp   `protobuf:"bytes,16,opt,name=last_reconciled_at,json=lastReconciledAt,proto3" json:"last_reconciled_at,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
 
 func (x *PluginManifest) Reset() {
 	*x = PluginManifest{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[3]
+	mi := &file_ark_v1_plugin_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +454,7 @@ func (x *PluginManifest) String() string {
 func (*PluginManifest) ProtoMessage() {}
 
 func (x *PluginManifest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[3]
+	mi := &file_ark_v1_plugin_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +467,7 @@ func (x *PluginManifest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PluginManifest.ProtoReflect.Descriptor instead.
 func (*PluginManifest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{3}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PluginManifest) GetId() string {
@@ -391,6 +533,55 @@ func (x *PluginManifest) GetConfigJson() string {
 	return ""
 }
 
+func (x *PluginManifest) GetStatusDetail() string {
+	if x != nil {
+		return x.StatusDetail
+	}
+	return ""
+}
+
+func (x *PluginManifest) GetReadyPods() uint32 {
+	if x != nil {
+		return x.ReadyPods
+	}
+	return 0
+}
+
+func (x *PluginManifest) GetDesiredPods() uint32 {
+	if x != nil {
+		return x.DesiredPods
+	}
+	return 0
+}
+
+func (x *PluginManifest) GetSecretKeys() []*PluginSecretKeyStatus {
+	if x != nil {
+		return x.SecretKeys
+	}
+	return nil
+}
+
+func (x *PluginManifest) GetActiveEndpoint() string {
+	if x != nil {
+		return x.ActiveEndpoint
+	}
+	return ""
+}
+
+func (x *PluginManifest) GetHelmReleaseReady() bool {
+	if x != nil {
+		return x.HelmReleaseReady
+	}
+	return false
+}
+
+func (x *PluginManifest) GetLastReconciledAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastReconciledAt
+	}
+	return nil
+}
+
 type ListPluginsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -399,7 +590,7 @@ type ListPluginsRequest struct {
 
 func (x *ListPluginsRequest) Reset() {
 	*x = ListPluginsRequest{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[4]
+	mi := &file_ark_v1_plugin_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -411,7 +602,7 @@ func (x *ListPluginsRequest) String() string {
 func (*ListPluginsRequest) ProtoMessage() {}
 
 func (x *ListPluginsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[4]
+	mi := &file_ark_v1_plugin_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -424,7 +615,7 @@ func (x *ListPluginsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPluginsRequest.ProtoReflect.Descriptor instead.
 func (*ListPluginsRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{4}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{5}
 }
 
 type ListPluginsResponse struct {
@@ -436,7 +627,7 @@ type ListPluginsResponse struct {
 
 func (x *ListPluginsResponse) Reset() {
 	*x = ListPluginsResponse{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[5]
+	mi := &file_ark_v1_plugin_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -448,7 +639,7 @@ func (x *ListPluginsResponse) String() string {
 func (*ListPluginsResponse) ProtoMessage() {}
 
 func (x *ListPluginsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[5]
+	mi := &file_ark_v1_plugin_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -461,7 +652,7 @@ func (x *ListPluginsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPluginsResponse.ProtoReflect.Descriptor instead.
 func (*ListPluginsResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{5}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListPluginsResponse) GetPlugins() []*PluginManifest {
@@ -480,7 +671,7 @@ type GetPluginRequest struct {
 
 func (x *GetPluginRequest) Reset() {
 	*x = GetPluginRequest{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[6]
+	mi := &file_ark_v1_plugin_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -492,7 +683,7 @@ func (x *GetPluginRequest) String() string {
 func (*GetPluginRequest) ProtoMessage() {}
 
 func (x *GetPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[6]
+	mi := &file_ark_v1_plugin_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -505,7 +696,7 @@ func (x *GetPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPluginRequest.ProtoReflect.Descriptor instead.
 func (*GetPluginRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{6}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetPluginRequest) GetId() string {
@@ -524,7 +715,7 @@ type GetPluginResponse struct {
 
 func (x *GetPluginResponse) Reset() {
 	*x = GetPluginResponse{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[7]
+	mi := &file_ark_v1_plugin_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -536,7 +727,7 @@ func (x *GetPluginResponse) String() string {
 func (*GetPluginResponse) ProtoMessage() {}
 
 func (x *GetPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[7]
+	mi := &file_ark_v1_plugin_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -549,7 +740,7 @@ func (x *GetPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPluginResponse.ProtoReflect.Descriptor instead.
 func (*GetPluginResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{7}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetPluginResponse) GetPlugin() *PluginManifest {
@@ -563,13 +754,14 @@ type EnablePluginRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	ConfigJson    string                 `protobuf:"bytes,2,opt,name=config_json,json=configJson,proto3" json:"config_json,omitempty"`
+	SecretValues  map[string]string      `protobuf:"bytes,3,rep,name=secret_values,json=secretValues,proto3" json:"secret_values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EnablePluginRequest) Reset() {
 	*x = EnablePluginRequest{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[8]
+	mi := &file_ark_v1_plugin_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -581,7 +773,7 @@ func (x *EnablePluginRequest) String() string {
 func (*EnablePluginRequest) ProtoMessage() {}
 
 func (x *EnablePluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[8]
+	mi := &file_ark_v1_plugin_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -594,7 +786,7 @@ func (x *EnablePluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnablePluginRequest.ProtoReflect.Descriptor instead.
 func (*EnablePluginRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{8}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *EnablePluginRequest) GetId() string {
@@ -611,6 +803,13 @@ func (x *EnablePluginRequest) GetConfigJson() string {
 	return ""
 }
 
+func (x *EnablePluginRequest) GetSecretValues() map[string]string {
+	if x != nil {
+		return x.SecretValues
+	}
+	return nil
+}
+
 type EnablePluginResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Plugin        *PluginManifest        `protobuf:"bytes,1,opt,name=plugin,proto3" json:"plugin,omitempty"`
@@ -621,7 +820,7 @@ type EnablePluginResponse struct {
 
 func (x *EnablePluginResponse) Reset() {
 	*x = EnablePluginResponse{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[9]
+	mi := &file_ark_v1_plugin_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -633,7 +832,7 @@ func (x *EnablePluginResponse) String() string {
 func (*EnablePluginResponse) ProtoMessage() {}
 
 func (x *EnablePluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[9]
+	mi := &file_ark_v1_plugin_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -646,7 +845,7 @@ func (x *EnablePluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnablePluginResponse.ProtoReflect.Descriptor instead.
 func (*EnablePluginResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{9}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *EnablePluginResponse) GetPlugin() *PluginManifest {
@@ -666,13 +865,14 @@ func (x *EnablePluginResponse) GetReceipt() *MutationReceipt {
 type DisablePluginRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	PurgeSecrets  bool                   `protobuf:"varint,2,opt,name=purge_secrets,json=purgeSecrets,proto3" json:"purge_secrets,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DisablePluginRequest) Reset() {
 	*x = DisablePluginRequest{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[10]
+	mi := &file_ark_v1_plugin_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -684,7 +884,7 @@ func (x *DisablePluginRequest) String() string {
 func (*DisablePluginRequest) ProtoMessage() {}
 
 func (x *DisablePluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[10]
+	mi := &file_ark_v1_plugin_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -697,7 +897,7 @@ func (x *DisablePluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisablePluginRequest.ProtoReflect.Descriptor instead.
 func (*DisablePluginRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{10}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DisablePluginRequest) GetId() string {
@@ -705,6 +905,13 @@ func (x *DisablePluginRequest) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+func (x *DisablePluginRequest) GetPurgeSecrets() bool {
+	if x != nil {
+		return x.PurgeSecrets
+	}
+	return false
 }
 
 type DisablePluginResponse struct {
@@ -717,7 +924,7 @@ type DisablePluginResponse struct {
 
 func (x *DisablePluginResponse) Reset() {
 	*x = DisablePluginResponse{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[11]
+	mi := &file_ark_v1_plugin_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -729,7 +936,7 @@ func (x *DisablePluginResponse) String() string {
 func (*DisablePluginResponse) ProtoMessage() {}
 
 func (x *DisablePluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[11]
+	mi := &file_ark_v1_plugin_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -742,7 +949,7 @@ func (x *DisablePluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisablePluginResponse.ProtoReflect.Descriptor instead.
 func (*DisablePluginResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{11}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DisablePluginResponse) GetPlugin() *PluginManifest {
@@ -767,7 +974,7 @@ type WatchPluginsRequest struct {
 
 func (x *WatchPluginsRequest) Reset() {
 	*x = WatchPluginsRequest{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[12]
+	mi := &file_ark_v1_plugin_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -779,7 +986,7 @@ func (x *WatchPluginsRequest) String() string {
 func (*WatchPluginsRequest) ProtoMessage() {}
 
 func (x *WatchPluginsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[12]
+	mi := &file_ark_v1_plugin_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -792,7 +999,7 @@ func (x *WatchPluginsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchPluginsRequest.ProtoReflect.Descriptor instead.
 func (*WatchPluginsRequest) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{12}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{13}
 }
 
 type WatchPluginsResponse struct {
@@ -805,7 +1012,7 @@ type WatchPluginsResponse struct {
 
 func (x *WatchPluginsResponse) Reset() {
 	*x = WatchPluginsResponse{}
-	mi := &file_ark_v1_plugin_proto_msgTypes[13]
+	mi := &file_ark_v1_plugin_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -817,7 +1024,7 @@ func (x *WatchPluginsResponse) String() string {
 func (*WatchPluginsResponse) ProtoMessage() {}
 
 func (x *WatchPluginsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ark_v1_plugin_proto_msgTypes[13]
+	mi := &file_ark_v1_plugin_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -830,7 +1037,7 @@ func (x *WatchPluginsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchPluginsResponse.ProtoReflect.Descriptor instead.
 func (*WatchPluginsResponse) Descriptor() ([]byte, []int) {
-	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{13}
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *WatchPluginsResponse) GetEventType() WatchEventType {
@@ -847,11 +1054,1731 @@ func (x *WatchPluginsResponse) GetPlugin() *PluginManifest {
 	return nil
 }
 
+type UpdatePluginConfigRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ConfigJson       string                 `protobuf:"bytes,2,opt,name=config_json,json=configJson,proto3" json:"config_json,omitempty"`
+	SecretValues     map[string]string      `protobuf:"bytes,3,rep,name=secret_values,json=secretValues,proto3" json:"secret_values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DeleteSecretKeys []string               `protobuf:"bytes,4,rep,name=delete_secret_keys,json=deleteSecretKeys,proto3" json:"delete_secret_keys,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdatePluginConfigRequest) Reset() {
+	*x = UpdatePluginConfigRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdatePluginConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdatePluginConfigRequest) ProtoMessage() {}
+
+func (x *UpdatePluginConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdatePluginConfigRequest.ProtoReflect.Descriptor instead.
+func (*UpdatePluginConfigRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *UpdatePluginConfigRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdatePluginConfigRequest) GetConfigJson() string {
+	if x != nil {
+		return x.ConfigJson
+	}
+	return ""
+}
+
+func (x *UpdatePluginConfigRequest) GetSecretValues() map[string]string {
+	if x != nil {
+		return x.SecretValues
+	}
+	return nil
+}
+
+func (x *UpdatePluginConfigRequest) GetDeleteSecretKeys() []string {
+	if x != nil {
+		return x.DeleteSecretKeys
+	}
+	return nil
+}
+
+type UpdatePluginConfigResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Plugin        *PluginManifest        `protobuf:"bytes,1,opt,name=plugin,proto3" json:"plugin,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdatePluginConfigResponse) Reset() {
+	*x = UpdatePluginConfigResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdatePluginConfigResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdatePluginConfigResponse) ProtoMessage() {}
+
+func (x *UpdatePluginConfigResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdatePluginConfigResponse.ProtoReflect.Descriptor instead.
+func (*UpdatePluginConfigResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *UpdatePluginConfigResponse) GetPlugin() *PluginManifest {
+	if x != nil {
+		return x.Plugin
+	}
+	return nil
+}
+
+func (x *UpdatePluginConfigResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+type DnsDhcpLeaseEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Hostname      string                 `protobuf:"bytes,1,opt,name=hostname,proto3" json:"hostname,omitempty"`
+	IpAddress     string                 `protobuf:"bytes,2,opt,name=ip_address,json=ipAddress,proto3" json:"ip_address,omitempty"`
+	MacAddress    string                 `protobuf:"bytes,3,opt,name=mac_address,json=macAddress,proto3" json:"mac_address,omitempty"`
+	SubnetId      string                 `protobuf:"bytes,4,opt,name=subnet_id,json=subnetId,proto3" json:"subnet_id,omitempty"`
+	SubnetCidr    string                 `protobuf:"bytes,5,opt,name=subnet_cidr,json=subnetCidr,proto3" json:"subnet_cidr,omitempty"`
+	GatewayIp     string                 `protobuf:"bytes,6,opt,name=gateway_ip,json=gatewayIp,proto3" json:"gateway_ip,omitempty"`
+	TtlSeconds    uint32                 `protobuf:"varint,7,opt,name=ttl_seconds,json=ttlSeconds,proto3" json:"ttl_seconds,omitempty"`
+	WorkloadId    string                 `protobuf:"bytes,8,opt,name=workload_id,json=workloadId,proto3" json:"workload_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DnsDhcpLeaseEntry) Reset() {
+	*x = DnsDhcpLeaseEntry{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DnsDhcpLeaseEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DnsDhcpLeaseEntry) ProtoMessage() {}
+
+func (x *DnsDhcpLeaseEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DnsDhcpLeaseEntry.ProtoReflect.Descriptor instead.
+func (*DnsDhcpLeaseEntry) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *DnsDhcpLeaseEntry) GetHostname() string {
+	if x != nil {
+		return x.Hostname
+	}
+	return ""
+}
+
+func (x *DnsDhcpLeaseEntry) GetIpAddress() string {
+	if x != nil {
+		return x.IpAddress
+	}
+	return ""
+}
+
+func (x *DnsDhcpLeaseEntry) GetMacAddress() string {
+	if x != nil {
+		return x.MacAddress
+	}
+	return ""
+}
+
+func (x *DnsDhcpLeaseEntry) GetSubnetId() string {
+	if x != nil {
+		return x.SubnetId
+	}
+	return ""
+}
+
+func (x *DnsDhcpLeaseEntry) GetSubnetCidr() string {
+	if x != nil {
+		return x.SubnetCidr
+	}
+	return ""
+}
+
+func (x *DnsDhcpLeaseEntry) GetGatewayIp() string {
+	if x != nil {
+		return x.GatewayIp
+	}
+	return ""
+}
+
+func (x *DnsDhcpLeaseEntry) GetTtlSeconds() uint32 {
+	if x != nil {
+		return x.TtlSeconds
+	}
+	return 0
+}
+
+func (x *DnsDhcpLeaseEntry) GetWorkloadId() string {
+	if x != nil {
+		return x.WorkloadId
+	}
+	return ""
+}
+
+type DnsDhcpTargetStatus struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        string                 `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Configured    bool                   `protobuf:"varint,2,opt,name=configured,proto3" json:"configured,omitempty"`
+	Synced        bool                   `protobuf:"varint,3,opt,name=synced,proto3" json:"synced,omitempty"`
+	StatusCode    uint32                 `protobuf:"varint,4,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"`
+	Message       string                 `protobuf:"bytes,5,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DnsDhcpTargetStatus) Reset() {
+	*x = DnsDhcpTargetStatus{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DnsDhcpTargetStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DnsDhcpTargetStatus) ProtoMessage() {}
+
+func (x *DnsDhcpTargetStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DnsDhcpTargetStatus.ProtoReflect.Descriptor instead.
+func (*DnsDhcpTargetStatus) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *DnsDhcpTargetStatus) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *DnsDhcpTargetStatus) GetConfigured() bool {
+	if x != nil {
+		return x.Configured
+	}
+	return false
+}
+
+func (x *DnsDhcpTargetStatus) GetSynced() bool {
+	if x != nil {
+		return x.Synced
+	}
+	return false
+}
+
+func (x *DnsDhcpTargetStatus) GetStatusCode() uint32 {
+	if x != nil {
+		return x.StatusCode
+	}
+	return 0
+}
+
+func (x *DnsDhcpTargetStatus) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type GetDnsDhcpStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDnsDhcpStatusRequest) Reset() {
+	*x = GetDnsDhcpStatusRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDnsDhcpStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDnsDhcpStatusRequest) ProtoMessage() {}
+
+func (x *GetDnsDhcpStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDnsDhcpStatusRequest.ProtoReflect.Descriptor instead.
+func (*GetDnsDhcpStatusRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetDnsDhcpStatusRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+type GetDnsDhcpStatusResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Zone          string                 `protobuf:"bytes,1,opt,name=zone,proto3" json:"zone,omitempty"`
+	LeaseCount    uint32                 `protobuf:"varint,2,opt,name=lease_count,json=leaseCount,proto3" json:"lease_count,omitempty"`
+	LastSerial    uint32                 `protobuf:"varint,3,opt,name=last_serial,json=lastSerial,proto3" json:"last_serial,omitempty"`
+	Targets       []*DnsDhcpTargetStatus `protobuf:"bytes,4,rep,name=targets,proto3" json:"targets,omitempty"`
+	LastSyncedAt  *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=last_synced_at,json=lastSyncedAt,proto3" json:"last_synced_at,omitempty"`
+	LastError     string                 `protobuf:"bytes,6,opt,name=last_error,json=lastError,proto3" json:"last_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetDnsDhcpStatusResponse) Reset() {
+	*x = GetDnsDhcpStatusResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetDnsDhcpStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetDnsDhcpStatusResponse) ProtoMessage() {}
+
+func (x *GetDnsDhcpStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetDnsDhcpStatusResponse.ProtoReflect.Descriptor instead.
+func (*GetDnsDhcpStatusResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GetDnsDhcpStatusResponse) GetZone() string {
+	if x != nil {
+		return x.Zone
+	}
+	return ""
+}
+
+func (x *GetDnsDhcpStatusResponse) GetLeaseCount() uint32 {
+	if x != nil {
+		return x.LeaseCount
+	}
+	return 0
+}
+
+func (x *GetDnsDhcpStatusResponse) GetLastSerial() uint32 {
+	if x != nil {
+		return x.LastSerial
+	}
+	return 0
+}
+
+func (x *GetDnsDhcpStatusResponse) GetTargets() []*DnsDhcpTargetStatus {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *GetDnsDhcpStatusResponse) GetLastSyncedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastSyncedAt
+	}
+	return nil
+}
+
+func (x *GetDnsDhcpStatusResponse) GetLastError() string {
+	if x != nil {
+		return x.LastError
+	}
+	return ""
+}
+
+type PreviewDnsDhcpSyncRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	SubnetId      string                 `protobuf:"bytes,2,opt,name=subnet_id,json=subnetId,proto3" json:"subnet_id,omitempty"`
+	ZoneOverride  string                 `protobuf:"bytes,3,opt,name=zone_override,json=zoneOverride,proto3" json:"zone_override,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewDnsDhcpSyncRequest) Reset() {
+	*x = PreviewDnsDhcpSyncRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewDnsDhcpSyncRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewDnsDhcpSyncRequest) ProtoMessage() {}
+
+func (x *PreviewDnsDhcpSyncRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewDnsDhcpSyncRequest.ProtoReflect.Descriptor instead.
+func (*PreviewDnsDhcpSyncRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *PreviewDnsDhcpSyncRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *PreviewDnsDhcpSyncRequest) GetSubnetId() string {
+	if x != nil {
+		return x.SubnetId
+	}
+	return ""
+}
+
+func (x *PreviewDnsDhcpSyncRequest) GetZoneOverride() string {
+	if x != nil {
+		return x.ZoneOverride
+	}
+	return ""
+}
+
+type PreviewDnsDhcpSyncResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Zone               string                 `protobuf:"bytes,1,opt,name=zone,proto3" json:"zone,omitempty"`
+	Serial             uint32                 `protobuf:"varint,2,opt,name=serial,proto3" json:"serial,omitempty"`
+	Leases             []*DnsDhcpLeaseEntry   `protobuf:"bytes,3,rep,name=leases,proto3" json:"leases,omitempty"`
+	KeaConfigJson      string                 `protobuf:"bytes,4,opt,name=kea_config_json,json=keaConfigJson,proto3" json:"kea_config_json,omitempty"`
+	CorednsZone        string                 `protobuf:"bytes,5,opt,name=coredns_zone,json=corednsZone,proto3" json:"coredns_zone,omitempty"`
+	PowerdnsRrsetsJson string                 `protobuf:"bytes,6,opt,name=powerdns_rrsets_json,json=powerdnsRrsetsJson,proto3" json:"powerdns_rrsets_json,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *PreviewDnsDhcpSyncResponse) Reset() {
+	*x = PreviewDnsDhcpSyncResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewDnsDhcpSyncResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewDnsDhcpSyncResponse) ProtoMessage() {}
+
+func (x *PreviewDnsDhcpSyncResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewDnsDhcpSyncResponse.ProtoReflect.Descriptor instead.
+func (*PreviewDnsDhcpSyncResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *PreviewDnsDhcpSyncResponse) GetZone() string {
+	if x != nil {
+		return x.Zone
+	}
+	return ""
+}
+
+func (x *PreviewDnsDhcpSyncResponse) GetSerial() uint32 {
+	if x != nil {
+		return x.Serial
+	}
+	return 0
+}
+
+func (x *PreviewDnsDhcpSyncResponse) GetLeases() []*DnsDhcpLeaseEntry {
+	if x != nil {
+		return x.Leases
+	}
+	return nil
+}
+
+func (x *PreviewDnsDhcpSyncResponse) GetKeaConfigJson() string {
+	if x != nil {
+		return x.KeaConfigJson
+	}
+	return ""
+}
+
+func (x *PreviewDnsDhcpSyncResponse) GetCorednsZone() string {
+	if x != nil {
+		return x.CorednsZone
+	}
+	return ""
+}
+
+func (x *PreviewDnsDhcpSyncResponse) GetPowerdnsRrsetsJson() string {
+	if x != nil {
+		return x.PowerdnsRrsetsJson
+	}
+	return ""
+}
+
+type TriggerDnsDhcpSyncRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	SubnetId      string                 `protobuf:"bytes,2,opt,name=subnet_id,json=subnetId,proto3" json:"subnet_id,omitempty"`
+	ZoneOverride  string                 `protobuf:"bytes,3,opt,name=zone_override,json=zoneOverride,proto3" json:"zone_override,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TriggerDnsDhcpSyncRequest) Reset() {
+	*x = TriggerDnsDhcpSyncRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TriggerDnsDhcpSyncRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TriggerDnsDhcpSyncRequest) ProtoMessage() {}
+
+func (x *TriggerDnsDhcpSyncRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TriggerDnsDhcpSyncRequest.ProtoReflect.Descriptor instead.
+func (*TriggerDnsDhcpSyncRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *TriggerDnsDhcpSyncRequest) GetTenantId() string {
+	if x != nil {
+		return x.TenantId
+	}
+	return ""
+}
+
+func (x *TriggerDnsDhcpSyncRequest) GetSubnetId() string {
+	if x != nil {
+		return x.SubnetId
+	}
+	return ""
+}
+
+func (x *TriggerDnsDhcpSyncRequest) GetZoneOverride() string {
+	if x != nil {
+		return x.ZoneOverride
+	}
+	return ""
+}
+
+type TriggerDnsDhcpSyncResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Zone          string                 `protobuf:"bytes,1,opt,name=zone,proto3" json:"zone,omitempty"`
+	Serial        uint32                 `protobuf:"varint,2,opt,name=serial,proto3" json:"serial,omitempty"`
+	LeaseCount    uint32                 `protobuf:"varint,3,opt,name=lease_count,json=leaseCount,proto3" json:"lease_count,omitempty"`
+	Targets       []*DnsDhcpTargetStatus `protobuf:"bytes,4,rep,name=targets,proto3" json:"targets,omitempty"`
+	SyncedAt      *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=synced_at,json=syncedAt,proto3" json:"synced_at,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,6,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TriggerDnsDhcpSyncResponse) Reset() {
+	*x = TriggerDnsDhcpSyncResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TriggerDnsDhcpSyncResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TriggerDnsDhcpSyncResponse) ProtoMessage() {}
+
+func (x *TriggerDnsDhcpSyncResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TriggerDnsDhcpSyncResponse.ProtoReflect.Descriptor instead.
+func (*TriggerDnsDhcpSyncResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *TriggerDnsDhcpSyncResponse) GetZone() string {
+	if x != nil {
+		return x.Zone
+	}
+	return ""
+}
+
+func (x *TriggerDnsDhcpSyncResponse) GetSerial() uint32 {
+	if x != nil {
+		return x.Serial
+	}
+	return 0
+}
+
+func (x *TriggerDnsDhcpSyncResponse) GetLeaseCount() uint32 {
+	if x != nil {
+		return x.LeaseCount
+	}
+	return 0
+}
+
+func (x *TriggerDnsDhcpSyncResponse) GetTargets() []*DnsDhcpTargetStatus {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *TriggerDnsDhcpSyncResponse) GetSyncedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SyncedAt
+	}
+	return nil
+}
+
+func (x *TriggerDnsDhcpSyncResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+type FaasEnvVar struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Value         string                 `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FaasEnvVar) Reset() {
+	*x = FaasEnvVar{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FaasEnvVar) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FaasEnvVar) ProtoMessage() {}
+
+func (x *FaasEnvVar) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FaasEnvVar.ProtoReflect.Descriptor instead.
+func (*FaasEnvVar) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *FaasEnvVar) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *FaasEnvVar) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
+type FaasFunction struct {
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	Name                   string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Image                  string                 `protobuf:"bytes,2,opt,name=image,proto3" json:"image,omitempty"`
+	RuntimeClassName       string                 `protobuf:"bytes,3,opt,name=runtime_class_name,json=runtimeClassName,proto3" json:"runtime_class_name,omitempty"`
+	ResolvedRuntimeHandler string                 `protobuf:"bytes,4,opt,name=resolved_runtime_handler,json=resolvedRuntimeHandler,proto3" json:"resolved_runtime_handler,omitempty"`
+	IdleTtlSeconds         uint32                 `protobuf:"varint,5,opt,name=idle_ttl_seconds,json=idleTtlSeconds,proto3" json:"idle_ttl_seconds,omitempty"`
+	MaxConcurrency         uint32                 `protobuf:"varint,6,opt,name=max_concurrency,json=maxConcurrency,proto3" json:"max_concurrency,omitempty"`
+	MinReplicas            uint32                 `protobuf:"varint,7,opt,name=min_replicas,json=minReplicas,proto3" json:"min_replicas,omitempty"`
+	MaxReplicas            uint32                 `protobuf:"varint,8,opt,name=max_replicas,json=maxReplicas,proto3" json:"max_replicas,omitempty"`
+	Env                    []*FaasEnvVar          `protobuf:"bytes,9,rep,name=env,proto3" json:"env,omitempty"`
+	Phase                  FaasFunctionPhase      `protobuf:"varint,10,opt,name=phase,proto3,enum=ark.v1.FaasFunctionPhase" json:"phase,omitempty"`
+	ReadyReplicas          uint32                 `protobuf:"varint,11,opt,name=ready_replicas,json=readyReplicas,proto3" json:"ready_replicas,omitempty"`
+	DesiredReplicas        uint32                 `protobuf:"varint,12,opt,name=desired_replicas,json=desiredReplicas,proto3" json:"desired_replicas,omitempty"`
+	ActiveRequests         uint32                 `protobuf:"varint,13,opt,name=active_requests,json=activeRequests,proto3" json:"active_requests,omitempty"`
+	ColdStarts             uint64                 `protobuf:"varint,14,opt,name=cold_starts,json=coldStarts,proto3" json:"cold_starts,omitempty"`
+	CoalescedWaits         uint64                 `protobuf:"varint,15,opt,name=coalesced_waits,json=coalescedWaits,proto3" json:"coalesced_waits,omitempty"`
+	Endpoint               string                 `protobuf:"bytes,16,opt,name=endpoint,proto3" json:"endpoint,omitempty"`
+	StatusDetail           string                 `protobuf:"bytes,17,opt,name=status_detail,json=statusDetail,proto3" json:"status_detail,omitempty"`
+	LastUsedAt             *timestamppb.Timestamp `protobuf:"bytes,18,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
+	CreatedAt              *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *FaasFunction) Reset() {
+	*x = FaasFunction{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FaasFunction) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FaasFunction) ProtoMessage() {}
+
+func (x *FaasFunction) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FaasFunction.ProtoReflect.Descriptor instead.
+func (*FaasFunction) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *FaasFunction) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *FaasFunction) GetImage() string {
+	if x != nil {
+		return x.Image
+	}
+	return ""
+}
+
+func (x *FaasFunction) GetRuntimeClassName() string {
+	if x != nil {
+		return x.RuntimeClassName
+	}
+	return ""
+}
+
+func (x *FaasFunction) GetResolvedRuntimeHandler() string {
+	if x != nil {
+		return x.ResolvedRuntimeHandler
+	}
+	return ""
+}
+
+func (x *FaasFunction) GetIdleTtlSeconds() uint32 {
+	if x != nil {
+		return x.IdleTtlSeconds
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetMaxConcurrency() uint32 {
+	if x != nil {
+		return x.MaxConcurrency
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetMinReplicas() uint32 {
+	if x != nil {
+		return x.MinReplicas
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetMaxReplicas() uint32 {
+	if x != nil {
+		return x.MaxReplicas
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetEnv() []*FaasEnvVar {
+	if x != nil {
+		return x.Env
+	}
+	return nil
+}
+
+func (x *FaasFunction) GetPhase() FaasFunctionPhase {
+	if x != nil {
+		return x.Phase
+	}
+	return FaasFunctionPhase_FAAS_FUNCTION_PHASE_UNSPECIFIED
+}
+
+func (x *FaasFunction) GetReadyReplicas() uint32 {
+	if x != nil {
+		return x.ReadyReplicas
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetDesiredReplicas() uint32 {
+	if x != nil {
+		return x.DesiredReplicas
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetActiveRequests() uint32 {
+	if x != nil {
+		return x.ActiveRequests
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetColdStarts() uint64 {
+	if x != nil {
+		return x.ColdStarts
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetCoalescedWaits() uint64 {
+	if x != nil {
+		return x.CoalescedWaits
+	}
+	return 0
+}
+
+func (x *FaasFunction) GetEndpoint() string {
+	if x != nil {
+		return x.Endpoint
+	}
+	return ""
+}
+
+func (x *FaasFunction) GetStatusDetail() string {
+	if x != nil {
+		return x.StatusDetail
+	}
+	return ""
+}
+
+func (x *FaasFunction) GetLastUsedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUsedAt
+	}
+	return nil
+}
+
+func (x *FaasFunction) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+type ListFaasFunctionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFaasFunctionsRequest) Reset() {
+	*x = ListFaasFunctionsRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFaasFunctionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFaasFunctionsRequest) ProtoMessage() {}
+
+func (x *ListFaasFunctionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFaasFunctionsRequest.ProtoReflect.Descriptor instead.
+func (*ListFaasFunctionsRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{27}
+}
+
+type ListFaasFunctionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Functions     []*FaasFunction        `protobuf:"bytes,1,rep,name=functions,proto3" json:"functions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFaasFunctionsResponse) Reset() {
+	*x = ListFaasFunctionsResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFaasFunctionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFaasFunctionsResponse) ProtoMessage() {}
+
+func (x *ListFaasFunctionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFaasFunctionsResponse.ProtoReflect.Descriptor instead.
+func (*ListFaasFunctionsResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ListFaasFunctionsResponse) GetFunctions() []*FaasFunction {
+	if x != nil {
+		return x.Functions
+	}
+	return nil
+}
+
+type GetFaasFunctionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFaasFunctionRequest) Reset() {
+	*x = GetFaasFunctionRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFaasFunctionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFaasFunctionRequest) ProtoMessage() {}
+
+func (x *GetFaasFunctionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFaasFunctionRequest.ProtoReflect.Descriptor instead.
+func (*GetFaasFunctionRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *GetFaasFunctionRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type GetFaasFunctionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Function      *FaasFunction          `protobuf:"bytes,1,opt,name=function,proto3" json:"function,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFaasFunctionResponse) Reset() {
+	*x = GetFaasFunctionResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFaasFunctionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFaasFunctionResponse) ProtoMessage() {}
+
+func (x *GetFaasFunctionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFaasFunctionResponse.ProtoReflect.Descriptor instead.
+func (*GetFaasFunctionResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *GetFaasFunctionResponse) GetFunction() *FaasFunction {
+	if x != nil {
+		return x.Function
+	}
+	return nil
+}
+
+type CreateFaasFunctionRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Image            string                 `protobuf:"bytes,2,opt,name=image,proto3" json:"image,omitempty"`
+	RuntimeClassName string                 `protobuf:"bytes,3,opt,name=runtime_class_name,json=runtimeClassName,proto3" json:"runtime_class_name,omitempty"`
+	IdleTtlSeconds   uint32                 `protobuf:"varint,4,opt,name=idle_ttl_seconds,json=idleTtlSeconds,proto3" json:"idle_ttl_seconds,omitempty"`
+	MaxConcurrency   uint32                 `protobuf:"varint,5,opt,name=max_concurrency,json=maxConcurrency,proto3" json:"max_concurrency,omitempty"`
+	Env              []*FaasEnvVar          `protobuf:"bytes,6,rep,name=env,proto3" json:"env,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateFaasFunctionRequest) Reset() {
+	*x = CreateFaasFunctionRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFaasFunctionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFaasFunctionRequest) ProtoMessage() {}
+
+func (x *CreateFaasFunctionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFaasFunctionRequest.ProtoReflect.Descriptor instead.
+func (*CreateFaasFunctionRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *CreateFaasFunctionRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CreateFaasFunctionRequest) GetImage() string {
+	if x != nil {
+		return x.Image
+	}
+	return ""
+}
+
+func (x *CreateFaasFunctionRequest) GetRuntimeClassName() string {
+	if x != nil {
+		return x.RuntimeClassName
+	}
+	return ""
+}
+
+func (x *CreateFaasFunctionRequest) GetIdleTtlSeconds() uint32 {
+	if x != nil {
+		return x.IdleTtlSeconds
+	}
+	return 0
+}
+
+func (x *CreateFaasFunctionRequest) GetMaxConcurrency() uint32 {
+	if x != nil {
+		return x.MaxConcurrency
+	}
+	return 0
+}
+
+func (x *CreateFaasFunctionRequest) GetEnv() []*FaasEnvVar {
+	if x != nil {
+		return x.Env
+	}
+	return nil
+}
+
+type CreateFaasFunctionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Function      *FaasFunction          `protobuf:"bytes,1,opt,name=function,proto3" json:"function,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateFaasFunctionResponse) Reset() {
+	*x = CreateFaasFunctionResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFaasFunctionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFaasFunctionResponse) ProtoMessage() {}
+
+func (x *CreateFaasFunctionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFaasFunctionResponse.ProtoReflect.Descriptor instead.
+func (*CreateFaasFunctionResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *CreateFaasFunctionResponse) GetFunction() *FaasFunction {
+	if x != nil {
+		return x.Function
+	}
+	return nil
+}
+
+func (x *CreateFaasFunctionResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+type UpdateFaasFunctionRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Image            string                 `protobuf:"bytes,2,opt,name=image,proto3" json:"image,omitempty"`
+	RuntimeClassName string                 `protobuf:"bytes,3,opt,name=runtime_class_name,json=runtimeClassName,proto3" json:"runtime_class_name,omitempty"`
+	IdleTtlSeconds   uint32                 `protobuf:"varint,4,opt,name=idle_ttl_seconds,json=idleTtlSeconds,proto3" json:"idle_ttl_seconds,omitempty"`
+	MaxConcurrency   uint32                 `protobuf:"varint,5,opt,name=max_concurrency,json=maxConcurrency,proto3" json:"max_concurrency,omitempty"`
+	Env              []*FaasEnvVar          `protobuf:"bytes,6,rep,name=env,proto3" json:"env,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateFaasFunctionRequest) Reset() {
+	*x = UpdateFaasFunctionRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateFaasFunctionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateFaasFunctionRequest) ProtoMessage() {}
+
+func (x *UpdateFaasFunctionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateFaasFunctionRequest.ProtoReflect.Descriptor instead.
+func (*UpdateFaasFunctionRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *UpdateFaasFunctionRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UpdateFaasFunctionRequest) GetImage() string {
+	if x != nil {
+		return x.Image
+	}
+	return ""
+}
+
+func (x *UpdateFaasFunctionRequest) GetRuntimeClassName() string {
+	if x != nil {
+		return x.RuntimeClassName
+	}
+	return ""
+}
+
+func (x *UpdateFaasFunctionRequest) GetIdleTtlSeconds() uint32 {
+	if x != nil {
+		return x.IdleTtlSeconds
+	}
+	return 0
+}
+
+func (x *UpdateFaasFunctionRequest) GetMaxConcurrency() uint32 {
+	if x != nil {
+		return x.MaxConcurrency
+	}
+	return 0
+}
+
+func (x *UpdateFaasFunctionRequest) GetEnv() []*FaasEnvVar {
+	if x != nil {
+		return x.Env
+	}
+	return nil
+}
+
+type UpdateFaasFunctionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Function      *FaasFunction          `protobuf:"bytes,1,opt,name=function,proto3" json:"function,omitempty"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateFaasFunctionResponse) Reset() {
+	*x = UpdateFaasFunctionResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateFaasFunctionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateFaasFunctionResponse) ProtoMessage() {}
+
+func (x *UpdateFaasFunctionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateFaasFunctionResponse.ProtoReflect.Descriptor instead.
+func (*UpdateFaasFunctionResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *UpdateFaasFunctionResponse) GetFunction() *FaasFunction {
+	if x != nil {
+		return x.Function
+	}
+	return nil
+}
+
+func (x *UpdateFaasFunctionResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+type DeleteFaasFunctionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteFaasFunctionRequest) Reset() {
+	*x = DeleteFaasFunctionRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteFaasFunctionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteFaasFunctionRequest) ProtoMessage() {}
+
+func (x *DeleteFaasFunctionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteFaasFunctionRequest.ProtoReflect.Descriptor instead.
+func (*DeleteFaasFunctionRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *DeleteFaasFunctionRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type DeleteFaasFunctionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Receipt       *MutationReceipt       `protobuf:"bytes,1,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteFaasFunctionResponse) Reset() {
+	*x = DeleteFaasFunctionResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteFaasFunctionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteFaasFunctionResponse) ProtoMessage() {}
+
+func (x *DeleteFaasFunctionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteFaasFunctionResponse.ProtoReflect.Descriptor instead.
+func (*DeleteFaasFunctionResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *DeleteFaasFunctionResponse) GetReceipt() *MutationReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+type InvokeFaasFunctionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Payload       []byte                 `protobuf:"bytes,2,opt,name=payload,proto3" json:"payload,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
+	TimeoutMs     uint32                 `protobuf:"varint,4,opt,name=timeout_ms,json=timeoutMs,proto3" json:"timeout_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvokeFaasFunctionRequest) Reset() {
+	*x = InvokeFaasFunctionRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvokeFaasFunctionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvokeFaasFunctionRequest) ProtoMessage() {}
+
+func (x *InvokeFaasFunctionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvokeFaasFunctionRequest.ProtoReflect.Descriptor instead.
+func (*InvokeFaasFunctionRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *InvokeFaasFunctionRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *InvokeFaasFunctionRequest) GetPayload() []byte {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *InvokeFaasFunctionRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *InvokeFaasFunctionRequest) GetTimeoutMs() uint32 {
+	if x != nil {
+		return x.TimeoutMs
+	}
+	return 0
+}
+
+type InvokeFaasFunctionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StatusCode    uint32                 `protobuf:"varint,1,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"`
+	Body          []byte                 `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
+	DurationMs    uint32                 `protobuf:"varint,4,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	ColdStarted   bool                   `protobuf:"varint,5,opt,name=cold_started,json=coldStarted,proto3" json:"cold_started,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvokeFaasFunctionResponse) Reset() {
+	*x = InvokeFaasFunctionResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvokeFaasFunctionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvokeFaasFunctionResponse) ProtoMessage() {}
+
+func (x *InvokeFaasFunctionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvokeFaasFunctionResponse.ProtoReflect.Descriptor instead.
+func (*InvokeFaasFunctionResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *InvokeFaasFunctionResponse) GetStatusCode() uint32 {
+	if x != nil {
+		return x.StatusCode
+	}
+	return 0
+}
+
+func (x *InvokeFaasFunctionResponse) GetBody() []byte {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+func (x *InvokeFaasFunctionResponse) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *InvokeFaasFunctionResponse) GetDurationMs() uint32 {
+	if x != nil {
+		return x.DurationMs
+	}
+	return 0
+}
+
+func (x *InvokeFaasFunctionResponse) GetColdStarted() bool {
+	if x != nil {
+		return x.ColdStarted
+	}
+	return false
+}
+
+type WatchFaasFunctionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchFaasFunctionsRequest) Reset() {
+	*x = WatchFaasFunctionsRequest{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchFaasFunctionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchFaasFunctionsRequest) ProtoMessage() {}
+
+func (x *WatchFaasFunctionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchFaasFunctionsRequest.ProtoReflect.Descriptor instead.
+func (*WatchFaasFunctionsRequest) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{39}
+}
+
+type WatchFaasFunctionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EventType     WatchEventType         `protobuf:"varint,1,opt,name=event_type,json=eventType,proto3,enum=ark.v1.WatchEventType" json:"event_type,omitempty"`
+	Function      *FaasFunction          `protobuf:"bytes,2,opt,name=function,proto3" json:"function,omitempty"`
+	DeletedName   string                 `protobuf:"bytes,3,opt,name=deleted_name,json=deletedName,proto3" json:"deleted_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchFaasFunctionsResponse) Reset() {
+	*x = WatchFaasFunctionsResponse{}
+	mi := &file_ark_v1_plugin_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchFaasFunctionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchFaasFunctionsResponse) ProtoMessage() {}
+
+func (x *WatchFaasFunctionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_ark_v1_plugin_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchFaasFunctionsResponse.ProtoReflect.Descriptor instead.
+func (*WatchFaasFunctionsResponse) Descriptor() ([]byte, []int) {
+	return file_ark_v1_plugin_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *WatchFaasFunctionsResponse) GetEventType() WatchEventType {
+	if x != nil {
+		return x.EventType
+	}
+	return WatchEventType_WATCH_EVENT_TYPE_UNSPECIFIED
+}
+
+func (x *WatchFaasFunctionsResponse) GetFunction() *FaasFunction {
+	if x != nil {
+		return x.Function
+	}
+	return nil
+}
+
+func (x *WatchFaasFunctionsResponse) GetDeletedName() string {
+	if x != nil {
+		return x.DeletedName
+	}
+	return ""
+}
+
 var File_ark_v1_plugin_proto protoreflect.FileDescriptor
 
 const file_ark_v1_plugin_proto_rawDesc = "" +
 	"\n" +
-	"\x13ark/v1/plugin.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\"\x80\x01\n" +
+	"\x13ark/v1/plugin.proto\x12\x06ark.v1\x1a\x13ark/v1/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x80\x01\n" +
 	"\x0fSidebarMenuHook\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x12\n" +
@@ -868,7 +2795,16 @@ const file_ark_v1_plugin_proto_rawDesc = "" +
 	"\rPluginUiHooks\x12:\n" +
 	"\fsidebar_menu\x18\x01 \x03(\v2\x17.ark.v1.SidebarMenuHookR\vsidebarMenu\x12?\n" +
 	"\x0einspector_tabs\x18\x02 \x03(\v2\x18.ark.v1.InspectorTabHookR\rinspectorTabs\x120\n" +
-	"\x14settings_schema_json\x18\x03 \x01(\tR\x12settingsSchemaJson\"\xd2\x02\n" +
+	"\x14settings_schema_json\x18\x03 \x01(\tR\x12settingsSchemaJson\"\xc2\x01\n" +
+	"\x15PluginSecretKeyStatus\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1e\n" +
+	"\n" +
+	"configured\x18\x02 \x01(\bR\n" +
+	"configured\x12\x1a\n" +
+	"\brequired\x18\x03 \x01(\bR\brequired\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x129\n" +
+	"\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x9a\x05\n" +
 	"\x0ePluginManifest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12\x18\n" +
@@ -879,23 +2815,38 @@ const file_ark_v1_plugin_proto_rawDesc = "" +
 	"\x15required_capabilities\x18\a \x03(\tR\x14requiredCapabilities\x120\n" +
 	"\bui_hooks\x18\b \x01(\v2\x15.ark.v1.PluginUiHooksR\auiHooks\x12\x1f\n" +
 	"\vconfig_json\x18\t \x01(\tR\n" +
-	"configJson\"\x14\n" +
+	"configJson\x12#\n" +
+	"\rstatus_detail\x18\n" +
+	" \x01(\tR\fstatusDetail\x12\x1d\n" +
+	"\n" +
+	"ready_pods\x18\v \x01(\rR\treadyPods\x12!\n" +
+	"\fdesired_pods\x18\f \x01(\rR\vdesiredPods\x12>\n" +
+	"\vsecret_keys\x18\r \x03(\v2\x1d.ark.v1.PluginSecretKeyStatusR\n" +
+	"secretKeys\x12'\n" +
+	"\x0factive_endpoint\x18\x0e \x01(\tR\x0eactiveEndpoint\x12,\n" +
+	"\x12helm_release_ready\x18\x0f \x01(\bR\x10helmReleaseReady\x12H\n" +
+	"\x12last_reconciled_at\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x10lastReconciledAt\"\x14\n" +
 	"\x12ListPluginsRequest\"G\n" +
 	"\x13ListPluginsResponse\x120\n" +
 	"\aplugins\x18\x01 \x03(\v2\x16.ark.v1.PluginManifestR\aplugins\"\"\n" +
 	"\x10GetPluginRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"C\n" +
 	"\x11GetPluginResponse\x12.\n" +
-	"\x06plugin\x18\x01 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin\"F\n" +
+	"\x06plugin\x18\x01 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin\"\xdb\x01\n" +
 	"\x13EnablePluginRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\vconfig_json\x18\x02 \x01(\tR\n" +
-	"configJson\"y\n" +
+	"configJson\x12R\n" +
+	"\rsecret_values\x18\x03 \x03(\v2-.ark.v1.EnablePluginRequest.SecretValuesEntryR\fsecretValues\x1a?\n" +
+	"\x11SecretValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"y\n" +
 	"\x14EnablePluginResponse\x12.\n" +
 	"\x06plugin\x18\x01 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin\x121\n" +
-	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"&\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"K\n" +
 	"\x14DisablePluginRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"z\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\rpurge_secrets\x18\x02 \x01(\bR\fpurgeSecrets\"z\n" +
 	"\x15DisablePluginResponse\x12.\n" +
 	"\x06plugin\x18\x01 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin\x121\n" +
 	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\x15\n" +
@@ -903,20 +2854,191 @@ const file_ark_v1_plugin_proto_rawDesc = "" +
 	"\x14WatchPluginsResponse\x125\n" +
 	"\n" +
 	"event_type\x18\x01 \x01(\x0e2\x16.ark.v1.WatchEventTypeR\teventType\x12.\n" +
-	"\x06plugin\x18\x02 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin*\xbb\x01\n" +
+	"\x06plugin\x18\x02 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin\"\x95\x02\n" +
+	"\x19UpdatePluginConfigRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vconfig_json\x18\x02 \x01(\tR\n" +
+	"configJson\x12X\n" +
+	"\rsecret_values\x18\x03 \x03(\v23.ark.v1.UpdatePluginConfigRequest.SecretValuesEntryR\fsecretValues\x12,\n" +
+	"\x12delete_secret_keys\x18\x04 \x03(\tR\x10deleteSecretKeys\x1a?\n" +
+	"\x11SecretValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x7f\n" +
+	"\x1aUpdatePluginConfigResponse\x12.\n" +
+	"\x06plugin\x18\x01 \x01(\v2\x16.ark.v1.PluginManifestR\x06plugin\x121\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\x8e\x02\n" +
+	"\x11DnsDhcpLeaseEntry\x12\x1a\n" +
+	"\bhostname\x18\x01 \x01(\tR\bhostname\x12\x1d\n" +
+	"\n" +
+	"ip_address\x18\x02 \x01(\tR\tipAddress\x12\x1f\n" +
+	"\vmac_address\x18\x03 \x01(\tR\n" +
+	"macAddress\x12\x1b\n" +
+	"\tsubnet_id\x18\x04 \x01(\tR\bsubnetId\x12\x1f\n" +
+	"\vsubnet_cidr\x18\x05 \x01(\tR\n" +
+	"subnetCidr\x12\x1d\n" +
+	"\n" +
+	"gateway_ip\x18\x06 \x01(\tR\tgatewayIp\x12\x1f\n" +
+	"\vttl_seconds\x18\a \x01(\rR\n" +
+	"ttlSeconds\x12\x1f\n" +
+	"\vworkload_id\x18\b \x01(\tR\n" +
+	"workloadId\"\xa0\x01\n" +
+	"\x13DnsDhcpTargetStatus\x12\x16\n" +
+	"\x06target\x18\x01 \x01(\tR\x06target\x12\x1e\n" +
+	"\n" +
+	"configured\x18\x02 \x01(\bR\n" +
+	"configured\x12\x16\n" +
+	"\x06synced\x18\x03 \x01(\bR\x06synced\x12\x1f\n" +
+	"\vstatus_code\x18\x04 \x01(\rR\n" +
+	"statusCode\x12\x18\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\"6\n" +
+	"\x17GetDnsDhcpStatusRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\"\x88\x02\n" +
+	"\x18GetDnsDhcpStatusResponse\x12\x12\n" +
+	"\x04zone\x18\x01 \x01(\tR\x04zone\x12\x1f\n" +
+	"\vlease_count\x18\x02 \x01(\rR\n" +
+	"leaseCount\x12\x1f\n" +
+	"\vlast_serial\x18\x03 \x01(\rR\n" +
+	"lastSerial\x125\n" +
+	"\atargets\x18\x04 \x03(\v2\x1b.ark.v1.DnsDhcpTargetStatusR\atargets\x12@\n" +
+	"\x0elast_synced_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\flastSyncedAt\x12\x1d\n" +
+	"\n" +
+	"last_error\x18\x06 \x01(\tR\tlastError\"z\n" +
+	"\x19PreviewDnsDhcpSyncRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1b\n" +
+	"\tsubnet_id\x18\x02 \x01(\tR\bsubnetId\x12#\n" +
+	"\rzone_override\x18\x03 \x01(\tR\fzoneOverride\"\xf8\x01\n" +
+	"\x1aPreviewDnsDhcpSyncResponse\x12\x12\n" +
+	"\x04zone\x18\x01 \x01(\tR\x04zone\x12\x16\n" +
+	"\x06serial\x18\x02 \x01(\rR\x06serial\x121\n" +
+	"\x06leases\x18\x03 \x03(\v2\x19.ark.v1.DnsDhcpLeaseEntryR\x06leases\x12&\n" +
+	"\x0fkea_config_json\x18\x04 \x01(\tR\rkeaConfigJson\x12!\n" +
+	"\fcoredns_zone\x18\x05 \x01(\tR\vcorednsZone\x120\n" +
+	"\x14powerdns_rrsets_json\x18\x06 \x01(\tR\x12powerdnsRrsetsJson\"z\n" +
+	"\x19TriggerDnsDhcpSyncRequest\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x1b\n" +
+	"\tsubnet_id\x18\x02 \x01(\tR\bsubnetId\x12#\n" +
+	"\rzone_override\x18\x03 \x01(\tR\fzoneOverride\"\x8c\x02\n" +
+	"\x1aTriggerDnsDhcpSyncResponse\x12\x12\n" +
+	"\x04zone\x18\x01 \x01(\tR\x04zone\x12\x16\n" +
+	"\x06serial\x18\x02 \x01(\rR\x06serial\x12\x1f\n" +
+	"\vlease_count\x18\x03 \x01(\rR\n" +
+	"leaseCount\x125\n" +
+	"\atargets\x18\x04 \x03(\v2\x1b.ark.v1.DnsDhcpTargetStatusR\atargets\x127\n" +
+	"\tsynced_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\bsyncedAt\x121\n" +
+	"\areceipt\x18\x06 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"6\n" +
+	"\n" +
+	"FaasEnvVar\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\x8f\x06\n" +
+	"\fFaasFunction\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05image\x18\x02 \x01(\tR\x05image\x12,\n" +
+	"\x12runtime_class_name\x18\x03 \x01(\tR\x10runtimeClassName\x128\n" +
+	"\x18resolved_runtime_handler\x18\x04 \x01(\tR\x16resolvedRuntimeHandler\x12(\n" +
+	"\x10idle_ttl_seconds\x18\x05 \x01(\rR\x0eidleTtlSeconds\x12'\n" +
+	"\x0fmax_concurrency\x18\x06 \x01(\rR\x0emaxConcurrency\x12!\n" +
+	"\fmin_replicas\x18\a \x01(\rR\vminReplicas\x12!\n" +
+	"\fmax_replicas\x18\b \x01(\rR\vmaxReplicas\x12$\n" +
+	"\x03env\x18\t \x03(\v2\x12.ark.v1.FaasEnvVarR\x03env\x12/\n" +
+	"\x05phase\x18\n" +
+	" \x01(\x0e2\x19.ark.v1.FaasFunctionPhaseR\x05phase\x12%\n" +
+	"\x0eready_replicas\x18\v \x01(\rR\rreadyReplicas\x12)\n" +
+	"\x10desired_replicas\x18\f \x01(\rR\x0fdesiredReplicas\x12'\n" +
+	"\x0factive_requests\x18\r \x01(\rR\x0eactiveRequests\x12\x1f\n" +
+	"\vcold_starts\x18\x0e \x01(\x04R\n" +
+	"coldStarts\x12'\n" +
+	"\x0fcoalesced_waits\x18\x0f \x01(\x04R\x0ecoalescedWaits\x12\x1a\n" +
+	"\bendpoint\x18\x10 \x01(\tR\bendpoint\x12#\n" +
+	"\rstatus_detail\x18\x11 \x01(\tR\fstatusDetail\x12<\n" +
+	"\flast_used_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"lastUsedAt\x129\n" +
+	"\n" +
+	"created_at\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x1a\n" +
+	"\x18ListFaasFunctionsRequest\"O\n" +
+	"\x19ListFaasFunctionsResponse\x122\n" +
+	"\tfunctions\x18\x01 \x03(\v2\x14.ark.v1.FaasFunctionR\tfunctions\",\n" +
+	"\x16GetFaasFunctionRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"K\n" +
+	"\x17GetFaasFunctionResponse\x120\n" +
+	"\bfunction\x18\x01 \x01(\v2\x14.ark.v1.FaasFunctionR\bfunction\"\xec\x01\n" +
+	"\x19CreateFaasFunctionRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05image\x18\x02 \x01(\tR\x05image\x12,\n" +
+	"\x12runtime_class_name\x18\x03 \x01(\tR\x10runtimeClassName\x12(\n" +
+	"\x10idle_ttl_seconds\x18\x04 \x01(\rR\x0eidleTtlSeconds\x12'\n" +
+	"\x0fmax_concurrency\x18\x05 \x01(\rR\x0emaxConcurrency\x12$\n" +
+	"\x03env\x18\x06 \x03(\v2\x12.ark.v1.FaasEnvVarR\x03env\"\x81\x01\n" +
+	"\x1aCreateFaasFunctionResponse\x120\n" +
+	"\bfunction\x18\x01 \x01(\v2\x14.ark.v1.FaasFunctionR\bfunction\x121\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\xec\x01\n" +
+	"\x19UpdateFaasFunctionRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05image\x18\x02 \x01(\tR\x05image\x12,\n" +
+	"\x12runtime_class_name\x18\x03 \x01(\tR\x10runtimeClassName\x12(\n" +
+	"\x10idle_ttl_seconds\x18\x04 \x01(\rR\x0eidleTtlSeconds\x12'\n" +
+	"\x0fmax_concurrency\x18\x05 \x01(\rR\x0emaxConcurrency\x12$\n" +
+	"\x03env\x18\x06 \x03(\v2\x12.ark.v1.FaasEnvVarR\x03env\"\x81\x01\n" +
+	"\x1aUpdateFaasFunctionResponse\x120\n" +
+	"\bfunction\x18\x01 \x01(\v2\x14.ark.v1.FaasFunctionR\bfunction\x121\n" +
+	"\areceipt\x18\x02 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"/\n" +
+	"\x19DeleteFaasFunctionRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"O\n" +
+	"\x1aDeleteFaasFunctionResponse\x121\n" +
+	"\areceipt\x18\x01 \x01(\v2\x17.ark.v1.MutationReceiptR\areceipt\"\x8b\x01\n" +
+	"\x19InvokeFaasFunctionRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
+	"\apayload\x18\x02 \x01(\fR\apayload\x12!\n" +
+	"\fcontent_type\x18\x03 \x01(\tR\vcontentType\x12\x1d\n" +
+	"\n" +
+	"timeout_ms\x18\x04 \x01(\rR\ttimeoutMs\"\xb8\x01\n" +
+	"\x1aInvokeFaasFunctionResponse\x12\x1f\n" +
+	"\vstatus_code\x18\x01 \x01(\rR\n" +
+	"statusCode\x12\x12\n" +
+	"\x04body\x18\x02 \x01(\fR\x04body\x12!\n" +
+	"\fcontent_type\x18\x03 \x01(\tR\vcontentType\x12\x1f\n" +
+	"\vduration_ms\x18\x04 \x01(\rR\n" +
+	"durationMs\x12!\n" +
+	"\fcold_started\x18\x05 \x01(\bR\vcoldStarted\"\x1b\n" +
+	"\x19WatchFaasFunctionsRequest\"\xa8\x01\n" +
+	"\x1aWatchFaasFunctionsResponse\x125\n" +
+	"\n" +
+	"event_type\x18\x01 \x01(\x0e2\x16.ark.v1.WatchEventTypeR\teventType\x120\n" +
+	"\bfunction\x18\x02 \x01(\v2\x14.ark.v1.FaasFunctionR\bfunction\x12!\n" +
+	"\fdeleted_name\x18\x03 \x01(\tR\vdeletedName*\xbb\x01\n" +
 	"\fPluginStatus\x12\x1d\n" +
 	"\x19PLUGIN_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17PLUGIN_STATUS_AVAILABLE\x10\x01\x12\x1d\n" +
 	"\x19PLUGIN_STATUS_RECONCILING\x10\x02\x12\x18\n" +
 	"\x14PLUGIN_STATUS_ACTIVE\x10\x03\x12\x1a\n" +
 	"\x16PLUGIN_STATUS_DEGRADED\x10\x04\x12\x1a\n" +
-	"\x16PLUGIN_STATUS_DISABLED\x10\x052\xff\x02\n" +
+	"\x16PLUGIN_STATUS_DISABLED\x10\x05*\xee\x01\n" +
+	"\x11FaasFunctionPhase\x12#\n" +
+	"\x1fFAAS_FUNCTION_PHASE_UNSPECIFIED\x10\x00\x12&\n" +
+	"\"FAAS_FUNCTION_PHASE_SCALED_TO_ZERO\x10\x01\x12%\n" +
+	"!FAAS_FUNCTION_PHASE_COLD_STARTING\x10\x02\x12\x1d\n" +
+	"\x19FAAS_FUNCTION_PHASE_READY\x10\x03\x12$\n" +
+	" FAAS_FUNCTION_PHASE_SCALING_DOWN\x10\x04\x12 \n" +
+	"\x1cFAAS_FUNCTION_PHASE_DEGRADED\x10\x052\xff\x02\n" +
 	"\rPluginService\x12F\n" +
 	"\vListPlugins\x12\x1a.ark.v1.ListPluginsRequest\x1a\x1b.ark.v1.ListPluginsResponse\x12@\n" +
 	"\tGetPlugin\x12\x18.ark.v1.GetPluginRequest\x1a\x19.ark.v1.GetPluginResponse\x12I\n" +
 	"\fEnablePlugin\x12\x1b.ark.v1.EnablePluginRequest\x1a\x1c.ark.v1.EnablePluginResponse\x12L\n" +
 	"\rDisablePlugin\x12\x1c.ark.v1.DisablePluginRequest\x1a\x1d.ark.v1.DisablePluginResponse\x12K\n" +
-	"\fWatchPlugins\x12\x1b.ark.v1.WatchPluginsRequest\x1a\x1c.ark.v1.WatchPluginsResponse0\x01B\x89\x01\n" +
+	"\fWatchPlugins\x12\x1b.ark.v1.WatchPluginsRequest\x1a\x1c.ark.v1.WatchPluginsResponse0\x012r\n" +
+	"\x13PluginConfigService\x12[\n" +
+	"\x12UpdatePluginConfig\x12!.ark.v1.UpdatePluginConfigRequest\x1a\".ark.v1.UpdatePluginConfigResponse2\xa1\x02\n" +
+	"\x0eDnsDhcpService\x12U\n" +
+	"\x10GetDnsDhcpStatus\x12\x1f.ark.v1.GetDnsDhcpStatusRequest\x1a .ark.v1.GetDnsDhcpStatusResponse\x12[\n" +
+	"\x12PreviewDnsDhcpSync\x12!.ark.v1.PreviewDnsDhcpSyncRequest\x1a\".ark.v1.PreviewDnsDhcpSyncResponse\x12[\n" +
+	"\x12TriggerDnsDhcpSync\x12!.ark.v1.TriggerDnsDhcpSyncRequest\x1a\".ark.v1.TriggerDnsDhcpSyncResponse2\x8e\x05\n" +
+	"\vFaasService\x12X\n" +
+	"\x11ListFaasFunctions\x12 .ark.v1.ListFaasFunctionsRequest\x1a!.ark.v1.ListFaasFunctionsResponse\x12R\n" +
+	"\x0fGetFaasFunction\x12\x1e.ark.v1.GetFaasFunctionRequest\x1a\x1f.ark.v1.GetFaasFunctionResponse\x12[\n" +
+	"\x12CreateFaasFunction\x12!.ark.v1.CreateFaasFunctionRequest\x1a\".ark.v1.CreateFaasFunctionResponse\x12[\n" +
+	"\x12UpdateFaasFunction\x12!.ark.v1.UpdateFaasFunctionRequest\x1a\".ark.v1.UpdateFaasFunctionResponse\x12[\n" +
+	"\x12DeleteFaasFunction\x12!.ark.v1.DeleteFaasFunctionRequest\x1a\".ark.v1.DeleteFaasFunctionResponse\x12[\n" +
+	"\x12InvokeFaasFunction\x12!.ark.v1.InvokeFaasFunctionRequest\x1a\".ark.v1.InvokeFaasFunctionResponse\x12]\n" +
+	"\x12WatchFaasFunctions\x12!.ark.v1.WatchFaasFunctionsRequest\x1a\".ark.v1.WatchFaasFunctionsResponse0\x01B\x89\x01\n" +
 	"\n" +
 	"com.ark.v1B\vPluginProtoP\x01Z5github.com/ark-cloud-os/ark-proto/gen/go/ark/v1;arkv1\xa2\x02\x03AXX\xaa\x02\x06Ark.V1\xca\x02\x06Ark\\V1\xe2\x02\x12Ark\\V1\\GPBMetadata\xea\x02\aArk::V1b\x06proto3"
 
@@ -932,55 +3054,136 @@ func file_ark_v1_plugin_proto_rawDescGZIP() []byte {
 	return file_ark_v1_plugin_proto_rawDescData
 }
 
-var file_ark_v1_plugin_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_ark_v1_plugin_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_ark_v1_plugin_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_ark_v1_plugin_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_ark_v1_plugin_proto_goTypes = []any{
-	(PluginStatus)(0),             // 0: ark.v1.PluginStatus
-	(*SidebarMenuHook)(nil),       // 1: ark.v1.SidebarMenuHook
-	(*InspectorTabHook)(nil),      // 2: ark.v1.InspectorTabHook
-	(*PluginUiHooks)(nil),         // 3: ark.v1.PluginUiHooks
-	(*PluginManifest)(nil),        // 4: ark.v1.PluginManifest
-	(*ListPluginsRequest)(nil),    // 5: ark.v1.ListPluginsRequest
-	(*ListPluginsResponse)(nil),   // 6: ark.v1.ListPluginsResponse
-	(*GetPluginRequest)(nil),      // 7: ark.v1.GetPluginRequest
-	(*GetPluginResponse)(nil),     // 8: ark.v1.GetPluginResponse
-	(*EnablePluginRequest)(nil),   // 9: ark.v1.EnablePluginRequest
-	(*EnablePluginResponse)(nil),  // 10: ark.v1.EnablePluginResponse
-	(*DisablePluginRequest)(nil),  // 11: ark.v1.DisablePluginRequest
-	(*DisablePluginResponse)(nil), // 12: ark.v1.DisablePluginResponse
-	(*WatchPluginsRequest)(nil),   // 13: ark.v1.WatchPluginsRequest
-	(*WatchPluginsResponse)(nil),  // 14: ark.v1.WatchPluginsResponse
-	(*MutationReceipt)(nil),       // 15: ark.v1.MutationReceipt
-	(WatchEventType)(0),           // 16: ark.v1.WatchEventType
+	(PluginStatus)(0),                  // 0: ark.v1.PluginStatus
+	(FaasFunctionPhase)(0),             // 1: ark.v1.FaasFunctionPhase
+	(*SidebarMenuHook)(nil),            // 2: ark.v1.SidebarMenuHook
+	(*InspectorTabHook)(nil),           // 3: ark.v1.InspectorTabHook
+	(*PluginUiHooks)(nil),              // 4: ark.v1.PluginUiHooks
+	(*PluginSecretKeyStatus)(nil),      // 5: ark.v1.PluginSecretKeyStatus
+	(*PluginManifest)(nil),             // 6: ark.v1.PluginManifest
+	(*ListPluginsRequest)(nil),         // 7: ark.v1.ListPluginsRequest
+	(*ListPluginsResponse)(nil),        // 8: ark.v1.ListPluginsResponse
+	(*GetPluginRequest)(nil),           // 9: ark.v1.GetPluginRequest
+	(*GetPluginResponse)(nil),          // 10: ark.v1.GetPluginResponse
+	(*EnablePluginRequest)(nil),        // 11: ark.v1.EnablePluginRequest
+	(*EnablePluginResponse)(nil),       // 12: ark.v1.EnablePluginResponse
+	(*DisablePluginRequest)(nil),       // 13: ark.v1.DisablePluginRequest
+	(*DisablePluginResponse)(nil),      // 14: ark.v1.DisablePluginResponse
+	(*WatchPluginsRequest)(nil),        // 15: ark.v1.WatchPluginsRequest
+	(*WatchPluginsResponse)(nil),       // 16: ark.v1.WatchPluginsResponse
+	(*UpdatePluginConfigRequest)(nil),  // 17: ark.v1.UpdatePluginConfigRequest
+	(*UpdatePluginConfigResponse)(nil), // 18: ark.v1.UpdatePluginConfigResponse
+	(*DnsDhcpLeaseEntry)(nil),          // 19: ark.v1.DnsDhcpLeaseEntry
+	(*DnsDhcpTargetStatus)(nil),        // 20: ark.v1.DnsDhcpTargetStatus
+	(*GetDnsDhcpStatusRequest)(nil),    // 21: ark.v1.GetDnsDhcpStatusRequest
+	(*GetDnsDhcpStatusResponse)(nil),   // 22: ark.v1.GetDnsDhcpStatusResponse
+	(*PreviewDnsDhcpSyncRequest)(nil),  // 23: ark.v1.PreviewDnsDhcpSyncRequest
+	(*PreviewDnsDhcpSyncResponse)(nil), // 24: ark.v1.PreviewDnsDhcpSyncResponse
+	(*TriggerDnsDhcpSyncRequest)(nil),  // 25: ark.v1.TriggerDnsDhcpSyncRequest
+	(*TriggerDnsDhcpSyncResponse)(nil), // 26: ark.v1.TriggerDnsDhcpSyncResponse
+	(*FaasEnvVar)(nil),                 // 27: ark.v1.FaasEnvVar
+	(*FaasFunction)(nil),               // 28: ark.v1.FaasFunction
+	(*ListFaasFunctionsRequest)(nil),   // 29: ark.v1.ListFaasFunctionsRequest
+	(*ListFaasFunctionsResponse)(nil),  // 30: ark.v1.ListFaasFunctionsResponse
+	(*GetFaasFunctionRequest)(nil),     // 31: ark.v1.GetFaasFunctionRequest
+	(*GetFaasFunctionResponse)(nil),    // 32: ark.v1.GetFaasFunctionResponse
+	(*CreateFaasFunctionRequest)(nil),  // 33: ark.v1.CreateFaasFunctionRequest
+	(*CreateFaasFunctionResponse)(nil), // 34: ark.v1.CreateFaasFunctionResponse
+	(*UpdateFaasFunctionRequest)(nil),  // 35: ark.v1.UpdateFaasFunctionRequest
+	(*UpdateFaasFunctionResponse)(nil), // 36: ark.v1.UpdateFaasFunctionResponse
+	(*DeleteFaasFunctionRequest)(nil),  // 37: ark.v1.DeleteFaasFunctionRequest
+	(*DeleteFaasFunctionResponse)(nil), // 38: ark.v1.DeleteFaasFunctionResponse
+	(*InvokeFaasFunctionRequest)(nil),  // 39: ark.v1.InvokeFaasFunctionRequest
+	(*InvokeFaasFunctionResponse)(nil), // 40: ark.v1.InvokeFaasFunctionResponse
+	(*WatchFaasFunctionsRequest)(nil),  // 41: ark.v1.WatchFaasFunctionsRequest
+	(*WatchFaasFunctionsResponse)(nil), // 42: ark.v1.WatchFaasFunctionsResponse
+	nil,                                // 43: ark.v1.EnablePluginRequest.SecretValuesEntry
+	nil,                                // 44: ark.v1.UpdatePluginConfigRequest.SecretValuesEntry
+	(*timestamppb.Timestamp)(nil),      // 45: google.protobuf.Timestamp
+	(*MutationReceipt)(nil),            // 46: ark.v1.MutationReceipt
+	(WatchEventType)(0),                // 47: ark.v1.WatchEventType
 }
 var file_ark_v1_plugin_proto_depIdxs = []int32{
-	1,  // 0: ark.v1.PluginUiHooks.sidebar_menu:type_name -> ark.v1.SidebarMenuHook
-	2,  // 1: ark.v1.PluginUiHooks.inspector_tabs:type_name -> ark.v1.InspectorTabHook
-	0,  // 2: ark.v1.PluginManifest.status:type_name -> ark.v1.PluginStatus
-	3,  // 3: ark.v1.PluginManifest.ui_hooks:type_name -> ark.v1.PluginUiHooks
-	4,  // 4: ark.v1.ListPluginsResponse.plugins:type_name -> ark.v1.PluginManifest
-	4,  // 5: ark.v1.GetPluginResponse.plugin:type_name -> ark.v1.PluginManifest
-	4,  // 6: ark.v1.EnablePluginResponse.plugin:type_name -> ark.v1.PluginManifest
-	15, // 7: ark.v1.EnablePluginResponse.receipt:type_name -> ark.v1.MutationReceipt
-	4,  // 8: ark.v1.DisablePluginResponse.plugin:type_name -> ark.v1.PluginManifest
-	15, // 9: ark.v1.DisablePluginResponse.receipt:type_name -> ark.v1.MutationReceipt
-	16, // 10: ark.v1.WatchPluginsResponse.event_type:type_name -> ark.v1.WatchEventType
-	4,  // 11: ark.v1.WatchPluginsResponse.plugin:type_name -> ark.v1.PluginManifest
-	5,  // 12: ark.v1.PluginService.ListPlugins:input_type -> ark.v1.ListPluginsRequest
-	7,  // 13: ark.v1.PluginService.GetPlugin:input_type -> ark.v1.GetPluginRequest
-	9,  // 14: ark.v1.PluginService.EnablePlugin:input_type -> ark.v1.EnablePluginRequest
-	11, // 15: ark.v1.PluginService.DisablePlugin:input_type -> ark.v1.DisablePluginRequest
-	13, // 16: ark.v1.PluginService.WatchPlugins:input_type -> ark.v1.WatchPluginsRequest
-	6,  // 17: ark.v1.PluginService.ListPlugins:output_type -> ark.v1.ListPluginsResponse
-	8,  // 18: ark.v1.PluginService.GetPlugin:output_type -> ark.v1.GetPluginResponse
-	10, // 19: ark.v1.PluginService.EnablePlugin:output_type -> ark.v1.EnablePluginResponse
-	12, // 20: ark.v1.PluginService.DisablePlugin:output_type -> ark.v1.DisablePluginResponse
-	14, // 21: ark.v1.PluginService.WatchPlugins:output_type -> ark.v1.WatchPluginsResponse
-	17, // [17:22] is the sub-list for method output_type
-	12, // [12:17] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	2,  // 0: ark.v1.PluginUiHooks.sidebar_menu:type_name -> ark.v1.SidebarMenuHook
+	3,  // 1: ark.v1.PluginUiHooks.inspector_tabs:type_name -> ark.v1.InspectorTabHook
+	45, // 2: ark.v1.PluginSecretKeyStatus.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 3: ark.v1.PluginManifest.status:type_name -> ark.v1.PluginStatus
+	4,  // 4: ark.v1.PluginManifest.ui_hooks:type_name -> ark.v1.PluginUiHooks
+	5,  // 5: ark.v1.PluginManifest.secret_keys:type_name -> ark.v1.PluginSecretKeyStatus
+	45, // 6: ark.v1.PluginManifest.last_reconciled_at:type_name -> google.protobuf.Timestamp
+	6,  // 7: ark.v1.ListPluginsResponse.plugins:type_name -> ark.v1.PluginManifest
+	6,  // 8: ark.v1.GetPluginResponse.plugin:type_name -> ark.v1.PluginManifest
+	43, // 9: ark.v1.EnablePluginRequest.secret_values:type_name -> ark.v1.EnablePluginRequest.SecretValuesEntry
+	6,  // 10: ark.v1.EnablePluginResponse.plugin:type_name -> ark.v1.PluginManifest
+	46, // 11: ark.v1.EnablePluginResponse.receipt:type_name -> ark.v1.MutationReceipt
+	6,  // 12: ark.v1.DisablePluginResponse.plugin:type_name -> ark.v1.PluginManifest
+	46, // 13: ark.v1.DisablePluginResponse.receipt:type_name -> ark.v1.MutationReceipt
+	47, // 14: ark.v1.WatchPluginsResponse.event_type:type_name -> ark.v1.WatchEventType
+	6,  // 15: ark.v1.WatchPluginsResponse.plugin:type_name -> ark.v1.PluginManifest
+	44, // 16: ark.v1.UpdatePluginConfigRequest.secret_values:type_name -> ark.v1.UpdatePluginConfigRequest.SecretValuesEntry
+	6,  // 17: ark.v1.UpdatePluginConfigResponse.plugin:type_name -> ark.v1.PluginManifest
+	46, // 18: ark.v1.UpdatePluginConfigResponse.receipt:type_name -> ark.v1.MutationReceipt
+	20, // 19: ark.v1.GetDnsDhcpStatusResponse.targets:type_name -> ark.v1.DnsDhcpTargetStatus
+	45, // 20: ark.v1.GetDnsDhcpStatusResponse.last_synced_at:type_name -> google.protobuf.Timestamp
+	19, // 21: ark.v1.PreviewDnsDhcpSyncResponse.leases:type_name -> ark.v1.DnsDhcpLeaseEntry
+	20, // 22: ark.v1.TriggerDnsDhcpSyncResponse.targets:type_name -> ark.v1.DnsDhcpTargetStatus
+	45, // 23: ark.v1.TriggerDnsDhcpSyncResponse.synced_at:type_name -> google.protobuf.Timestamp
+	46, // 24: ark.v1.TriggerDnsDhcpSyncResponse.receipt:type_name -> ark.v1.MutationReceipt
+	27, // 25: ark.v1.FaasFunction.env:type_name -> ark.v1.FaasEnvVar
+	1,  // 26: ark.v1.FaasFunction.phase:type_name -> ark.v1.FaasFunctionPhase
+	45, // 27: ark.v1.FaasFunction.last_used_at:type_name -> google.protobuf.Timestamp
+	45, // 28: ark.v1.FaasFunction.created_at:type_name -> google.protobuf.Timestamp
+	28, // 29: ark.v1.ListFaasFunctionsResponse.functions:type_name -> ark.v1.FaasFunction
+	28, // 30: ark.v1.GetFaasFunctionResponse.function:type_name -> ark.v1.FaasFunction
+	27, // 31: ark.v1.CreateFaasFunctionRequest.env:type_name -> ark.v1.FaasEnvVar
+	28, // 32: ark.v1.CreateFaasFunctionResponse.function:type_name -> ark.v1.FaasFunction
+	46, // 33: ark.v1.CreateFaasFunctionResponse.receipt:type_name -> ark.v1.MutationReceipt
+	27, // 34: ark.v1.UpdateFaasFunctionRequest.env:type_name -> ark.v1.FaasEnvVar
+	28, // 35: ark.v1.UpdateFaasFunctionResponse.function:type_name -> ark.v1.FaasFunction
+	46, // 36: ark.v1.UpdateFaasFunctionResponse.receipt:type_name -> ark.v1.MutationReceipt
+	46, // 37: ark.v1.DeleteFaasFunctionResponse.receipt:type_name -> ark.v1.MutationReceipt
+	47, // 38: ark.v1.WatchFaasFunctionsResponse.event_type:type_name -> ark.v1.WatchEventType
+	28, // 39: ark.v1.WatchFaasFunctionsResponse.function:type_name -> ark.v1.FaasFunction
+	7,  // 40: ark.v1.PluginService.ListPlugins:input_type -> ark.v1.ListPluginsRequest
+	9,  // 41: ark.v1.PluginService.GetPlugin:input_type -> ark.v1.GetPluginRequest
+	11, // 42: ark.v1.PluginService.EnablePlugin:input_type -> ark.v1.EnablePluginRequest
+	13, // 43: ark.v1.PluginService.DisablePlugin:input_type -> ark.v1.DisablePluginRequest
+	15, // 44: ark.v1.PluginService.WatchPlugins:input_type -> ark.v1.WatchPluginsRequest
+	17, // 45: ark.v1.PluginConfigService.UpdatePluginConfig:input_type -> ark.v1.UpdatePluginConfigRequest
+	21, // 46: ark.v1.DnsDhcpService.GetDnsDhcpStatus:input_type -> ark.v1.GetDnsDhcpStatusRequest
+	23, // 47: ark.v1.DnsDhcpService.PreviewDnsDhcpSync:input_type -> ark.v1.PreviewDnsDhcpSyncRequest
+	25, // 48: ark.v1.DnsDhcpService.TriggerDnsDhcpSync:input_type -> ark.v1.TriggerDnsDhcpSyncRequest
+	29, // 49: ark.v1.FaasService.ListFaasFunctions:input_type -> ark.v1.ListFaasFunctionsRequest
+	31, // 50: ark.v1.FaasService.GetFaasFunction:input_type -> ark.v1.GetFaasFunctionRequest
+	33, // 51: ark.v1.FaasService.CreateFaasFunction:input_type -> ark.v1.CreateFaasFunctionRequest
+	35, // 52: ark.v1.FaasService.UpdateFaasFunction:input_type -> ark.v1.UpdateFaasFunctionRequest
+	37, // 53: ark.v1.FaasService.DeleteFaasFunction:input_type -> ark.v1.DeleteFaasFunctionRequest
+	39, // 54: ark.v1.FaasService.InvokeFaasFunction:input_type -> ark.v1.InvokeFaasFunctionRequest
+	41, // 55: ark.v1.FaasService.WatchFaasFunctions:input_type -> ark.v1.WatchFaasFunctionsRequest
+	8,  // 56: ark.v1.PluginService.ListPlugins:output_type -> ark.v1.ListPluginsResponse
+	10, // 57: ark.v1.PluginService.GetPlugin:output_type -> ark.v1.GetPluginResponse
+	12, // 58: ark.v1.PluginService.EnablePlugin:output_type -> ark.v1.EnablePluginResponse
+	14, // 59: ark.v1.PluginService.DisablePlugin:output_type -> ark.v1.DisablePluginResponse
+	16, // 60: ark.v1.PluginService.WatchPlugins:output_type -> ark.v1.WatchPluginsResponse
+	18, // 61: ark.v1.PluginConfigService.UpdatePluginConfig:output_type -> ark.v1.UpdatePluginConfigResponse
+	22, // 62: ark.v1.DnsDhcpService.GetDnsDhcpStatus:output_type -> ark.v1.GetDnsDhcpStatusResponse
+	24, // 63: ark.v1.DnsDhcpService.PreviewDnsDhcpSync:output_type -> ark.v1.PreviewDnsDhcpSyncResponse
+	26, // 64: ark.v1.DnsDhcpService.TriggerDnsDhcpSync:output_type -> ark.v1.TriggerDnsDhcpSyncResponse
+	30, // 65: ark.v1.FaasService.ListFaasFunctions:output_type -> ark.v1.ListFaasFunctionsResponse
+	32, // 66: ark.v1.FaasService.GetFaasFunction:output_type -> ark.v1.GetFaasFunctionResponse
+	34, // 67: ark.v1.FaasService.CreateFaasFunction:output_type -> ark.v1.CreateFaasFunctionResponse
+	36, // 68: ark.v1.FaasService.UpdateFaasFunction:output_type -> ark.v1.UpdateFaasFunctionResponse
+	38, // 69: ark.v1.FaasService.DeleteFaasFunction:output_type -> ark.v1.DeleteFaasFunctionResponse
+	40, // 70: ark.v1.FaasService.InvokeFaasFunction:output_type -> ark.v1.InvokeFaasFunctionResponse
+	42, // 71: ark.v1.FaasService.WatchFaasFunctions:output_type -> ark.v1.WatchFaasFunctionsResponse
+	56, // [56:72] is the sub-list for method output_type
+	40, // [40:56] is the sub-list for method input_type
+	40, // [40:40] is the sub-list for extension type_name
+	40, // [40:40] is the sub-list for extension extendee
+	0,  // [0:40] is the sub-list for field type_name
 }
 
 func init() { file_ark_v1_plugin_proto_init() }
@@ -994,10 +3197,10 @@ func file_ark_v1_plugin_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ark_v1_plugin_proto_rawDesc), len(file_ark_v1_plugin_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   14,
+			NumEnums:      2,
+			NumMessages:   43,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   4,
 		},
 		GoTypes:           file_ark_v1_plugin_proto_goTypes,
 		DependencyIndexes: file_ark_v1_plugin_proto_depIdxs,

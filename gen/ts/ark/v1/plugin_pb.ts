@@ -6,13 +6,15 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { MutationReceipt, WatchEventType } from "./common_pb";
 import { file_ark_v1_common } from "./common_pb";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file ark/v1/plugin.proto.
  */
 export const file_ark_v1_plugin: GenFile = /*@__PURE__*/
-  fileDesc("ChNhcmsvdjEvcGx1Z2luLnByb3RvEgZhcmsudjEiXQoPU2lkZWJhck1lbnVIb29rEgoKAmlkGAEgASgJEg0KBWxhYmVsGAIgASgJEgwKBGljb24YAyABKAkSEgoKcm91dGVfcGF0aBgEIAEoCRINCgVvcmRlchgFIAEoDSJYChBJbnNwZWN0b3JUYWJIb29rEgoKAmlkGAEgASgJEhUKDXRhcmdldF9kb21haW4YAiABKAkSDQoFbGFiZWwYAyABKAkSEgoKc2NoZW1hX3JlZhgEIAEoCSKOAQoNUGx1Z2luVWlIb29rcxItCgxzaWRlYmFyX21lbnUYASADKAsyFy5hcmsudjEuU2lkZWJhck1lbnVIb29rEjAKDmluc3BlY3Rvcl90YWJzGAIgAygLMhguYXJrLnYxLkluc3BlY3RvclRhYkhvb2sSHAoUc2V0dGluZ3Nfc2NoZW1hX2pzb24YAyABKAki7gEKDlBsdWdpbk1hbmlmZXN0EgoKAmlkGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRIPCgd2ZXJzaW9uGAMgASgJEhMKC2Rlc2NyaXB0aW9uGAQgASgJEhEKCWNoYXJ0X3JlZhgFIAEoCRIkCgZzdGF0dXMYBiABKA4yFC5hcmsudjEuUGx1Z2luU3RhdHVzEh0KFXJlcXVpcmVkX2NhcGFiaWxpdGllcxgHIAMoCRInCgh1aV9ob29rcxgIIAEoCzIVLmFyay52MS5QbHVnaW5VaUhvb2tzEhMKC2NvbmZpZ19qc29uGAkgASgJIhQKEkxpc3RQbHVnaW5zUmVxdWVzdCI+ChNMaXN0UGx1Z2luc1Jlc3BvbnNlEicKB3BsdWdpbnMYASADKAsyFi5hcmsudjEuUGx1Z2luTWFuaWZlc3QiHgoQR2V0UGx1Z2luUmVxdWVzdBIKCgJpZBgBIAEoCSI7ChFHZXRQbHVnaW5SZXNwb25zZRImCgZwbHVnaW4YASABKAsyFi5hcmsudjEuUGx1Z2luTWFuaWZlc3QiNgoTRW5hYmxlUGx1Z2luUmVxdWVzdBIKCgJpZBgBIAEoCRITCgtjb25maWdfanNvbhgCIAEoCSJoChRFbmFibGVQbHVnaW5SZXNwb25zZRImCgZwbHVnaW4YASABKAsyFi5hcmsudjEuUGx1Z2luTWFuaWZlc3QSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiIgoURGlzYWJsZVBsdWdpblJlcXVlc3QSCgoCaWQYASABKAkiaQoVRGlzYWJsZVBsdWdpblJlc3BvbnNlEiYKBnBsdWdpbhgBIAEoCzIWLmFyay52MS5QbHVnaW5NYW5pZmVzdBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCIVChNXYXRjaFBsdWdpbnNSZXF1ZXN0ImoKFFdhdGNoUGx1Z2luc1Jlc3BvbnNlEioKCmV2ZW50X3R5cGUYASABKA4yFi5hcmsudjEuV2F0Y2hFdmVudFR5cGUSJgoGcGx1Z2luGAIgASgLMhYuYXJrLnYxLlBsdWdpbk1hbmlmZXN0KrsBCgxQbHVnaW5TdGF0dXMSHQoZUExVR0lOX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF1BMVUdJTl9TVEFUVVNfQVZBSUxBQkxFEAESHQoZUExVR0lOX1NUQVRVU19SRUNPTkNJTElORxACEhgKFFBMVUdJTl9TVEFUVVNfQUNUSVZFEAMSGgoWUExVR0lOX1NUQVRVU19ERUdSQURFRBAEEhoKFlBMVUdJTl9TVEFUVVNfRElTQUJMRUQQBTL/AgoNUGx1Z2luU2VydmljZRJGCgtMaXN0UGx1Z2lucxIaLmFyay52MS5MaXN0UGx1Z2luc1JlcXVlc3QaGy5hcmsudjEuTGlzdFBsdWdpbnNSZXNwb25zZRJACglHZXRQbHVnaW4SGC5hcmsudjEuR2V0UGx1Z2luUmVxdWVzdBoZLmFyay52MS5HZXRQbHVnaW5SZXNwb25zZRJJCgxFbmFibGVQbHVnaW4SGy5hcmsudjEuRW5hYmxlUGx1Z2luUmVxdWVzdBocLmFyay52MS5FbmFibGVQbHVnaW5SZXNwb25zZRJMCg1EaXNhYmxlUGx1Z2luEhwuYXJrLnYxLkRpc2FibGVQbHVnaW5SZXF1ZXN0Gh0uYXJrLnYxLkRpc2FibGVQbHVnaW5SZXNwb25zZRJLCgxXYXRjaFBsdWdpbnMSGy5hcmsudjEuV2F0Y2hQbHVnaW5zUmVxdWVzdBocLmFyay52MS5XYXRjaFBsdWdpbnNSZXNwb25zZTABQokBCgpjb20uYXJrLnYxQgtQbHVnaW5Qcm90b1ABWjVnaXRodWIuY29tL2Fyay1jbG91ZC1vcy9hcmstcHJvdG8vZ2VuL2dvL2Fyay92MTthcmt2MaICA0FYWKoCBkFyay5WMcoCBkFya1xWMeICEkFya1xWMVxHUEJNZXRhZGF0YeoCB0Fyazo6VjFiBnByb3RvMw", [file_ark_v1_common]);
+  fileDesc("ChNhcmsvdjEvcGx1Z2luLnByb3RvEgZhcmsudjEiXQoPU2lkZWJhck1lbnVIb29rEgoKAmlkGAEgASgJEg0KBWxhYmVsGAIgASgJEgwKBGljb24YAyABKAkSEgoKcm91dGVfcGF0aBgEIAEoCRINCgVvcmRlchgFIAEoDSJYChBJbnNwZWN0b3JUYWJIb29rEgoKAmlkGAEgASgJEhUKDXRhcmdldF9kb21haW4YAiABKAkSDQoFbGFiZWwYAyABKAkSEgoKc2NoZW1hX3JlZhgEIAEoCSKOAQoNUGx1Z2luVWlIb29rcxItCgxzaWRlYmFyX21lbnUYASADKAsyFy5hcmsudjEuU2lkZWJhck1lbnVIb29rEjAKDmluc3BlY3Rvcl90YWJzGAIgAygLMhguYXJrLnYxLkluc3BlY3RvclRhYkhvb2sSHAoUc2V0dGluZ3Nfc2NoZW1hX2pzb24YAyABKAkijwEKFVBsdWdpblNlY3JldEtleVN0YXR1cxILCgNrZXkYASABKAkSEgoKY29uZmlndXJlZBgCIAEoCBIQCghyZXF1aXJlZBgDIAEoCBITCgtkZXNjcmlwdGlvbhgEIAEoCRIuCgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCLQAwoOUGx1Z2luTWFuaWZlc3QSCgoCaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEg8KB3ZlcnNpb24YAyABKAkSEwoLZGVzY3JpcHRpb24YBCABKAkSEQoJY2hhcnRfcmVmGAUgASgJEiQKBnN0YXR1cxgGIAEoDjIULmFyay52MS5QbHVnaW5TdGF0dXMSHQoVcmVxdWlyZWRfY2FwYWJpbGl0aWVzGAcgAygJEicKCHVpX2hvb2tzGAggASgLMhUuYXJrLnYxLlBsdWdpblVpSG9va3MSEwoLY29uZmlnX2pzb24YCSABKAkSFQoNc3RhdHVzX2RldGFpbBgKIAEoCRISCgpyZWFkeV9wb2RzGAsgASgNEhQKDGRlc2lyZWRfcG9kcxgMIAEoDRIyCgtzZWNyZXRfa2V5cxgNIAMoCzIdLmFyay52MS5QbHVnaW5TZWNyZXRLZXlTdGF0dXMSFwoPYWN0aXZlX2VuZHBvaW50GA4gASgJEhoKEmhlbG1fcmVsZWFzZV9yZWFkeRgPIAEoCBI2ChJsYXN0X3JlY29uY2lsZWRfYXQYECABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIhQKEkxpc3RQbHVnaW5zUmVxdWVzdCI+ChNMaXN0UGx1Z2luc1Jlc3BvbnNlEicKB3BsdWdpbnMYASADKAsyFi5hcmsudjEuUGx1Z2luTWFuaWZlc3QiHgoQR2V0UGx1Z2luUmVxdWVzdBIKCgJpZBgBIAEoCSI7ChFHZXRQbHVnaW5SZXNwb25zZRImCgZwbHVnaW4YASABKAsyFi5hcmsudjEuUGx1Z2luTWFuaWZlc3QisQEKE0VuYWJsZVBsdWdpblJlcXVlc3QSCgoCaWQYASABKAkSEwoLY29uZmlnX2pzb24YAiABKAkSRAoNc2VjcmV0X3ZhbHVlcxgDIAMoCzItLmFyay52MS5FbmFibGVQbHVnaW5SZXF1ZXN0LlNlY3JldFZhbHVlc0VudHJ5GjMKEVNlY3JldFZhbHVlc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiaAoURW5hYmxlUGx1Z2luUmVzcG9uc2USJgoGcGx1Z2luGAEgASgLMhYuYXJrLnYxLlBsdWdpbk1hbmlmZXN0EigKB3JlY2VpcHQYAiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IjkKFERpc2FibGVQbHVnaW5SZXF1ZXN0EgoKAmlkGAEgASgJEhUKDXB1cmdlX3NlY3JldHMYAiABKAgiaQoVRGlzYWJsZVBsdWdpblJlc3BvbnNlEiYKBnBsdWdpbhgBIAEoCzIWLmFyay52MS5QbHVnaW5NYW5pZmVzdBIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCIVChNXYXRjaFBsdWdpbnNSZXF1ZXN0ImoKFFdhdGNoUGx1Z2luc1Jlc3BvbnNlEioKCmV2ZW50X3R5cGUYASABKA4yFi5hcmsudjEuV2F0Y2hFdmVudFR5cGUSJgoGcGx1Z2luGAIgASgLMhYuYXJrLnYxLlBsdWdpbk1hbmlmZXN0ItkBChlVcGRhdGVQbHVnaW5Db25maWdSZXF1ZXN0EgoKAmlkGAEgASgJEhMKC2NvbmZpZ19qc29uGAIgASgJEkoKDXNlY3JldF92YWx1ZXMYAyADKAsyMy5hcmsudjEuVXBkYXRlUGx1Z2luQ29uZmlnUmVxdWVzdC5TZWNyZXRWYWx1ZXNFbnRyeRIaChJkZWxldGVfc2VjcmV0X2tleXMYBCADKAkaMwoRU2VjcmV0VmFsdWVzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJuChpVcGRhdGVQbHVnaW5Db25maWdSZXNwb25zZRImCgZwbHVnaW4YASABKAsyFi5hcmsudjEuUGx1Z2luTWFuaWZlc3QSKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQitAEKEURuc0RoY3BMZWFzZUVudHJ5EhAKCGhvc3RuYW1lGAEgASgJEhIKCmlwX2FkZHJlc3MYAiABKAkSEwoLbWFjX2FkZHJlc3MYAyABKAkSEQoJc3VibmV0X2lkGAQgASgJEhMKC3N1Ym5ldF9jaWRyGAUgASgJEhIKCmdhdGV3YXlfaXAYBiABKAkSEwoLdHRsX3NlY29uZHMYByABKA0SEwoLd29ya2xvYWRfaWQYCCABKAkibwoTRG5zRGhjcFRhcmdldFN0YXR1cxIOCgZ0YXJnZXQYASABKAkSEgoKY29uZmlndXJlZBgCIAEoCBIOCgZzeW5jZWQYAyABKAgSEwoLc3RhdHVzX2NvZGUYBCABKA0SDwoHbWVzc2FnZRgFIAEoCSIsChdHZXREbnNEaGNwU3RhdHVzUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkiyAEKGEdldERuc0RoY3BTdGF0dXNSZXNwb25zZRIMCgR6b25lGAEgASgJEhMKC2xlYXNlX2NvdW50GAIgASgNEhMKC2xhc3Rfc2VyaWFsGAMgASgNEiwKB3RhcmdldHMYBCADKAsyGy5hcmsudjEuRG5zRGhjcFRhcmdldFN0YXR1cxIyCg5sYXN0X3N5bmNlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEgoKbGFzdF9lcnJvchgGIAEoCSJYChlQcmV2aWV3RG5zRGhjcFN5bmNSZXF1ZXN0EhEKCXRlbmFudF9pZBgBIAEoCRIRCglzdWJuZXRfaWQYAiABKAkSFQoNem9uZV9vdmVycmlkZRgDIAEoCSKyAQoaUHJldmlld0Ruc0RoY3BTeW5jUmVzcG9uc2USDAoEem9uZRgBIAEoCRIOCgZzZXJpYWwYAiABKA0SKQoGbGVhc2VzGAMgAygLMhkuYXJrLnYxLkRuc0RoY3BMZWFzZUVudHJ5EhcKD2tlYV9jb25maWdfanNvbhgEIAEoCRIUCgxjb3JlZG5zX3pvbmUYBSABKAkSHAoUcG93ZXJkbnNfcnJzZXRzX2pzb24YBiABKAkiWAoZVHJpZ2dlckRuc0RoY3BTeW5jUmVxdWVzdBIRCgl0ZW5hbnRfaWQYASABKAkSEQoJc3VibmV0X2lkGAIgASgJEhUKDXpvbmVfb3ZlcnJpZGUYAyABKAki1gEKGlRyaWdnZXJEbnNEaGNwU3luY1Jlc3BvbnNlEgwKBHpvbmUYASABKAkSDgoGc2VyaWFsGAIgASgNEhMKC2xlYXNlX2NvdW50GAMgASgNEiwKB3RhcmdldHMYBCADKAsyGy5hcmsudjEuRG5zRGhjcFRhcmdldFN0YXR1cxItCglzeW5jZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEigKB3JlY2VpcHQYBiABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0IikKCkZhYXNFbnZWYXISDAoEbmFtZRgBIAEoCRINCgV2YWx1ZRgCIAEoCSKXBAoMRmFhc0Z1bmN0aW9uEgwKBG5hbWUYASABKAkSDQoFaW1hZ2UYAiABKAkSGgoScnVudGltZV9jbGFzc19uYW1lGAMgASgJEiAKGHJlc29sdmVkX3J1bnRpbWVfaGFuZGxlchgEIAEoCRIYChBpZGxlX3R0bF9zZWNvbmRzGAUgASgNEhcKD21heF9jb25jdXJyZW5jeRgGIAEoDRIUCgxtaW5fcmVwbGljYXMYByABKA0SFAoMbWF4X3JlcGxpY2FzGAggASgNEh8KA2VudhgJIAMoCzISLmFyay52MS5GYWFzRW52VmFyEigKBXBoYXNlGAogASgOMhkuYXJrLnYxLkZhYXNGdW5jdGlvblBoYXNlEhYKDnJlYWR5X3JlcGxpY2FzGAsgASgNEhgKEGRlc2lyZWRfcmVwbGljYXMYDCABKA0SFwoPYWN0aXZlX3JlcXVlc3RzGA0gASgNEhMKC2NvbGRfc3RhcnRzGA4gASgEEhcKD2NvYWxlc2NlZF93YWl0cxgPIAEoBBIQCghlbmRwb2ludBgQIAEoCRIVCg1zdGF0dXNfZGV0YWlsGBEgASgJEjAKDGxhc3RfdXNlZF9hdBgSIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKY3JlYXRlZF9hdBgTIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiGgoYTGlzdEZhYXNGdW5jdGlvbnNSZXF1ZXN0IkQKGUxpc3RGYWFzRnVuY3Rpb25zUmVzcG9uc2USJwoJZnVuY3Rpb25zGAEgAygLMhQuYXJrLnYxLkZhYXNGdW5jdGlvbiImChZHZXRGYWFzRnVuY3Rpb25SZXF1ZXN0EgwKBG5hbWUYASABKAkiQQoXR2V0RmFhc0Z1bmN0aW9uUmVzcG9uc2USJgoIZnVuY3Rpb24YASABKAsyFC5hcmsudjEuRmFhc0Z1bmN0aW9uIqgBChlDcmVhdGVGYWFzRnVuY3Rpb25SZXF1ZXN0EgwKBG5hbWUYASABKAkSDQoFaW1hZ2UYAiABKAkSGgoScnVudGltZV9jbGFzc19uYW1lGAMgASgJEhgKEGlkbGVfdHRsX3NlY29uZHMYBCABKA0SFwoPbWF4X2NvbmN1cnJlbmN5GAUgASgNEh8KA2VudhgGIAMoCzISLmFyay52MS5GYWFzRW52VmFyIm4KGkNyZWF0ZUZhYXNGdW5jdGlvblJlc3BvbnNlEiYKCGZ1bmN0aW9uGAEgASgLMhQuYXJrLnYxLkZhYXNGdW5jdGlvbhIoCgdyZWNlaXB0GAIgASgLMhcuYXJrLnYxLk11dGF0aW9uUmVjZWlwdCKoAQoZVXBkYXRlRmFhc0Z1bmN0aW9uUmVxdWVzdBIMCgRuYW1lGAEgASgJEg0KBWltYWdlGAIgASgJEhoKEnJ1bnRpbWVfY2xhc3NfbmFtZRgDIAEoCRIYChBpZGxlX3R0bF9zZWNvbmRzGAQgASgNEhcKD21heF9jb25jdXJyZW5jeRgFIAEoDRIfCgNlbnYYBiADKAsyEi5hcmsudjEuRmFhc0VudlZhciJuChpVcGRhdGVGYWFzRnVuY3Rpb25SZXNwb25zZRImCghmdW5jdGlvbhgBIAEoCzIULmFyay52MS5GYWFzRnVuY3Rpb24SKAoHcmVjZWlwdBgCIAEoCzIXLmFyay52MS5NdXRhdGlvblJlY2VpcHQiKQoZRGVsZXRlRmFhc0Z1bmN0aW9uUmVxdWVzdBIMCgRuYW1lGAEgASgJIkYKGkRlbGV0ZUZhYXNGdW5jdGlvblJlc3BvbnNlEigKB3JlY2VpcHQYASABKAsyFy5hcmsudjEuTXV0YXRpb25SZWNlaXB0ImQKGUludm9rZUZhYXNGdW5jdGlvblJlcXVlc3QSDAoEbmFtZRgBIAEoCRIPCgdwYXlsb2FkGAIgASgMEhQKDGNvbnRlbnRfdHlwZRgDIAEoCRISCgp0aW1lb3V0X21zGAQgASgNIoABChpJbnZva2VGYWFzRnVuY3Rpb25SZXNwb25zZRITCgtzdGF0dXNfY29kZRgBIAEoDRIMCgRib2R5GAIgASgMEhQKDGNvbnRlbnRfdHlwZRgDIAEoCRITCgtkdXJhdGlvbl9tcxgEIAEoDRIUCgxjb2xkX3N0YXJ0ZWQYBSABKAgiGwoZV2F0Y2hGYWFzRnVuY3Rpb25zUmVxdWVzdCKGAQoaV2F0Y2hGYWFzRnVuY3Rpb25zUmVzcG9uc2USKgoKZXZlbnRfdHlwZRgBIAEoDjIWLmFyay52MS5XYXRjaEV2ZW50VHlwZRImCghmdW5jdGlvbhgCIAEoCzIULmFyay52MS5GYWFzRnVuY3Rpb24SFAoMZGVsZXRlZF9uYW1lGAMgASgJKrsBCgxQbHVnaW5TdGF0dXMSHQoZUExVR0lOX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF1BMVUdJTl9TVEFUVVNfQVZBSUxBQkxFEAESHQoZUExVR0lOX1NUQVRVU19SRUNPTkNJTElORxACEhgKFFBMVUdJTl9TVEFUVVNfQUNUSVZFEAMSGgoWUExVR0lOX1NUQVRVU19ERUdSQURFRBAEEhoKFlBMVUdJTl9TVEFUVVNfRElTQUJMRUQQBSruAQoRRmFhc0Z1bmN0aW9uUGhhc2USIwofRkFBU19GVU5DVElPTl9QSEFTRV9VTlNQRUNJRklFRBAAEiYKIkZBQVNfRlVOQ1RJT05fUEhBU0VfU0NBTEVEX1RPX1pFUk8QARIlCiFGQUFTX0ZVTkNUSU9OX1BIQVNFX0NPTERfU1RBUlRJTkcQAhIdChlGQUFTX0ZVTkNUSU9OX1BIQVNFX1JFQURZEAMSJAogRkFBU19GVU5DVElPTl9QSEFTRV9TQ0FMSU5HX0RPV04QBBIgChxGQUFTX0ZVTkNUSU9OX1BIQVNFX0RFR1JBREVEEAUy/wIKDVBsdWdpblNlcnZpY2USRgoLTGlzdFBsdWdpbnMSGi5hcmsudjEuTGlzdFBsdWdpbnNSZXF1ZXN0GhsuYXJrLnYxLkxpc3RQbHVnaW5zUmVzcG9uc2USQAoJR2V0UGx1Z2luEhguYXJrLnYxLkdldFBsdWdpblJlcXVlc3QaGS5hcmsudjEuR2V0UGx1Z2luUmVzcG9uc2USSQoMRW5hYmxlUGx1Z2luEhsuYXJrLnYxLkVuYWJsZVBsdWdpblJlcXVlc3QaHC5hcmsudjEuRW5hYmxlUGx1Z2luUmVzcG9uc2USTAoNRGlzYWJsZVBsdWdpbhIcLmFyay52MS5EaXNhYmxlUGx1Z2luUmVxdWVzdBodLmFyay52MS5EaXNhYmxlUGx1Z2luUmVzcG9uc2USSwoMV2F0Y2hQbHVnaW5zEhsuYXJrLnYxLldhdGNoUGx1Z2luc1JlcXVlc3QaHC5hcmsudjEuV2F0Y2hQbHVnaW5zUmVzcG9uc2UwATJyChNQbHVnaW5Db25maWdTZXJ2aWNlElsKElVwZGF0ZVBsdWdpbkNvbmZpZxIhLmFyay52MS5VcGRhdGVQbHVnaW5Db25maWdSZXF1ZXN0GiIuYXJrLnYxLlVwZGF0ZVBsdWdpbkNvbmZpZ1Jlc3BvbnNlMqECCg5EbnNEaGNwU2VydmljZRJVChBHZXREbnNEaGNwU3RhdHVzEh8uYXJrLnYxLkdldERuc0RoY3BTdGF0dXNSZXF1ZXN0GiAuYXJrLnYxLkdldERuc0RoY3BTdGF0dXNSZXNwb25zZRJbChJQcmV2aWV3RG5zRGhjcFN5bmMSIS5hcmsudjEuUHJldmlld0Ruc0RoY3BTeW5jUmVxdWVzdBoiLmFyay52MS5QcmV2aWV3RG5zRGhjcFN5bmNSZXNwb25zZRJbChJUcmlnZ2VyRG5zRGhjcFN5bmMSIS5hcmsudjEuVHJpZ2dlckRuc0RoY3BTeW5jUmVxdWVzdBoiLmFyay52MS5UcmlnZ2VyRG5zRGhjcFN5bmNSZXNwb25zZTKOBQoLRmFhc1NlcnZpY2USWAoRTGlzdEZhYXNGdW5jdGlvbnMSIC5hcmsudjEuTGlzdEZhYXNGdW5jdGlvbnNSZXF1ZXN0GiEuYXJrLnYxLkxpc3RGYWFzRnVuY3Rpb25zUmVzcG9uc2USUgoPR2V0RmFhc0Z1bmN0aW9uEh4uYXJrLnYxLkdldEZhYXNGdW5jdGlvblJlcXVlc3QaHy5hcmsudjEuR2V0RmFhc0Z1bmN0aW9uUmVzcG9uc2USWwoSQ3JlYXRlRmFhc0Z1bmN0aW9uEiEuYXJrLnYxLkNyZWF0ZUZhYXNGdW5jdGlvblJlcXVlc3QaIi5hcmsudjEuQ3JlYXRlRmFhc0Z1bmN0aW9uUmVzcG9uc2USWwoSVXBkYXRlRmFhc0Z1bmN0aW9uEiEuYXJrLnYxLlVwZGF0ZUZhYXNGdW5jdGlvblJlcXVlc3QaIi5hcmsudjEuVXBkYXRlRmFhc0Z1bmN0aW9uUmVzcG9uc2USWwoSRGVsZXRlRmFhc0Z1bmN0aW9uEiEuYXJrLnYxLkRlbGV0ZUZhYXNGdW5jdGlvblJlcXVlc3QaIi5hcmsudjEuRGVsZXRlRmFhc0Z1bmN0aW9uUmVzcG9uc2USWwoSSW52b2tlRmFhc0Z1bmN0aW9uEiEuYXJrLnYxLkludm9rZUZhYXNGdW5jdGlvblJlcXVlc3QaIi5hcmsudjEuSW52b2tlRmFhc0Z1bmN0aW9uUmVzcG9uc2USXQoSV2F0Y2hGYWFzRnVuY3Rpb25zEiEuYXJrLnYxLldhdGNoRmFhc0Z1bmN0aW9uc1JlcXVlc3QaIi5hcmsudjEuV2F0Y2hGYWFzRnVuY3Rpb25zUmVzcG9uc2UwAUKJAQoKY29tLmFyay52MUILUGx1Z2luUHJvdG9QAVo1Z2l0aHViLmNvbS9hcmstY2xvdWQtb3MvYXJrLXByb3RvL2dlbi9nby9hcmsvdjE7YXJrdjGiAgNBWFiqAgZBcmsuVjHKAgZBcmtcVjHiAhJBcmtcVjFcR1BCTWV0YWRhdGHqAgdBcms6OlYxYgZwcm90bzM", [file_ark_v1_common, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message ark.v1.SidebarMenuHook
@@ -111,6 +113,43 @@ export const PluginUiHooksSchema: GenMessage<PluginUiHooks> = /*@__PURE__*/
   messageDesc(file_ark_v1_plugin, 2);
 
 /**
+ * @generated from message ark.v1.PluginSecretKeyStatus
+ */
+export type PluginSecretKeyStatus = Message<"ark.v1.PluginSecretKeyStatus"> & {
+  /**
+   * @generated from field: string key = 1;
+   */
+  key: string;
+
+  /**
+   * @generated from field: bool configured = 2;
+   */
+  configured: boolean;
+
+  /**
+   * @generated from field: bool required = 3;
+   */
+  required: boolean;
+
+  /**
+   * @generated from field: string description = 4;
+   */
+  description: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp updated_at = 5;
+   */
+  updatedAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message ark.v1.PluginSecretKeyStatus.
+ * Use `create(PluginSecretKeyStatusSchema)` to create a new message.
+ */
+export const PluginSecretKeyStatusSchema: GenMessage<PluginSecretKeyStatus> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 3);
+
+/**
  * @generated from message ark.v1.PluginManifest
  */
 export type PluginManifest = Message<"ark.v1.PluginManifest"> & {
@@ -158,6 +197,41 @@ export type PluginManifest = Message<"ark.v1.PluginManifest"> & {
    * @generated from field: string config_json = 9;
    */
   configJson: string;
+
+  /**
+   * @generated from field: string status_detail = 10;
+   */
+  statusDetail: string;
+
+  /**
+   * @generated from field: uint32 ready_pods = 11;
+   */
+  readyPods: number;
+
+  /**
+   * @generated from field: uint32 desired_pods = 12;
+   */
+  desiredPods: number;
+
+  /**
+   * @generated from field: repeated ark.v1.PluginSecretKeyStatus secret_keys = 13;
+   */
+  secretKeys: PluginSecretKeyStatus[];
+
+  /**
+   * @generated from field: string active_endpoint = 14;
+   */
+  activeEndpoint: string;
+
+  /**
+   * @generated from field: bool helm_release_ready = 15;
+   */
+  helmReleaseReady: boolean;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp last_reconciled_at = 16;
+   */
+  lastReconciledAt?: Timestamp | undefined;
 };
 
 /**
@@ -165,7 +239,7 @@ export type PluginManifest = Message<"ark.v1.PluginManifest"> & {
  * Use `create(PluginManifestSchema)` to create a new message.
  */
 export const PluginManifestSchema: GenMessage<PluginManifest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 3);
+  messageDesc(file_ark_v1_plugin, 4);
 
 /**
  * @generated from message ark.v1.ListPluginsRequest
@@ -178,7 +252,7 @@ export type ListPluginsRequest = Message<"ark.v1.ListPluginsRequest"> & {
  * Use `create(ListPluginsRequestSchema)` to create a new message.
  */
 export const ListPluginsRequestSchema: GenMessage<ListPluginsRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 4);
+  messageDesc(file_ark_v1_plugin, 5);
 
 /**
  * @generated from message ark.v1.ListPluginsResponse
@@ -195,7 +269,7 @@ export type ListPluginsResponse = Message<"ark.v1.ListPluginsResponse"> & {
  * Use `create(ListPluginsResponseSchema)` to create a new message.
  */
 export const ListPluginsResponseSchema: GenMessage<ListPluginsResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 5);
+  messageDesc(file_ark_v1_plugin, 6);
 
 /**
  * @generated from message ark.v1.GetPluginRequest
@@ -212,7 +286,7 @@ export type GetPluginRequest = Message<"ark.v1.GetPluginRequest"> & {
  * Use `create(GetPluginRequestSchema)` to create a new message.
  */
 export const GetPluginRequestSchema: GenMessage<GetPluginRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 6);
+  messageDesc(file_ark_v1_plugin, 7);
 
 /**
  * @generated from message ark.v1.GetPluginResponse
@@ -229,7 +303,7 @@ export type GetPluginResponse = Message<"ark.v1.GetPluginResponse"> & {
  * Use `create(GetPluginResponseSchema)` to create a new message.
  */
 export const GetPluginResponseSchema: GenMessage<GetPluginResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 7);
+  messageDesc(file_ark_v1_plugin, 8);
 
 /**
  * @generated from message ark.v1.EnablePluginRequest
@@ -244,6 +318,11 @@ export type EnablePluginRequest = Message<"ark.v1.EnablePluginRequest"> & {
    * @generated from field: string config_json = 2;
    */
   configJson: string;
+
+  /**
+   * @generated from field: map<string, string> secret_values = 3;
+   */
+  secretValues: { [key: string]: string };
 };
 
 /**
@@ -251,7 +330,7 @@ export type EnablePluginRequest = Message<"ark.v1.EnablePluginRequest"> & {
  * Use `create(EnablePluginRequestSchema)` to create a new message.
  */
 export const EnablePluginRequestSchema: GenMessage<EnablePluginRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 8);
+  messageDesc(file_ark_v1_plugin, 9);
 
 /**
  * @generated from message ark.v1.EnablePluginResponse
@@ -273,7 +352,7 @@ export type EnablePluginResponse = Message<"ark.v1.EnablePluginResponse"> & {
  * Use `create(EnablePluginResponseSchema)` to create a new message.
  */
 export const EnablePluginResponseSchema: GenMessage<EnablePluginResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 9);
+  messageDesc(file_ark_v1_plugin, 10);
 
 /**
  * @generated from message ark.v1.DisablePluginRequest
@@ -283,6 +362,11 @@ export type DisablePluginRequest = Message<"ark.v1.DisablePluginRequest"> & {
    * @generated from field: string id = 1;
    */
   id: string;
+
+  /**
+   * @generated from field: bool purge_secrets = 2;
+   */
+  purgeSecrets: boolean;
 };
 
 /**
@@ -290,7 +374,7 @@ export type DisablePluginRequest = Message<"ark.v1.DisablePluginRequest"> & {
  * Use `create(DisablePluginRequestSchema)` to create a new message.
  */
 export const DisablePluginRequestSchema: GenMessage<DisablePluginRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 10);
+  messageDesc(file_ark_v1_plugin, 11);
 
 /**
  * @generated from message ark.v1.DisablePluginResponse
@@ -312,7 +396,7 @@ export type DisablePluginResponse = Message<"ark.v1.DisablePluginResponse"> & {
  * Use `create(DisablePluginResponseSchema)` to create a new message.
  */
 export const DisablePluginResponseSchema: GenMessage<DisablePluginResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 11);
+  messageDesc(file_ark_v1_plugin, 12);
 
 /**
  * @generated from message ark.v1.WatchPluginsRequest
@@ -325,7 +409,7 @@ export type WatchPluginsRequest = Message<"ark.v1.WatchPluginsRequest"> & {
  * Use `create(WatchPluginsRequestSchema)` to create a new message.
  */
 export const WatchPluginsRequestSchema: GenMessage<WatchPluginsRequest> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 12);
+  messageDesc(file_ark_v1_plugin, 13);
 
 /**
  * @generated from message ark.v1.WatchPluginsResponse
@@ -347,7 +431,811 @@ export type WatchPluginsResponse = Message<"ark.v1.WatchPluginsResponse"> & {
  * Use `create(WatchPluginsResponseSchema)` to create a new message.
  */
 export const WatchPluginsResponseSchema: GenMessage<WatchPluginsResponse> = /*@__PURE__*/
-  messageDesc(file_ark_v1_plugin, 13);
+  messageDesc(file_ark_v1_plugin, 14);
+
+/**
+ * @generated from message ark.v1.UpdatePluginConfigRequest
+ */
+export type UpdatePluginConfigRequest = Message<"ark.v1.UpdatePluginConfigRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string config_json = 2;
+   */
+  configJson: string;
+
+  /**
+   * @generated from field: map<string, string> secret_values = 3;
+   */
+  secretValues: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string delete_secret_keys = 4;
+   */
+  deleteSecretKeys: string[];
+};
+
+/**
+ * Describes the message ark.v1.UpdatePluginConfigRequest.
+ * Use `create(UpdatePluginConfigRequestSchema)` to create a new message.
+ */
+export const UpdatePluginConfigRequestSchema: GenMessage<UpdatePluginConfigRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 15);
+
+/**
+ * @generated from message ark.v1.UpdatePluginConfigResponse
+ */
+export type UpdatePluginConfigResponse = Message<"ark.v1.UpdatePluginConfigResponse"> & {
+  /**
+   * @generated from field: ark.v1.PluginManifest plugin = 1;
+   */
+  plugin?: PluginManifest | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 2;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.UpdatePluginConfigResponse.
+ * Use `create(UpdatePluginConfigResponseSchema)` to create a new message.
+ */
+export const UpdatePluginConfigResponseSchema: GenMessage<UpdatePluginConfigResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 16);
+
+/**
+ * @generated from message ark.v1.DnsDhcpLeaseEntry
+ */
+export type DnsDhcpLeaseEntry = Message<"ark.v1.DnsDhcpLeaseEntry"> & {
+  /**
+   * @generated from field: string hostname = 1;
+   */
+  hostname: string;
+
+  /**
+   * @generated from field: string ip_address = 2;
+   */
+  ipAddress: string;
+
+  /**
+   * @generated from field: string mac_address = 3;
+   */
+  macAddress: string;
+
+  /**
+   * @generated from field: string subnet_id = 4;
+   */
+  subnetId: string;
+
+  /**
+   * @generated from field: string subnet_cidr = 5;
+   */
+  subnetCidr: string;
+
+  /**
+   * @generated from field: string gateway_ip = 6;
+   */
+  gatewayIp: string;
+
+  /**
+   * @generated from field: uint32 ttl_seconds = 7;
+   */
+  ttlSeconds: number;
+
+  /**
+   * @generated from field: string workload_id = 8;
+   */
+  workloadId: string;
+};
+
+/**
+ * Describes the message ark.v1.DnsDhcpLeaseEntry.
+ * Use `create(DnsDhcpLeaseEntrySchema)` to create a new message.
+ */
+export const DnsDhcpLeaseEntrySchema: GenMessage<DnsDhcpLeaseEntry> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 17);
+
+/**
+ * @generated from message ark.v1.DnsDhcpTargetStatus
+ */
+export type DnsDhcpTargetStatus = Message<"ark.v1.DnsDhcpTargetStatus"> & {
+  /**
+   * @generated from field: string target = 1;
+   */
+  target: string;
+
+  /**
+   * @generated from field: bool configured = 2;
+   */
+  configured: boolean;
+
+  /**
+   * @generated from field: bool synced = 3;
+   */
+  synced: boolean;
+
+  /**
+   * @generated from field: uint32 status_code = 4;
+   */
+  statusCode: number;
+
+  /**
+   * @generated from field: string message = 5;
+   */
+  message: string;
+};
+
+/**
+ * Describes the message ark.v1.DnsDhcpTargetStatus.
+ * Use `create(DnsDhcpTargetStatusSchema)` to create a new message.
+ */
+export const DnsDhcpTargetStatusSchema: GenMessage<DnsDhcpTargetStatus> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 18);
+
+/**
+ * @generated from message ark.v1.GetDnsDhcpStatusRequest
+ */
+export type GetDnsDhcpStatusRequest = Message<"ark.v1.GetDnsDhcpStatusRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+};
+
+/**
+ * Describes the message ark.v1.GetDnsDhcpStatusRequest.
+ * Use `create(GetDnsDhcpStatusRequestSchema)` to create a new message.
+ */
+export const GetDnsDhcpStatusRequestSchema: GenMessage<GetDnsDhcpStatusRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 19);
+
+/**
+ * @generated from message ark.v1.GetDnsDhcpStatusResponse
+ */
+export type GetDnsDhcpStatusResponse = Message<"ark.v1.GetDnsDhcpStatusResponse"> & {
+  /**
+   * @generated from field: string zone = 1;
+   */
+  zone: string;
+
+  /**
+   * @generated from field: uint32 lease_count = 2;
+   */
+  leaseCount: number;
+
+  /**
+   * @generated from field: uint32 last_serial = 3;
+   */
+  lastSerial: number;
+
+  /**
+   * @generated from field: repeated ark.v1.DnsDhcpTargetStatus targets = 4;
+   */
+  targets: DnsDhcpTargetStatus[];
+
+  /**
+   * @generated from field: google.protobuf.Timestamp last_synced_at = 5;
+   */
+  lastSyncedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string last_error = 6;
+   */
+  lastError: string;
+};
+
+/**
+ * Describes the message ark.v1.GetDnsDhcpStatusResponse.
+ * Use `create(GetDnsDhcpStatusResponseSchema)` to create a new message.
+ */
+export const GetDnsDhcpStatusResponseSchema: GenMessage<GetDnsDhcpStatusResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 20);
+
+/**
+ * @generated from message ark.v1.PreviewDnsDhcpSyncRequest
+ */
+export type PreviewDnsDhcpSyncRequest = Message<"ark.v1.PreviewDnsDhcpSyncRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string subnet_id = 2;
+   */
+  subnetId: string;
+
+  /**
+   * @generated from field: string zone_override = 3;
+   */
+  zoneOverride: string;
+};
+
+/**
+ * Describes the message ark.v1.PreviewDnsDhcpSyncRequest.
+ * Use `create(PreviewDnsDhcpSyncRequestSchema)` to create a new message.
+ */
+export const PreviewDnsDhcpSyncRequestSchema: GenMessage<PreviewDnsDhcpSyncRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 21);
+
+/**
+ * @generated from message ark.v1.PreviewDnsDhcpSyncResponse
+ */
+export type PreviewDnsDhcpSyncResponse = Message<"ark.v1.PreviewDnsDhcpSyncResponse"> & {
+  /**
+   * @generated from field: string zone = 1;
+   */
+  zone: string;
+
+  /**
+   * @generated from field: uint32 serial = 2;
+   */
+  serial: number;
+
+  /**
+   * @generated from field: repeated ark.v1.DnsDhcpLeaseEntry leases = 3;
+   */
+  leases: DnsDhcpLeaseEntry[];
+
+  /**
+   * @generated from field: string kea_config_json = 4;
+   */
+  keaConfigJson: string;
+
+  /**
+   * @generated from field: string coredns_zone = 5;
+   */
+  corednsZone: string;
+
+  /**
+   * @generated from field: string powerdns_rrsets_json = 6;
+   */
+  powerdnsRrsetsJson: string;
+};
+
+/**
+ * Describes the message ark.v1.PreviewDnsDhcpSyncResponse.
+ * Use `create(PreviewDnsDhcpSyncResponseSchema)` to create a new message.
+ */
+export const PreviewDnsDhcpSyncResponseSchema: GenMessage<PreviewDnsDhcpSyncResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 22);
+
+/**
+ * @generated from message ark.v1.TriggerDnsDhcpSyncRequest
+ */
+export type TriggerDnsDhcpSyncRequest = Message<"ark.v1.TriggerDnsDhcpSyncRequest"> & {
+  /**
+   * @generated from field: string tenant_id = 1;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string subnet_id = 2;
+   */
+  subnetId: string;
+
+  /**
+   * @generated from field: string zone_override = 3;
+   */
+  zoneOverride: string;
+};
+
+/**
+ * Describes the message ark.v1.TriggerDnsDhcpSyncRequest.
+ * Use `create(TriggerDnsDhcpSyncRequestSchema)` to create a new message.
+ */
+export const TriggerDnsDhcpSyncRequestSchema: GenMessage<TriggerDnsDhcpSyncRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 23);
+
+/**
+ * @generated from message ark.v1.TriggerDnsDhcpSyncResponse
+ */
+export type TriggerDnsDhcpSyncResponse = Message<"ark.v1.TriggerDnsDhcpSyncResponse"> & {
+  /**
+   * @generated from field: string zone = 1;
+   */
+  zone: string;
+
+  /**
+   * @generated from field: uint32 serial = 2;
+   */
+  serial: number;
+
+  /**
+   * @generated from field: uint32 lease_count = 3;
+   */
+  leaseCount: number;
+
+  /**
+   * @generated from field: repeated ark.v1.DnsDhcpTargetStatus targets = 4;
+   */
+  targets: DnsDhcpTargetStatus[];
+
+  /**
+   * @generated from field: google.protobuf.Timestamp synced_at = 5;
+   */
+  syncedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 6;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.TriggerDnsDhcpSyncResponse.
+ * Use `create(TriggerDnsDhcpSyncResponseSchema)` to create a new message.
+ */
+export const TriggerDnsDhcpSyncResponseSchema: GenMessage<TriggerDnsDhcpSyncResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 24);
+
+/**
+ * @generated from message ark.v1.FaasEnvVar
+ */
+export type FaasEnvVar = Message<"ark.v1.FaasEnvVar"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string value = 2;
+   */
+  value: string;
+};
+
+/**
+ * Describes the message ark.v1.FaasEnvVar.
+ * Use `create(FaasEnvVarSchema)` to create a new message.
+ */
+export const FaasEnvVarSchema: GenMessage<FaasEnvVar> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 25);
+
+/**
+ * @generated from message ark.v1.FaasFunction
+ */
+export type FaasFunction = Message<"ark.v1.FaasFunction"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string image = 2;
+   */
+  image: string;
+
+  /**
+   * @generated from field: string runtime_class_name = 3;
+   */
+  runtimeClassName: string;
+
+  /**
+   * @generated from field: string resolved_runtime_handler = 4;
+   */
+  resolvedRuntimeHandler: string;
+
+  /**
+   * @generated from field: uint32 idle_ttl_seconds = 5;
+   */
+  idleTtlSeconds: number;
+
+  /**
+   * @generated from field: uint32 max_concurrency = 6;
+   */
+  maxConcurrency: number;
+
+  /**
+   * @generated from field: uint32 min_replicas = 7;
+   */
+  minReplicas: number;
+
+  /**
+   * @generated from field: uint32 max_replicas = 8;
+   */
+  maxReplicas: number;
+
+  /**
+   * @generated from field: repeated ark.v1.FaasEnvVar env = 9;
+   */
+  env: FaasEnvVar[];
+
+  /**
+   * @generated from field: ark.v1.FaasFunctionPhase phase = 10;
+   */
+  phase: FaasFunctionPhase;
+
+  /**
+   * @generated from field: uint32 ready_replicas = 11;
+   */
+  readyReplicas: number;
+
+  /**
+   * @generated from field: uint32 desired_replicas = 12;
+   */
+  desiredReplicas: number;
+
+  /**
+   * @generated from field: uint32 active_requests = 13;
+   */
+  activeRequests: number;
+
+  /**
+   * @generated from field: uint64 cold_starts = 14;
+   */
+  coldStarts: bigint;
+
+  /**
+   * @generated from field: uint64 coalesced_waits = 15;
+   */
+  coalescedWaits: bigint;
+
+  /**
+   * @generated from field: string endpoint = 16;
+   */
+  endpoint: string;
+
+  /**
+   * @generated from field: string status_detail = 17;
+   */
+  statusDetail: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp last_used_at = 18;
+   */
+  lastUsedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 19;
+   */
+  createdAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message ark.v1.FaasFunction.
+ * Use `create(FaasFunctionSchema)` to create a new message.
+ */
+export const FaasFunctionSchema: GenMessage<FaasFunction> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 26);
+
+/**
+ * @generated from message ark.v1.ListFaasFunctionsRequest
+ */
+export type ListFaasFunctionsRequest = Message<"ark.v1.ListFaasFunctionsRequest"> & {
+};
+
+/**
+ * Describes the message ark.v1.ListFaasFunctionsRequest.
+ * Use `create(ListFaasFunctionsRequestSchema)` to create a new message.
+ */
+export const ListFaasFunctionsRequestSchema: GenMessage<ListFaasFunctionsRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 27);
+
+/**
+ * @generated from message ark.v1.ListFaasFunctionsResponse
+ */
+export type ListFaasFunctionsResponse = Message<"ark.v1.ListFaasFunctionsResponse"> & {
+  /**
+   * @generated from field: repeated ark.v1.FaasFunction functions = 1;
+   */
+  functions: FaasFunction[];
+};
+
+/**
+ * Describes the message ark.v1.ListFaasFunctionsResponse.
+ * Use `create(ListFaasFunctionsResponseSchema)` to create a new message.
+ */
+export const ListFaasFunctionsResponseSchema: GenMessage<ListFaasFunctionsResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 28);
+
+/**
+ * @generated from message ark.v1.GetFaasFunctionRequest
+ */
+export type GetFaasFunctionRequest = Message<"ark.v1.GetFaasFunctionRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message ark.v1.GetFaasFunctionRequest.
+ * Use `create(GetFaasFunctionRequestSchema)` to create a new message.
+ */
+export const GetFaasFunctionRequestSchema: GenMessage<GetFaasFunctionRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 29);
+
+/**
+ * @generated from message ark.v1.GetFaasFunctionResponse
+ */
+export type GetFaasFunctionResponse = Message<"ark.v1.GetFaasFunctionResponse"> & {
+  /**
+   * @generated from field: ark.v1.FaasFunction function = 1;
+   */
+  function?: FaasFunction | undefined;
+};
+
+/**
+ * Describes the message ark.v1.GetFaasFunctionResponse.
+ * Use `create(GetFaasFunctionResponseSchema)` to create a new message.
+ */
+export const GetFaasFunctionResponseSchema: GenMessage<GetFaasFunctionResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 30);
+
+/**
+ * @generated from message ark.v1.CreateFaasFunctionRequest
+ */
+export type CreateFaasFunctionRequest = Message<"ark.v1.CreateFaasFunctionRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string image = 2;
+   */
+  image: string;
+
+  /**
+   * @generated from field: string runtime_class_name = 3;
+   */
+  runtimeClassName: string;
+
+  /**
+   * @generated from field: uint32 idle_ttl_seconds = 4;
+   */
+  idleTtlSeconds: number;
+
+  /**
+   * @generated from field: uint32 max_concurrency = 5;
+   */
+  maxConcurrency: number;
+
+  /**
+   * @generated from field: repeated ark.v1.FaasEnvVar env = 6;
+   */
+  env: FaasEnvVar[];
+};
+
+/**
+ * Describes the message ark.v1.CreateFaasFunctionRequest.
+ * Use `create(CreateFaasFunctionRequestSchema)` to create a new message.
+ */
+export const CreateFaasFunctionRequestSchema: GenMessage<CreateFaasFunctionRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 31);
+
+/**
+ * @generated from message ark.v1.CreateFaasFunctionResponse
+ */
+export type CreateFaasFunctionResponse = Message<"ark.v1.CreateFaasFunctionResponse"> & {
+  /**
+   * @generated from field: ark.v1.FaasFunction function = 1;
+   */
+  function?: FaasFunction | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 2;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.CreateFaasFunctionResponse.
+ * Use `create(CreateFaasFunctionResponseSchema)` to create a new message.
+ */
+export const CreateFaasFunctionResponseSchema: GenMessage<CreateFaasFunctionResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 32);
+
+/**
+ * @generated from message ark.v1.UpdateFaasFunctionRequest
+ */
+export type UpdateFaasFunctionRequest = Message<"ark.v1.UpdateFaasFunctionRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string image = 2;
+   */
+  image: string;
+
+  /**
+   * @generated from field: string runtime_class_name = 3;
+   */
+  runtimeClassName: string;
+
+  /**
+   * @generated from field: uint32 idle_ttl_seconds = 4;
+   */
+  idleTtlSeconds: number;
+
+  /**
+   * @generated from field: uint32 max_concurrency = 5;
+   */
+  maxConcurrency: number;
+
+  /**
+   * @generated from field: repeated ark.v1.FaasEnvVar env = 6;
+   */
+  env: FaasEnvVar[];
+};
+
+/**
+ * Describes the message ark.v1.UpdateFaasFunctionRequest.
+ * Use `create(UpdateFaasFunctionRequestSchema)` to create a new message.
+ */
+export const UpdateFaasFunctionRequestSchema: GenMessage<UpdateFaasFunctionRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 33);
+
+/**
+ * @generated from message ark.v1.UpdateFaasFunctionResponse
+ */
+export type UpdateFaasFunctionResponse = Message<"ark.v1.UpdateFaasFunctionResponse"> & {
+  /**
+   * @generated from field: ark.v1.FaasFunction function = 1;
+   */
+  function?: FaasFunction | undefined;
+
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 2;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.UpdateFaasFunctionResponse.
+ * Use `create(UpdateFaasFunctionResponseSchema)` to create a new message.
+ */
+export const UpdateFaasFunctionResponseSchema: GenMessage<UpdateFaasFunctionResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 34);
+
+/**
+ * @generated from message ark.v1.DeleteFaasFunctionRequest
+ */
+export type DeleteFaasFunctionRequest = Message<"ark.v1.DeleteFaasFunctionRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message ark.v1.DeleteFaasFunctionRequest.
+ * Use `create(DeleteFaasFunctionRequestSchema)` to create a new message.
+ */
+export const DeleteFaasFunctionRequestSchema: GenMessage<DeleteFaasFunctionRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 35);
+
+/**
+ * @generated from message ark.v1.DeleteFaasFunctionResponse
+ */
+export type DeleteFaasFunctionResponse = Message<"ark.v1.DeleteFaasFunctionResponse"> & {
+  /**
+   * @generated from field: ark.v1.MutationReceipt receipt = 1;
+   */
+  receipt?: MutationReceipt | undefined;
+};
+
+/**
+ * Describes the message ark.v1.DeleteFaasFunctionResponse.
+ * Use `create(DeleteFaasFunctionResponseSchema)` to create a new message.
+ */
+export const DeleteFaasFunctionResponseSchema: GenMessage<DeleteFaasFunctionResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 36);
+
+/**
+ * @generated from message ark.v1.InvokeFaasFunctionRequest
+ */
+export type InvokeFaasFunctionRequest = Message<"ark.v1.InvokeFaasFunctionRequest"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: bytes payload = 2;
+   */
+  payload: Uint8Array;
+
+  /**
+   * @generated from field: string content_type = 3;
+   */
+  contentType: string;
+
+  /**
+   * @generated from field: uint32 timeout_ms = 4;
+   */
+  timeoutMs: number;
+};
+
+/**
+ * Describes the message ark.v1.InvokeFaasFunctionRequest.
+ * Use `create(InvokeFaasFunctionRequestSchema)` to create a new message.
+ */
+export const InvokeFaasFunctionRequestSchema: GenMessage<InvokeFaasFunctionRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 37);
+
+/**
+ * @generated from message ark.v1.InvokeFaasFunctionResponse
+ */
+export type InvokeFaasFunctionResponse = Message<"ark.v1.InvokeFaasFunctionResponse"> & {
+  /**
+   * @generated from field: uint32 status_code = 1;
+   */
+  statusCode: number;
+
+  /**
+   * @generated from field: bytes body = 2;
+   */
+  body: Uint8Array;
+
+  /**
+   * @generated from field: string content_type = 3;
+   */
+  contentType: string;
+
+  /**
+   * @generated from field: uint32 duration_ms = 4;
+   */
+  durationMs: number;
+
+  /**
+   * @generated from field: bool cold_started = 5;
+   */
+  coldStarted: boolean;
+};
+
+/**
+ * Describes the message ark.v1.InvokeFaasFunctionResponse.
+ * Use `create(InvokeFaasFunctionResponseSchema)` to create a new message.
+ */
+export const InvokeFaasFunctionResponseSchema: GenMessage<InvokeFaasFunctionResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 38);
+
+/**
+ * @generated from message ark.v1.WatchFaasFunctionsRequest
+ */
+export type WatchFaasFunctionsRequest = Message<"ark.v1.WatchFaasFunctionsRequest"> & {
+};
+
+/**
+ * Describes the message ark.v1.WatchFaasFunctionsRequest.
+ * Use `create(WatchFaasFunctionsRequestSchema)` to create a new message.
+ */
+export const WatchFaasFunctionsRequestSchema: GenMessage<WatchFaasFunctionsRequest> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 39);
+
+/**
+ * @generated from message ark.v1.WatchFaasFunctionsResponse
+ */
+export type WatchFaasFunctionsResponse = Message<"ark.v1.WatchFaasFunctionsResponse"> & {
+  /**
+   * @generated from field: ark.v1.WatchEventType event_type = 1;
+   */
+  eventType: WatchEventType;
+
+  /**
+   * @generated from field: ark.v1.FaasFunction function = 2;
+   */
+  function?: FaasFunction | undefined;
+
+  /**
+   * @generated from field: string deleted_name = 3;
+   */
+  deletedName: string;
+};
+
+/**
+ * Describes the message ark.v1.WatchFaasFunctionsResponse.
+ * Use `create(WatchFaasFunctionsResponseSchema)` to create a new message.
+ */
+export const WatchFaasFunctionsResponseSchema: GenMessage<WatchFaasFunctionsResponse> = /*@__PURE__*/
+  messageDesc(file_ark_v1_plugin, 40);
 
 /**
  * @generated from enum ark.v1.PluginStatus
@@ -389,6 +1277,47 @@ export enum PluginStatus {
  */
 export const PluginStatusSchema: GenEnum<PluginStatus> = /*@__PURE__*/
   enumDesc(file_ark_v1_plugin, 0);
+
+/**
+ * @generated from enum ark.v1.FaasFunctionPhase
+ */
+export enum FaasFunctionPhase {
+  /**
+   * @generated from enum value: FAAS_FUNCTION_PHASE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: FAAS_FUNCTION_PHASE_SCALED_TO_ZERO = 1;
+   */
+  SCALED_TO_ZERO = 1,
+
+  /**
+   * @generated from enum value: FAAS_FUNCTION_PHASE_COLD_STARTING = 2;
+   */
+  COLD_STARTING = 2,
+
+  /**
+   * @generated from enum value: FAAS_FUNCTION_PHASE_READY = 3;
+   */
+  READY = 3,
+
+  /**
+   * @generated from enum value: FAAS_FUNCTION_PHASE_SCALING_DOWN = 4;
+   */
+  SCALING_DOWN = 4,
+
+  /**
+   * @generated from enum value: FAAS_FUNCTION_PHASE_DEGRADED = 5;
+   */
+  DEGRADED = 5,
+}
+
+/**
+ * Describes the enum ark.v1.FaasFunctionPhase.
+ */
+export const FaasFunctionPhaseSchema: GenEnum<FaasFunctionPhase> = /*@__PURE__*/
+  enumDesc(file_ark_v1_plugin, 1);
 
 /**
  * @generated from service ark.v1.PluginService
@@ -436,4 +1365,113 @@ export const PluginService: GenService<{
   },
 }> = /*@__PURE__*/
   serviceDesc(file_ark_v1_plugin, 0);
+
+/**
+ * @generated from service ark.v1.PluginConfigService
+ */
+export const PluginConfigService: GenService<{
+  /**
+   * @generated from rpc ark.v1.PluginConfigService.UpdatePluginConfig
+   */
+  updatePluginConfig: {
+    methodKind: "unary";
+    input: typeof UpdatePluginConfigRequestSchema;
+    output: typeof UpdatePluginConfigResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_ark_v1_plugin, 1);
+
+/**
+ * @generated from service ark.v1.DnsDhcpService
+ */
+export const DnsDhcpService: GenService<{
+  /**
+   * @generated from rpc ark.v1.DnsDhcpService.GetDnsDhcpStatus
+   */
+  getDnsDhcpStatus: {
+    methodKind: "unary";
+    input: typeof GetDnsDhcpStatusRequestSchema;
+    output: typeof GetDnsDhcpStatusResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.DnsDhcpService.PreviewDnsDhcpSync
+   */
+  previewDnsDhcpSync: {
+    methodKind: "unary";
+    input: typeof PreviewDnsDhcpSyncRequestSchema;
+    output: typeof PreviewDnsDhcpSyncResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.DnsDhcpService.TriggerDnsDhcpSync
+   */
+  triggerDnsDhcpSync: {
+    methodKind: "unary";
+    input: typeof TriggerDnsDhcpSyncRequestSchema;
+    output: typeof TriggerDnsDhcpSyncResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_ark_v1_plugin, 2);
+
+/**
+ * @generated from service ark.v1.FaasService
+ */
+export const FaasService: GenService<{
+  /**
+   * @generated from rpc ark.v1.FaasService.ListFaasFunctions
+   */
+  listFaasFunctions: {
+    methodKind: "unary";
+    input: typeof ListFaasFunctionsRequestSchema;
+    output: typeof ListFaasFunctionsResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.FaasService.GetFaasFunction
+   */
+  getFaasFunction: {
+    methodKind: "unary";
+    input: typeof GetFaasFunctionRequestSchema;
+    output: typeof GetFaasFunctionResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.FaasService.CreateFaasFunction
+   */
+  createFaasFunction: {
+    methodKind: "unary";
+    input: typeof CreateFaasFunctionRequestSchema;
+    output: typeof CreateFaasFunctionResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.FaasService.UpdateFaasFunction
+   */
+  updateFaasFunction: {
+    methodKind: "unary";
+    input: typeof UpdateFaasFunctionRequestSchema;
+    output: typeof UpdateFaasFunctionResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.FaasService.DeleteFaasFunction
+   */
+  deleteFaasFunction: {
+    methodKind: "unary";
+    input: typeof DeleteFaasFunctionRequestSchema;
+    output: typeof DeleteFaasFunctionResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.FaasService.InvokeFaasFunction
+   */
+  invokeFaasFunction: {
+    methodKind: "unary";
+    input: typeof InvokeFaasFunctionRequestSchema;
+    output: typeof InvokeFaasFunctionResponseSchema;
+  },
+  /**
+   * @generated from rpc ark.v1.FaasService.WatchFaasFunctions
+   */
+  watchFaasFunctions: {
+    methodKind: "server_streaming";
+    input: typeof WatchFaasFunctionsRequestSchema;
+    output: typeof WatchFaasFunctionsResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_ark_v1_plugin, 3);
 

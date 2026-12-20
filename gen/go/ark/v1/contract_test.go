@@ -2,6 +2,10 @@ package arkv1_test
 
 import (
 	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -427,5 +431,108 @@ func TestNoPasswordOrSecretInputInReadAndWatchResponses(t *testing.T) {
 	}
 	for _, md := range descriptors {
 		assertNoSecretFieldsReachable(t, md)
+	}
+}
+
+type mainPluginStub struct{}
+
+func (mainPluginStub) ListPlugins(context.Context, *connect.Request[arkv1.ListPluginsRequest]) (*connect.Response[arkv1.ListPluginsResponse], error) {
+	return nil, nil
+}
+func (mainPluginStub) GetPlugin(context.Context, *connect.Request[arkv1.GetPluginRequest]) (*connect.Response[arkv1.GetPluginResponse], error) {
+	return nil, nil
+}
+func (mainPluginStub) EnablePlugin(context.Context, *connect.Request[arkv1.EnablePluginRequest]) (*connect.Response[arkv1.EnablePluginResponse], error) {
+	return nil, nil
+}
+func (mainPluginStub) DisablePlugin(context.Context, *connect.Request[arkv1.DisablePluginRequest]) (*connect.Response[arkv1.DisablePluginResponse], error) {
+	return nil, nil
+}
+func (mainPluginStub) WatchPlugins(context.Context, *connect.Request[arkv1.WatchPluginsRequest], *connect.ServerStream[arkv1.WatchPluginsResponse]) error {
+	return nil
+}
+
+func TestAdditivePhase7PluginAndMigrationContracts(t *testing.T) {
+	var _ arkv1connect.PluginServiceHandler = mainPluginStub{}
+
+	wantProcedures := map[string]string{
+		arkv1connect.PluginConfigServiceUpdatePluginConfigProcedure:   "/ark.v1.PluginConfigService/UpdatePluginConfig",
+		arkv1connect.DnsDhcpServiceGetDnsDhcpStatusProcedure:          "/ark.v1.DnsDhcpService/GetDnsDhcpStatus",
+		arkv1connect.DnsDhcpServicePreviewDnsDhcpSyncProcedure:        "/ark.v1.DnsDhcpService/PreviewDnsDhcpSync",
+		arkv1connect.DnsDhcpServiceTriggerDnsDhcpSyncProcedure:        "/ark.v1.DnsDhcpService/TriggerDnsDhcpSync",
+		arkv1connect.FaasServiceListFaasFunctionsProcedure:            "/ark.v1.FaasService/ListFaasFunctions",
+		arkv1connect.FaasServiceGetFaasFunctionProcedure:              "/ark.v1.FaasService/GetFaasFunction",
+		arkv1connect.FaasServiceCreateFaasFunctionProcedure:           "/ark.v1.FaasService/CreateFaasFunction",
+		arkv1connect.FaasServiceUpdateFaasFunctionProcedure:           "/ark.v1.FaasService/UpdateFaasFunction",
+		arkv1connect.FaasServiceDeleteFaasFunctionProcedure:           "/ark.v1.FaasService/DeleteFaasFunction",
+		arkv1connect.FaasServiceInvokeFaasFunctionProcedure:           "/ark.v1.FaasService/InvokeFaasFunction",
+		arkv1connect.FaasServiceWatchFaasFunctionsProcedure:           "/ark.v1.FaasService/WatchFaasFunctions",
+		arkv1connect.MigrationServiceDiscoverSourceVmsProcedure:       "/ark.v1.MigrationService/DiscoverSourceVms",
+		arkv1connect.MigrationServiceStartMigrationProcedure:          "/ark.v1.MigrationService/StartMigration",
+		arkv1connect.MigrationServiceListMigrationsProcedure:          "/ark.v1.MigrationService/ListMigrations",
+		arkv1connect.MigrationServiceGetMigrationProcedure:            "/ark.v1.MigrationService/GetMigration",
+		arkv1connect.MigrationServiceAdvanceMigrationCutoverProcedure: "/ark.v1.MigrationService/AdvanceMigrationCutover",
+		arkv1connect.MigrationServiceRollbackMigrationProcedure:       "/ark.v1.MigrationService/RollbackMigration",
+		arkv1connect.MigrationServiceWatchMigrationsProcedure:         "/ark.v1.MigrationService/WatchMigrations",
+	}
+	for got, want := range wantProcedures {
+		if got != want {
+			t.Fatalf("procedure mismatch: got %q, want %q", got, want)
+		}
+	}
+
+	secretStatusDesc := (&arkv1.PluginSecretKeyStatus{}).ProtoReflect().Descriptor()
+	wantFields := []string{"key", "configured", "required", "description", "updated_at"}
+	if secretStatusDesc.Fields().Len() != len(wantFields) {
+		t.Fatalf("PluginSecretKeyStatus field count mismatch: got %d, want %d", secretStatusDesc.Fields().Len(), len(wantFields))
+	}
+	for i, want := range wantFields {
+		got := string(secretStatusDesc.Fields().Get(i).Name())
+		if got != want {
+			t.Fatalf("PluginSecretKeyStatus field %d mismatch: got %q, want %q", i, got, want)
+		}
+	}
+
+	wantActions := map[arkv1.ActionType]int32{
+		arkv1.ActionType_ACTION_TYPE_ENABLE_PLUGIN:        30,
+		arkv1.ActionType_ACTION_TYPE_DISABLE_PLUGIN:       31,
+		arkv1.ActionType_ACTION_TYPE_CONFIGURE_PLUGIN:     32,
+		arkv1.ActionType_ACTION_TYPE_SYNC_DNS_DHCP:        33,
+		arkv1.ActionType_ACTION_TYPE_CREATE_FAAS_FUNCTION: 34,
+		arkv1.ActionType_ACTION_TYPE_UPDATE_FAAS_FUNCTION: 35,
+		arkv1.ActionType_ACTION_TYPE_DELETE_FAAS_FUNCTION: 36,
+		arkv1.ActionType_ACTION_TYPE_START_MIGRATION:      37,
+		arkv1.ActionType_ACTION_TYPE_CUTOVER_MIGRATION:    38,
+		arkv1.ActionType_ACTION_TYPE_ROLLBACK_MIGRATION:   39,
+	}
+	for action, wantNum := range wantActions {
+		if int32(action) != wantNum {
+			t.Fatalf("ActionType %s mismatch: got %d, want %d", action.String(), int32(action), wantNum)
+		}
+	}
+
+	schemaPath := filepath.Clean(filepath.Join("..", "..", "..", "..", "schemas", "plugin-manifest.schema.json"))
+	raw, err := os.ReadFile(schemaPath)
+	if err != nil {
+		t.Fatalf("read schema %s: %v", schemaPath, err)
+	}
+	var schema map[string]any
+	if err := json.Unmarshal(raw, &schema); err != nil {
+		t.Fatalf("parse schema: %v", err)
+	}
+	props := schema["properties"].(map[string]any)
+	specProps := props["spec"].(map[string]any)["properties"].(map[string]any)
+	if _, ok := specProps["secrets"]; !ok {
+		t.Fatalf("expected secrets property in plugin-manifest.schema.json")
+	}
+	capEnumRaw := specProps["requiredCapabilities"].(map[string]any)["items"].(map[string]any)["enum"].([]any)
+	capEnum := make([]string, 0, len(capEnumRaw))
+	for _, v := range capEnumRaw {
+		capEnum = append(capEnum, v.(string))
+	}
+	for _, req := range []string{"warm-migration", "cdi-upload"} {
+		if !slices.Contains(capEnum, req) {
+			t.Fatalf("expected capability %q in schema enum %v", req, capEnum)
+		}
 	}
 }

@@ -23,6 +23,12 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// PluginServiceName is the fully-qualified name of the PluginService service.
 	PluginServiceName = "ark.v1.PluginService"
+	// PluginConfigServiceName is the fully-qualified name of the PluginConfigService service.
+	PluginConfigServiceName = "ark.v1.PluginConfigService"
+	// DnsDhcpServiceName is the fully-qualified name of the DnsDhcpService service.
+	DnsDhcpServiceName = "ark.v1.DnsDhcpService"
+	// FaasServiceName is the fully-qualified name of the FaasService service.
+	FaasServiceName = "ark.v1.FaasService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -47,6 +53,39 @@ const (
 	// PluginServiceWatchPluginsProcedure is the fully-qualified name of the PluginService's
 	// WatchPlugins RPC.
 	PluginServiceWatchPluginsProcedure = "/ark.v1.PluginService/WatchPlugins"
+	// PluginConfigServiceUpdatePluginConfigProcedure is the fully-qualified name of the
+	// PluginConfigService's UpdatePluginConfig RPC.
+	PluginConfigServiceUpdatePluginConfigProcedure = "/ark.v1.PluginConfigService/UpdatePluginConfig"
+	// DnsDhcpServiceGetDnsDhcpStatusProcedure is the fully-qualified name of the DnsDhcpService's
+	// GetDnsDhcpStatus RPC.
+	DnsDhcpServiceGetDnsDhcpStatusProcedure = "/ark.v1.DnsDhcpService/GetDnsDhcpStatus"
+	// DnsDhcpServicePreviewDnsDhcpSyncProcedure is the fully-qualified name of the DnsDhcpService's
+	// PreviewDnsDhcpSync RPC.
+	DnsDhcpServicePreviewDnsDhcpSyncProcedure = "/ark.v1.DnsDhcpService/PreviewDnsDhcpSync"
+	// DnsDhcpServiceTriggerDnsDhcpSyncProcedure is the fully-qualified name of the DnsDhcpService's
+	// TriggerDnsDhcpSync RPC.
+	DnsDhcpServiceTriggerDnsDhcpSyncProcedure = "/ark.v1.DnsDhcpService/TriggerDnsDhcpSync"
+	// FaasServiceListFaasFunctionsProcedure is the fully-qualified name of the FaasService's
+	// ListFaasFunctions RPC.
+	FaasServiceListFaasFunctionsProcedure = "/ark.v1.FaasService/ListFaasFunctions"
+	// FaasServiceGetFaasFunctionProcedure is the fully-qualified name of the FaasService's
+	// GetFaasFunction RPC.
+	FaasServiceGetFaasFunctionProcedure = "/ark.v1.FaasService/GetFaasFunction"
+	// FaasServiceCreateFaasFunctionProcedure is the fully-qualified name of the FaasService's
+	// CreateFaasFunction RPC.
+	FaasServiceCreateFaasFunctionProcedure = "/ark.v1.FaasService/CreateFaasFunction"
+	// FaasServiceUpdateFaasFunctionProcedure is the fully-qualified name of the FaasService's
+	// UpdateFaasFunction RPC.
+	FaasServiceUpdateFaasFunctionProcedure = "/ark.v1.FaasService/UpdateFaasFunction"
+	// FaasServiceDeleteFaasFunctionProcedure is the fully-qualified name of the FaasService's
+	// DeleteFaasFunction RPC.
+	FaasServiceDeleteFaasFunctionProcedure = "/ark.v1.FaasService/DeleteFaasFunction"
+	// FaasServiceInvokeFaasFunctionProcedure is the fully-qualified name of the FaasService's
+	// InvokeFaasFunction RPC.
+	FaasServiceInvokeFaasFunctionProcedure = "/ark.v1.FaasService/InvokeFaasFunction"
+	// FaasServiceWatchFaasFunctionsProcedure is the fully-qualified name of the FaasService's
+	// WatchFaasFunctions RPC.
+	FaasServiceWatchFaasFunctionsProcedure = "/ark.v1.FaasService/WatchFaasFunctions"
 )
 
 // PluginServiceClient is a client for the ark.v1.PluginService service.
@@ -221,4 +260,422 @@ func (UnimplementedPluginServiceHandler) DisablePlugin(context.Context, *connect
 
 func (UnimplementedPluginServiceHandler) WatchPlugins(context.Context, *connect.Request[v1.WatchPluginsRequest], *connect.ServerStream[v1.WatchPluginsResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.PluginService.WatchPlugins is not implemented"))
+}
+
+// PluginConfigServiceClient is a client for the ark.v1.PluginConfigService service.
+type PluginConfigServiceClient interface {
+	UpdatePluginConfig(context.Context, *connect.Request[v1.UpdatePluginConfigRequest]) (*connect.Response[v1.UpdatePluginConfigResponse], error)
+}
+
+// NewPluginConfigServiceClient constructs a client for the ark.v1.PluginConfigService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewPluginConfigServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) PluginConfigServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	pluginConfigServiceMethods := v1.File_ark_v1_plugin_proto.Services().ByName("PluginConfigService").Methods()
+	return &pluginConfigServiceClient{
+		updatePluginConfig: connect.NewClient[v1.UpdatePluginConfigRequest, v1.UpdatePluginConfigResponse](
+			httpClient,
+			baseURL+PluginConfigServiceUpdatePluginConfigProcedure,
+			connect.WithSchema(pluginConfigServiceMethods.ByName("UpdatePluginConfig")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// pluginConfigServiceClient implements PluginConfigServiceClient.
+type pluginConfigServiceClient struct {
+	updatePluginConfig *connect.Client[v1.UpdatePluginConfigRequest, v1.UpdatePluginConfigResponse]
+}
+
+// UpdatePluginConfig calls ark.v1.PluginConfigService.UpdatePluginConfig.
+func (c *pluginConfigServiceClient) UpdatePluginConfig(ctx context.Context, req *connect.Request[v1.UpdatePluginConfigRequest]) (*connect.Response[v1.UpdatePluginConfigResponse], error) {
+	return c.updatePluginConfig.CallUnary(ctx, req)
+}
+
+// PluginConfigServiceHandler is an implementation of the ark.v1.PluginConfigService service.
+type PluginConfigServiceHandler interface {
+	UpdatePluginConfig(context.Context, *connect.Request[v1.UpdatePluginConfigRequest]) (*connect.Response[v1.UpdatePluginConfigResponse], error)
+}
+
+// NewPluginConfigServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewPluginConfigServiceHandler(svc PluginConfigServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	pluginConfigServiceMethods := v1.File_ark_v1_plugin_proto.Services().ByName("PluginConfigService").Methods()
+	pluginConfigServiceUpdatePluginConfigHandler := connect.NewUnaryHandler(
+		PluginConfigServiceUpdatePluginConfigProcedure,
+		svc.UpdatePluginConfig,
+		connect.WithSchema(pluginConfigServiceMethods.ByName("UpdatePluginConfig")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.PluginConfigService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case PluginConfigServiceUpdatePluginConfigProcedure:
+			pluginConfigServiceUpdatePluginConfigHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedPluginConfigServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedPluginConfigServiceHandler struct{}
+
+func (UnimplementedPluginConfigServiceHandler) UpdatePluginConfig(context.Context, *connect.Request[v1.UpdatePluginConfigRequest]) (*connect.Response[v1.UpdatePluginConfigResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.PluginConfigService.UpdatePluginConfig is not implemented"))
+}
+
+// DnsDhcpServiceClient is a client for the ark.v1.DnsDhcpService service.
+type DnsDhcpServiceClient interface {
+	GetDnsDhcpStatus(context.Context, *connect.Request[v1.GetDnsDhcpStatusRequest]) (*connect.Response[v1.GetDnsDhcpStatusResponse], error)
+	PreviewDnsDhcpSync(context.Context, *connect.Request[v1.PreviewDnsDhcpSyncRequest]) (*connect.Response[v1.PreviewDnsDhcpSyncResponse], error)
+	TriggerDnsDhcpSync(context.Context, *connect.Request[v1.TriggerDnsDhcpSyncRequest]) (*connect.Response[v1.TriggerDnsDhcpSyncResponse], error)
+}
+
+// NewDnsDhcpServiceClient constructs a client for the ark.v1.DnsDhcpService service. By default, it
+// uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses, and sends
+// uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the connect.WithGRPC() or
+// connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewDnsDhcpServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) DnsDhcpServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	dnsDhcpServiceMethods := v1.File_ark_v1_plugin_proto.Services().ByName("DnsDhcpService").Methods()
+	return &dnsDhcpServiceClient{
+		getDnsDhcpStatus: connect.NewClient[v1.GetDnsDhcpStatusRequest, v1.GetDnsDhcpStatusResponse](
+			httpClient,
+			baseURL+DnsDhcpServiceGetDnsDhcpStatusProcedure,
+			connect.WithSchema(dnsDhcpServiceMethods.ByName("GetDnsDhcpStatus")),
+			connect.WithClientOptions(opts...),
+		),
+		previewDnsDhcpSync: connect.NewClient[v1.PreviewDnsDhcpSyncRequest, v1.PreviewDnsDhcpSyncResponse](
+			httpClient,
+			baseURL+DnsDhcpServicePreviewDnsDhcpSyncProcedure,
+			connect.WithSchema(dnsDhcpServiceMethods.ByName("PreviewDnsDhcpSync")),
+			connect.WithClientOptions(opts...),
+		),
+		triggerDnsDhcpSync: connect.NewClient[v1.TriggerDnsDhcpSyncRequest, v1.TriggerDnsDhcpSyncResponse](
+			httpClient,
+			baseURL+DnsDhcpServiceTriggerDnsDhcpSyncProcedure,
+			connect.WithSchema(dnsDhcpServiceMethods.ByName("TriggerDnsDhcpSync")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// dnsDhcpServiceClient implements DnsDhcpServiceClient.
+type dnsDhcpServiceClient struct {
+	getDnsDhcpStatus   *connect.Client[v1.GetDnsDhcpStatusRequest, v1.GetDnsDhcpStatusResponse]
+	previewDnsDhcpSync *connect.Client[v1.PreviewDnsDhcpSyncRequest, v1.PreviewDnsDhcpSyncResponse]
+	triggerDnsDhcpSync *connect.Client[v1.TriggerDnsDhcpSyncRequest, v1.TriggerDnsDhcpSyncResponse]
+}
+
+// GetDnsDhcpStatus calls ark.v1.DnsDhcpService.GetDnsDhcpStatus.
+func (c *dnsDhcpServiceClient) GetDnsDhcpStatus(ctx context.Context, req *connect.Request[v1.GetDnsDhcpStatusRequest]) (*connect.Response[v1.GetDnsDhcpStatusResponse], error) {
+	return c.getDnsDhcpStatus.CallUnary(ctx, req)
+}
+
+// PreviewDnsDhcpSync calls ark.v1.DnsDhcpService.PreviewDnsDhcpSync.
+func (c *dnsDhcpServiceClient) PreviewDnsDhcpSync(ctx context.Context, req *connect.Request[v1.PreviewDnsDhcpSyncRequest]) (*connect.Response[v1.PreviewDnsDhcpSyncResponse], error) {
+	return c.previewDnsDhcpSync.CallUnary(ctx, req)
+}
+
+// TriggerDnsDhcpSync calls ark.v1.DnsDhcpService.TriggerDnsDhcpSync.
+func (c *dnsDhcpServiceClient) TriggerDnsDhcpSync(ctx context.Context, req *connect.Request[v1.TriggerDnsDhcpSyncRequest]) (*connect.Response[v1.TriggerDnsDhcpSyncResponse], error) {
+	return c.triggerDnsDhcpSync.CallUnary(ctx, req)
+}
+
+// DnsDhcpServiceHandler is an implementation of the ark.v1.DnsDhcpService service.
+type DnsDhcpServiceHandler interface {
+	GetDnsDhcpStatus(context.Context, *connect.Request[v1.GetDnsDhcpStatusRequest]) (*connect.Response[v1.GetDnsDhcpStatusResponse], error)
+	PreviewDnsDhcpSync(context.Context, *connect.Request[v1.PreviewDnsDhcpSyncRequest]) (*connect.Response[v1.PreviewDnsDhcpSyncResponse], error)
+	TriggerDnsDhcpSync(context.Context, *connect.Request[v1.TriggerDnsDhcpSyncRequest]) (*connect.Response[v1.TriggerDnsDhcpSyncResponse], error)
+}
+
+// NewDnsDhcpServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewDnsDhcpServiceHandler(svc DnsDhcpServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	dnsDhcpServiceMethods := v1.File_ark_v1_plugin_proto.Services().ByName("DnsDhcpService").Methods()
+	dnsDhcpServiceGetDnsDhcpStatusHandler := connect.NewUnaryHandler(
+		DnsDhcpServiceGetDnsDhcpStatusProcedure,
+		svc.GetDnsDhcpStatus,
+		connect.WithSchema(dnsDhcpServiceMethods.ByName("GetDnsDhcpStatus")),
+		connect.WithHandlerOptions(opts...),
+	)
+	dnsDhcpServicePreviewDnsDhcpSyncHandler := connect.NewUnaryHandler(
+		DnsDhcpServicePreviewDnsDhcpSyncProcedure,
+		svc.PreviewDnsDhcpSync,
+		connect.WithSchema(dnsDhcpServiceMethods.ByName("PreviewDnsDhcpSync")),
+		connect.WithHandlerOptions(opts...),
+	)
+	dnsDhcpServiceTriggerDnsDhcpSyncHandler := connect.NewUnaryHandler(
+		DnsDhcpServiceTriggerDnsDhcpSyncProcedure,
+		svc.TriggerDnsDhcpSync,
+		connect.WithSchema(dnsDhcpServiceMethods.ByName("TriggerDnsDhcpSync")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.DnsDhcpService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case DnsDhcpServiceGetDnsDhcpStatusProcedure:
+			dnsDhcpServiceGetDnsDhcpStatusHandler.ServeHTTP(w, r)
+		case DnsDhcpServicePreviewDnsDhcpSyncProcedure:
+			dnsDhcpServicePreviewDnsDhcpSyncHandler.ServeHTTP(w, r)
+		case DnsDhcpServiceTriggerDnsDhcpSyncProcedure:
+			dnsDhcpServiceTriggerDnsDhcpSyncHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedDnsDhcpServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedDnsDhcpServiceHandler struct{}
+
+func (UnimplementedDnsDhcpServiceHandler) GetDnsDhcpStatus(context.Context, *connect.Request[v1.GetDnsDhcpStatusRequest]) (*connect.Response[v1.GetDnsDhcpStatusResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.DnsDhcpService.GetDnsDhcpStatus is not implemented"))
+}
+
+func (UnimplementedDnsDhcpServiceHandler) PreviewDnsDhcpSync(context.Context, *connect.Request[v1.PreviewDnsDhcpSyncRequest]) (*connect.Response[v1.PreviewDnsDhcpSyncResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.DnsDhcpService.PreviewDnsDhcpSync is not implemented"))
+}
+
+func (UnimplementedDnsDhcpServiceHandler) TriggerDnsDhcpSync(context.Context, *connect.Request[v1.TriggerDnsDhcpSyncRequest]) (*connect.Response[v1.TriggerDnsDhcpSyncResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.DnsDhcpService.TriggerDnsDhcpSync is not implemented"))
+}
+
+// FaasServiceClient is a client for the ark.v1.FaasService service.
+type FaasServiceClient interface {
+	ListFaasFunctions(context.Context, *connect.Request[v1.ListFaasFunctionsRequest]) (*connect.Response[v1.ListFaasFunctionsResponse], error)
+	GetFaasFunction(context.Context, *connect.Request[v1.GetFaasFunctionRequest]) (*connect.Response[v1.GetFaasFunctionResponse], error)
+	CreateFaasFunction(context.Context, *connect.Request[v1.CreateFaasFunctionRequest]) (*connect.Response[v1.CreateFaasFunctionResponse], error)
+	UpdateFaasFunction(context.Context, *connect.Request[v1.UpdateFaasFunctionRequest]) (*connect.Response[v1.UpdateFaasFunctionResponse], error)
+	DeleteFaasFunction(context.Context, *connect.Request[v1.DeleteFaasFunctionRequest]) (*connect.Response[v1.DeleteFaasFunctionResponse], error)
+	InvokeFaasFunction(context.Context, *connect.Request[v1.InvokeFaasFunctionRequest]) (*connect.Response[v1.InvokeFaasFunctionResponse], error)
+	WatchFaasFunctions(context.Context, *connect.Request[v1.WatchFaasFunctionsRequest]) (*connect.ServerStreamForClient[v1.WatchFaasFunctionsResponse], error)
+}
+
+// NewFaasServiceClient constructs a client for the ark.v1.FaasService service. By default, it uses
+// the Connect protocol with the binary Protobuf Codec, asks for gzipped responses, and sends
+// uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the connect.WithGRPC() or
+// connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewFaasServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) FaasServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	faasServiceMethods := v1.File_ark_v1_plugin_proto.Services().ByName("FaasService").Methods()
+	return &faasServiceClient{
+		listFaasFunctions: connect.NewClient[v1.ListFaasFunctionsRequest, v1.ListFaasFunctionsResponse](
+			httpClient,
+			baseURL+FaasServiceListFaasFunctionsProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("ListFaasFunctions")),
+			connect.WithClientOptions(opts...),
+		),
+		getFaasFunction: connect.NewClient[v1.GetFaasFunctionRequest, v1.GetFaasFunctionResponse](
+			httpClient,
+			baseURL+FaasServiceGetFaasFunctionProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("GetFaasFunction")),
+			connect.WithClientOptions(opts...),
+		),
+		createFaasFunction: connect.NewClient[v1.CreateFaasFunctionRequest, v1.CreateFaasFunctionResponse](
+			httpClient,
+			baseURL+FaasServiceCreateFaasFunctionProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("CreateFaasFunction")),
+			connect.WithClientOptions(opts...),
+		),
+		updateFaasFunction: connect.NewClient[v1.UpdateFaasFunctionRequest, v1.UpdateFaasFunctionResponse](
+			httpClient,
+			baseURL+FaasServiceUpdateFaasFunctionProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("UpdateFaasFunction")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteFaasFunction: connect.NewClient[v1.DeleteFaasFunctionRequest, v1.DeleteFaasFunctionResponse](
+			httpClient,
+			baseURL+FaasServiceDeleteFaasFunctionProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("DeleteFaasFunction")),
+			connect.WithClientOptions(opts...),
+		),
+		invokeFaasFunction: connect.NewClient[v1.InvokeFaasFunctionRequest, v1.InvokeFaasFunctionResponse](
+			httpClient,
+			baseURL+FaasServiceInvokeFaasFunctionProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("InvokeFaasFunction")),
+			connect.WithClientOptions(opts...),
+		),
+		watchFaasFunctions: connect.NewClient[v1.WatchFaasFunctionsRequest, v1.WatchFaasFunctionsResponse](
+			httpClient,
+			baseURL+FaasServiceWatchFaasFunctionsProcedure,
+			connect.WithSchema(faasServiceMethods.ByName("WatchFaasFunctions")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// faasServiceClient implements FaasServiceClient.
+type faasServiceClient struct {
+	listFaasFunctions  *connect.Client[v1.ListFaasFunctionsRequest, v1.ListFaasFunctionsResponse]
+	getFaasFunction    *connect.Client[v1.GetFaasFunctionRequest, v1.GetFaasFunctionResponse]
+	createFaasFunction *connect.Client[v1.CreateFaasFunctionRequest, v1.CreateFaasFunctionResponse]
+	updateFaasFunction *connect.Client[v1.UpdateFaasFunctionRequest, v1.UpdateFaasFunctionResponse]
+	deleteFaasFunction *connect.Client[v1.DeleteFaasFunctionRequest, v1.DeleteFaasFunctionResponse]
+	invokeFaasFunction *connect.Client[v1.InvokeFaasFunctionRequest, v1.InvokeFaasFunctionResponse]
+	watchFaasFunctions *connect.Client[v1.WatchFaasFunctionsRequest, v1.WatchFaasFunctionsResponse]
+}
+
+// ListFaasFunctions calls ark.v1.FaasService.ListFaasFunctions.
+func (c *faasServiceClient) ListFaasFunctions(ctx context.Context, req *connect.Request[v1.ListFaasFunctionsRequest]) (*connect.Response[v1.ListFaasFunctionsResponse], error) {
+	return c.listFaasFunctions.CallUnary(ctx, req)
+}
+
+// GetFaasFunction calls ark.v1.FaasService.GetFaasFunction.
+func (c *faasServiceClient) GetFaasFunction(ctx context.Context, req *connect.Request[v1.GetFaasFunctionRequest]) (*connect.Response[v1.GetFaasFunctionResponse], error) {
+	return c.getFaasFunction.CallUnary(ctx, req)
+}
+
+// CreateFaasFunction calls ark.v1.FaasService.CreateFaasFunction.
+func (c *faasServiceClient) CreateFaasFunction(ctx context.Context, req *connect.Request[v1.CreateFaasFunctionRequest]) (*connect.Response[v1.CreateFaasFunctionResponse], error) {
+	return c.createFaasFunction.CallUnary(ctx, req)
+}
+
+// UpdateFaasFunction calls ark.v1.FaasService.UpdateFaasFunction.
+func (c *faasServiceClient) UpdateFaasFunction(ctx context.Context, req *connect.Request[v1.UpdateFaasFunctionRequest]) (*connect.Response[v1.UpdateFaasFunctionResponse], error) {
+	return c.updateFaasFunction.CallUnary(ctx, req)
+}
+
+// DeleteFaasFunction calls ark.v1.FaasService.DeleteFaasFunction.
+func (c *faasServiceClient) DeleteFaasFunction(ctx context.Context, req *connect.Request[v1.DeleteFaasFunctionRequest]) (*connect.Response[v1.DeleteFaasFunctionResponse], error) {
+	return c.deleteFaasFunction.CallUnary(ctx, req)
+}
+
+// InvokeFaasFunction calls ark.v1.FaasService.InvokeFaasFunction.
+func (c *faasServiceClient) InvokeFaasFunction(ctx context.Context, req *connect.Request[v1.InvokeFaasFunctionRequest]) (*connect.Response[v1.InvokeFaasFunctionResponse], error) {
+	return c.invokeFaasFunction.CallUnary(ctx, req)
+}
+
+// WatchFaasFunctions calls ark.v1.FaasService.WatchFaasFunctions.
+func (c *faasServiceClient) WatchFaasFunctions(ctx context.Context, req *connect.Request[v1.WatchFaasFunctionsRequest]) (*connect.ServerStreamForClient[v1.WatchFaasFunctionsResponse], error) {
+	return c.watchFaasFunctions.CallServerStream(ctx, req)
+}
+
+// FaasServiceHandler is an implementation of the ark.v1.FaasService service.
+type FaasServiceHandler interface {
+	ListFaasFunctions(context.Context, *connect.Request[v1.ListFaasFunctionsRequest]) (*connect.Response[v1.ListFaasFunctionsResponse], error)
+	GetFaasFunction(context.Context, *connect.Request[v1.GetFaasFunctionRequest]) (*connect.Response[v1.GetFaasFunctionResponse], error)
+	CreateFaasFunction(context.Context, *connect.Request[v1.CreateFaasFunctionRequest]) (*connect.Response[v1.CreateFaasFunctionResponse], error)
+	UpdateFaasFunction(context.Context, *connect.Request[v1.UpdateFaasFunctionRequest]) (*connect.Response[v1.UpdateFaasFunctionResponse], error)
+	DeleteFaasFunction(context.Context, *connect.Request[v1.DeleteFaasFunctionRequest]) (*connect.Response[v1.DeleteFaasFunctionResponse], error)
+	InvokeFaasFunction(context.Context, *connect.Request[v1.InvokeFaasFunctionRequest]) (*connect.Response[v1.InvokeFaasFunctionResponse], error)
+	WatchFaasFunctions(context.Context, *connect.Request[v1.WatchFaasFunctionsRequest], *connect.ServerStream[v1.WatchFaasFunctionsResponse]) error
+}
+
+// NewFaasServiceHandler builds an HTTP handler from the service implementation. It returns the path
+// on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewFaasServiceHandler(svc FaasServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	faasServiceMethods := v1.File_ark_v1_plugin_proto.Services().ByName("FaasService").Methods()
+	faasServiceListFaasFunctionsHandler := connect.NewUnaryHandler(
+		FaasServiceListFaasFunctionsProcedure,
+		svc.ListFaasFunctions,
+		connect.WithSchema(faasServiceMethods.ByName("ListFaasFunctions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	faasServiceGetFaasFunctionHandler := connect.NewUnaryHandler(
+		FaasServiceGetFaasFunctionProcedure,
+		svc.GetFaasFunction,
+		connect.WithSchema(faasServiceMethods.ByName("GetFaasFunction")),
+		connect.WithHandlerOptions(opts...),
+	)
+	faasServiceCreateFaasFunctionHandler := connect.NewUnaryHandler(
+		FaasServiceCreateFaasFunctionProcedure,
+		svc.CreateFaasFunction,
+		connect.WithSchema(faasServiceMethods.ByName("CreateFaasFunction")),
+		connect.WithHandlerOptions(opts...),
+	)
+	faasServiceUpdateFaasFunctionHandler := connect.NewUnaryHandler(
+		FaasServiceUpdateFaasFunctionProcedure,
+		svc.UpdateFaasFunction,
+		connect.WithSchema(faasServiceMethods.ByName("UpdateFaasFunction")),
+		connect.WithHandlerOptions(opts...),
+	)
+	faasServiceDeleteFaasFunctionHandler := connect.NewUnaryHandler(
+		FaasServiceDeleteFaasFunctionProcedure,
+		svc.DeleteFaasFunction,
+		connect.WithSchema(faasServiceMethods.ByName("DeleteFaasFunction")),
+		connect.WithHandlerOptions(opts...),
+	)
+	faasServiceInvokeFaasFunctionHandler := connect.NewUnaryHandler(
+		FaasServiceInvokeFaasFunctionProcedure,
+		svc.InvokeFaasFunction,
+		connect.WithSchema(faasServiceMethods.ByName("InvokeFaasFunction")),
+		connect.WithHandlerOptions(opts...),
+	)
+	faasServiceWatchFaasFunctionsHandler := connect.NewServerStreamHandler(
+		FaasServiceWatchFaasFunctionsProcedure,
+		svc.WatchFaasFunctions,
+		connect.WithSchema(faasServiceMethods.ByName("WatchFaasFunctions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ark.v1.FaasService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case FaasServiceListFaasFunctionsProcedure:
+			faasServiceListFaasFunctionsHandler.ServeHTTP(w, r)
+		case FaasServiceGetFaasFunctionProcedure:
+			faasServiceGetFaasFunctionHandler.ServeHTTP(w, r)
+		case FaasServiceCreateFaasFunctionProcedure:
+			faasServiceCreateFaasFunctionHandler.ServeHTTP(w, r)
+		case FaasServiceUpdateFaasFunctionProcedure:
+			faasServiceUpdateFaasFunctionHandler.ServeHTTP(w, r)
+		case FaasServiceDeleteFaasFunctionProcedure:
+			faasServiceDeleteFaasFunctionHandler.ServeHTTP(w, r)
+		case FaasServiceInvokeFaasFunctionProcedure:
+			faasServiceInvokeFaasFunctionHandler.ServeHTTP(w, r)
+		case FaasServiceWatchFaasFunctionsProcedure:
+			faasServiceWatchFaasFunctionsHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedFaasServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedFaasServiceHandler struct{}
+
+func (UnimplementedFaasServiceHandler) ListFaasFunctions(context.Context, *connect.Request[v1.ListFaasFunctionsRequest]) (*connect.Response[v1.ListFaasFunctionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.ListFaasFunctions is not implemented"))
+}
+
+func (UnimplementedFaasServiceHandler) GetFaasFunction(context.Context, *connect.Request[v1.GetFaasFunctionRequest]) (*connect.Response[v1.GetFaasFunctionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.GetFaasFunction is not implemented"))
+}
+
+func (UnimplementedFaasServiceHandler) CreateFaasFunction(context.Context, *connect.Request[v1.CreateFaasFunctionRequest]) (*connect.Response[v1.CreateFaasFunctionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.CreateFaasFunction is not implemented"))
+}
+
+func (UnimplementedFaasServiceHandler) UpdateFaasFunction(context.Context, *connect.Request[v1.UpdateFaasFunctionRequest]) (*connect.Response[v1.UpdateFaasFunctionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.UpdateFaasFunction is not implemented"))
+}
+
+func (UnimplementedFaasServiceHandler) DeleteFaasFunction(context.Context, *connect.Request[v1.DeleteFaasFunctionRequest]) (*connect.Response[v1.DeleteFaasFunctionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.DeleteFaasFunction is not implemented"))
+}
+
+func (UnimplementedFaasServiceHandler) InvokeFaasFunction(context.Context, *connect.Request[v1.InvokeFaasFunctionRequest]) (*connect.Response[v1.InvokeFaasFunctionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.InvokeFaasFunction is not implemented"))
+}
+
+func (UnimplementedFaasServiceHandler) WatchFaasFunctions(context.Context, *connect.Request[v1.WatchFaasFunctionsRequest], *connect.ServerStream[v1.WatchFaasFunctionsResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("ark.v1.FaasService.WatchFaasFunctions is not implemented"))
 }

@@ -3,6 +3,7 @@ syntax = "proto3";
 package ark.v1;
 
 import "ark/v1/common.proto";
+import "google/protobuf/timestamp.proto";
 
 enum PluginStatus {
   PLUGIN_STATUS_UNSPECIFIED = 0;
@@ -34,6 +35,14 @@ message PluginUiHooks {
   string settings_schema_json = 3;
 }
 
+message PluginSecretKeyStatus {
+  string key = 1;
+  bool configured = 2;
+  bool required = 3;
+  string description = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
 message PluginManifest {
   string id = 1;
   string display_name = 2;
@@ -44,6 +53,13 @@ message PluginManifest {
   repeated string required_capabilities = 7;
   PluginUiHooks ui_hooks = 8;
   string config_json = 9;
+  string status_detail = 10;
+  uint32 ready_pods = 11;
+  uint32 desired_pods = 12;
+  repeated PluginSecretKeyStatus secret_keys = 13;
+  string active_endpoint = 14;
+  bool helm_release_ready = 15;
+  google.protobuf.Timestamp last_reconciled_at = 16;
 }
 
 message ListPluginsRequest {}
@@ -63,6 +79,7 @@ message GetPluginResponse {
 message EnablePluginRequest {
   string id = 1;
   string config_json = 2;
+  map<string, string> secret_values = 3;
 }
 
 message EnablePluginResponse {
@@ -72,6 +89,7 @@ message EnablePluginResponse {
 
 message DisablePluginRequest {
   string id = 1;
+  bool purge_secrets = 2;
 }
 
 message DisablePluginResponse {
@@ -92,4 +110,207 @@ service PluginService {
   rpc EnablePlugin(EnablePluginRequest) returns (EnablePluginResponse);
   rpc DisablePlugin(DisablePluginRequest) returns (DisablePluginResponse);
   rpc WatchPlugins(WatchPluginsRequest) returns (stream WatchPluginsResponse);
+}
+
+message UpdatePluginConfigRequest {
+  string id = 1;
+  string config_json = 2;
+  map<string, string> secret_values = 3;
+  repeated string delete_secret_keys = 4;
+}
+
+message UpdatePluginConfigResponse {
+  PluginManifest plugin = 1;
+  MutationReceipt receipt = 2;
+}
+
+service PluginConfigService {
+  rpc UpdatePluginConfig(UpdatePluginConfigRequest) returns (UpdatePluginConfigResponse);
+}
+
+message DnsDhcpLeaseEntry {
+  string hostname = 1;
+  string ip_address = 2;
+  string mac_address = 3;
+  string subnet_id = 4;
+  string subnet_cidr = 5;
+  string gateway_ip = 6;
+  uint32 ttl_seconds = 7;
+  string workload_id = 8;
+}
+
+message DnsDhcpTargetStatus {
+  string target = 1;
+  bool configured = 2;
+  bool synced = 3;
+  uint32 status_code = 4;
+  string message = 5;
+}
+
+message GetDnsDhcpStatusRequest {
+  string tenant_id = 1;
+}
+
+message GetDnsDhcpStatusResponse {
+  string zone = 1;
+  uint32 lease_count = 2;
+  uint32 last_serial = 3;
+  repeated DnsDhcpTargetStatus targets = 4;
+  google.protobuf.Timestamp last_synced_at = 5;
+  string last_error = 6;
+}
+
+message PreviewDnsDhcpSyncRequest {
+  string tenant_id = 1;
+  string subnet_id = 2;
+  string zone_override = 3;
+}
+
+message PreviewDnsDhcpSyncResponse {
+  string zone = 1;
+  uint32 serial = 2;
+  repeated DnsDhcpLeaseEntry leases = 3;
+  string kea_config_json = 4;
+  string coredns_zone = 5;
+  string powerdns_rrsets_json = 6;
+}
+
+message TriggerDnsDhcpSyncRequest {
+  string tenant_id = 1;
+  string subnet_id = 2;
+  string zone_override = 3;
+}
+
+message TriggerDnsDhcpSyncResponse {
+  string zone = 1;
+  uint32 serial = 2;
+  uint32 lease_count = 3;
+  repeated DnsDhcpTargetStatus targets = 4;
+  google.protobuf.Timestamp synced_at = 5;
+  MutationReceipt receipt = 6;
+}
+
+service DnsDhcpService {
+  rpc GetDnsDhcpStatus(GetDnsDhcpStatusRequest) returns (GetDnsDhcpStatusResponse);
+  rpc PreviewDnsDhcpSync(PreviewDnsDhcpSyncRequest) returns (PreviewDnsDhcpSyncResponse);
+  rpc TriggerDnsDhcpSync(TriggerDnsDhcpSyncRequest) returns (TriggerDnsDhcpSyncResponse);
+}
+
+enum FaasFunctionPhase {
+  FAAS_FUNCTION_PHASE_UNSPECIFIED = 0;
+  FAAS_FUNCTION_PHASE_SCALED_TO_ZERO = 1;
+  FAAS_FUNCTION_PHASE_COLD_STARTING = 2;
+  FAAS_FUNCTION_PHASE_READY = 3;
+  FAAS_FUNCTION_PHASE_SCALING_DOWN = 4;
+  FAAS_FUNCTION_PHASE_DEGRADED = 5;
+}
+
+message FaasEnvVar {
+  string name = 1;
+  string value = 2;
+}
+
+message FaasFunction {
+  string name = 1;
+  string image = 2;
+  string runtime_class_name = 3;
+  string resolved_runtime_handler = 4;
+  uint32 idle_ttl_seconds = 5;
+  uint32 max_concurrency = 6;
+  uint32 min_replicas = 7;
+  uint32 max_replicas = 8;
+  repeated FaasEnvVar env = 9;
+  FaasFunctionPhase phase = 10;
+  uint32 ready_replicas = 11;
+  uint32 desired_replicas = 12;
+  uint32 active_requests = 13;
+  uint64 cold_starts = 14;
+  uint64 coalesced_waits = 15;
+  string endpoint = 16;
+  string status_detail = 17;
+  google.protobuf.Timestamp last_used_at = 18;
+  google.protobuf.Timestamp created_at = 19;
+}
+
+message ListFaasFunctionsRequest {}
+
+message ListFaasFunctionsResponse {
+  repeated FaasFunction functions = 1;
+}
+
+message GetFaasFunctionRequest {
+  string name = 1;
+}
+
+message GetFaasFunctionResponse {
+  FaasFunction function = 1;
+}
+
+message CreateFaasFunctionRequest {
+  string name = 1;
+  string image = 2;
+  string runtime_class_name = 3;
+  uint32 idle_ttl_seconds = 4;
+  uint32 max_concurrency = 5;
+  repeated FaasEnvVar env = 6;
+}
+
+message CreateFaasFunctionResponse {
+  FaasFunction function = 1;
+  MutationReceipt receipt = 2;
+}
+
+message UpdateFaasFunctionRequest {
+  string name = 1;
+  string image = 2;
+  string runtime_class_name = 3;
+  uint32 idle_ttl_seconds = 4;
+  uint32 max_concurrency = 5;
+  repeated FaasEnvVar env = 6;
+}
+
+message UpdateFaasFunctionResponse {
+  FaasFunction function = 1;
+  MutationReceipt receipt = 2;
+}
+
+message DeleteFaasFunctionRequest {
+  string name = 1;
+}
+
+message DeleteFaasFunctionResponse {
+  MutationReceipt receipt = 1;
+}
+
+message InvokeFaasFunctionRequest {
+  string name = 1;
+  bytes payload = 2;
+  string content_type = 3;
+  uint32 timeout_ms = 4;
+}
+
+message InvokeFaasFunctionResponse {
+  uint32 status_code = 1;
+  bytes body = 2;
+  string content_type = 3;
+  uint32 duration_ms = 4;
+  bool cold_started = 5;
+}
+
+message WatchFaasFunctionsRequest {}
+
+message WatchFaasFunctionsResponse {
+  WatchEventType event_type = 1;
+  FaasFunction function = 2;
+  string deleted_name = 3;
+}
+
+service FaasService {
+  rpc ListFaasFunctions(ListFaasFunctionsRequest) returns (ListFaasFunctionsResponse);
+  rpc GetFaasFunction(GetFaasFunctionRequest) returns (GetFaasFunctionResponse);
+  rpc CreateFaasFunction(CreateFaasFunctionRequest) returns (CreateFaasFunctionResponse);
+  rpc UpdateFaasFunction(UpdateFaasFunctionRequest) returns (UpdateFaasFunctionResponse);
+  rpc DeleteFaasFunction(DeleteFaasFunctionRequest) returns (DeleteFaasFunctionResponse);
+  rpc InvokeFaasFunction(InvokeFaasFunctionRequest) returns (InvokeFaasFunctionResponse);
+  rpc WatchFaasFunctions(WatchFaasFunctionsRequest) returns (stream WatchFaasFunctionsResponse);
 }
